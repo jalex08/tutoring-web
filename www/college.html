@@ -366,7 +366,10 @@ a.unit::after{content:" \2197";font-weight:400}
 .flag.check{border-left-color:var(--ink);color:var(--graphite)}
 .card .src{margin-top:10px;font-size:.85rem}
 .card .src a{color:var(--muted)}
-.card-cta{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.card-cta{margin-top:16px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.card-cta .btn{white-space:nowrap}
+.cta-note{font-size:.9rem;color:var(--muted)}
+.cta-wa{font-weight:700;font-size:.95rem;display:inline-block;padding:2px 0;min-height:24px}
 .btn-sm{padding:12px 16px;font-size:.95rem;min-height:44px}
 
 /* browse by school */
@@ -402,6 +405,7 @@ a.unit::after{content:" \2197";font-weight:400}
 .hub-wrap{padding-bottom:56px}
 
 @media (max-width:860px){.hub-groups{grid-template-columns:1fr}}
+@media (max-width:639px){.card-cta{align-items:stretch}.card-cta .btn{width:100%}.cta-note,.cta-wa{align-self:flex-start}}
 @media (max-width:760px){
   .cp-band{padding:20px 0 70px}
   .lift{padding:20px 18px}

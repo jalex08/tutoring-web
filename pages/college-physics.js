@@ -6,7 +6,8 @@
    State: one of school (+ optional group), group, course (a "Browse by school" link) or a typed query.
    Analytics (dataLayer, no personal data, never the typed text):
      select_content  content_type course_finder_school | course_finder_group | course_finder_search, item_id
-     contact_click   contact_method book_from_course, item_id = course id ("Get help with …") */
+     contact_click   contact_method book_from_course, item_id = course id ("Get help with …")
+     contact_click   contact_method whatsapp_from_course, item_id = course id (the card's WhatsApp link; never the message) */
 (function () {
   "use strict";
   var D = __CP_DATA__;
@@ -113,10 +114,12 @@
     }, 800);
   });
 
-  // "Get help with PHY 2048" -> the booking page with ?course=<id>
+  // "Get help with PHY 2048" -> the booking page with ?course=<id>; the card's WhatsApp link (prefilled message)
   results.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[data-course]");
     if (a) track("contact_click", { contact_method: "book_from_course", item_id: a.dataset.course, link_location: "course_card" });
+    var w = e.target.closest && e.target.closest("a[data-wa-course]");
+    if (w) track("contact_click", { contact_method: "whatsapp_from_course", item_id: w.dataset.waCourse, link_location: "course_card" });
   });
 
   // a link straight to a card (#fiu-phy2048, e.g. from another page) shows that card

@@ -366,7 +366,10 @@ a.unit::after{content:" \2197";font-weight:400}
 .flag.check{border-left-color:var(--ink);color:var(--graphite)}
 .card .src{margin-top:10px;font-size:.85rem}
 .card .src a{color:var(--muted)}
-.card-cta{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.card-cta{margin-top:16px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.card-cta .btn{white-space:nowrap}
+.cta-note{font-size:.9rem;color:var(--muted)}
+.cta-wa{font-weight:700;font-size:.95rem;display:inline-block;padding:2px 0;min-height:24px}
 .btn-sm{padding:12px 16px;font-size:.95rem;min-height:44px}
 
 /* browse by school */
@@ -402,6 +405,7 @@ a.unit::after{content:" \2197";font-weight:400}
 .hub-wrap{padding-bottom:56px}
 
 @media (max-width:860px){.hub-groups{grid-template-columns:1fr}}
+@media (max-width:639px){.card-cta{align-items:stretch}.card-cta .btn{width:100%}.cta-note,.cta-wa{align-self:flex-start}}
 @media (max-width:760px){
   .cp-band{padding:20px 0 70px}
   .lift{padding:20px 18px}
@@ -573,9 +577,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics I (algebra-based)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 2–3</dd></div><div><dt>Before this course</dt><dd>Algebra and trigonometry (MAC 1114 or equivalent)</dd></div><div><dt>Who takes it</dt><dd>Biology, pre-med and other pre-health students</dd></div><div><dt>Credits</dt><dd>4 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><a class="unit" href="/resources/motion-graphs-lab/" target="_blank" rel="noopener">Motion (kinematics)</a></li><li><a class="unit" href="/resources/projectile-motion-lab/" target="_blank" rel="noopener">Projectile motion</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Forces &amp; Newton's laws</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Work &amp; energy</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Momentum &amp; collisions</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Rotation &amp; torque</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Fluids</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Oscillations</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Waves &amp; sound</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Heat &amp; thermodynamics <span class="some">· some sections</span></a></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=fiu-phy2053" data-course="fiu-phy2053">Get help with PHY 2053</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%202053%20at%20FIU%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="fiu-phy2053">or message me on WhatsApp</a>
+        </div>
         <p class="flag check">At FIU the lab for PHY 2053 is PHY 2048L, the same lab calculus students take.</p>
         <p class="src"><a href="https://catalog.fiu.edu/courses/0275781" target="_blank" rel="noopener" aria-label="Source for PHY 2053 at FIU (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=fiu-phy2053" data-course="fiu-phy2053">Get help with PHY 2053</a></div>
       </article>
       <article class="card" id="fiu-phy2054" data-school="fiu" data-group="alg2" data-code="PHY 2054" data-lab="PHY 2049L" data-title="Physics without Calculus II">
         <div class="card-top">
@@ -586,9 +594,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics II (algebra-based)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 2–3</dd></div><div><dt>Before this course</dt><dd>PHY 2053 or PHY 2048</dd></div><div><dt>Who takes it</dt><dd>Biology, pre-med and other pre-health students</dd></div><div><dt>Credits</dt><dd>4 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><span class="unit">Electric charge &amp; fields</span></li><li><span class="unit">Electric potential &amp; capacitance</span></li><li><a class="unit" href="/resources/rc-circuit-lab/" target="_blank" rel="noopener">Current &amp; DC circuits (incl. RC)</a></li><li><span class="unit">Magnetic fields &amp; forces</span></li><li><span class="unit">Induction (Faraday's law)</span></li><li><span class="unit">Optics</span></li><li><span class="unit">Modern physics</span></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=fiu-phy2054" data-course="fiu-phy2054">Get help with PHY 2054</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%202054%20at%20FIU%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="fiu-phy2054">or message me on WhatsApp</a>
+        </div>
         
         <p class="src"><a href="https://catalog.fiu.edu/courses/0275741" target="_blank" rel="noopener" aria-label="Source for PHY 2054 at FIU (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=fiu-phy2054" data-course="fiu-phy2054">Get help with PHY 2054</a></div>
       </article>
       <article class="card" id="fiu-phy2048" data-school="fiu" data-group="calc1" data-code="PHY 2048" data-lab="PHY 2048L" data-title="Physics with Calculus I">
         <div class="card-top">
@@ -599,10 +611,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics I with calculus (mechanics)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 1, second term</dd></div><div><dt>Before this course</dt><dd>MAC 2311 (Calculus I), before or at the same time</dd></div><div><dt>Who takes it</dt><dd>Engineering and physical-science majors</dd></div><div><dt>Credits</dt><dd>4 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><a class="unit" href="/resources/motion-graphs-lab/" target="_blank" rel="noopener">Motion (kinematics)</a></li><li><a class="unit" href="/resources/projectile-motion-lab/" target="_blank" rel="noopener">Projectile motion</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Forces &amp; Newton's laws</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Work &amp; energy</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Momentum &amp; collisions</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Rotation &amp; torque</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Fluids</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Oscillations</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Waves &amp; sound</a></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=fiu-phy2048" data-course="fiu-phy2048">Get help with PHY 2048</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%202048%20at%20FIU%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="fiu-phy2048">or message me on WhatsApp</a>
+        </div>
         <p class="flag check">Electrical engineering majors don't need the PHY 2048L lab.</p>
         <p class="flag check">Transferring from MDC or Broward into engineering? You need a C or better in each prerequisite within two attempts, and drops and withdrawals count as attempts.</p>
         <p class="src"><a href="https://catalog.fiu.edu/courses/0317181" target="_blank" rel="noopener" aria-label="Source for PHY 2048 at FIU (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=fiu-phy2048" data-course="fiu-phy2048">Get help with PHY 2048</a></div>
       </article>
       <article class="card" id="fiu-phy2049" data-school="fiu" data-group="calc2" data-code="PHY 2049" data-lab="PHY 2049L" data-title="Physics with Calculus II">
         <div class="card-top">
@@ -613,9 +629,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics II with calculus (electricity &amp; magnetism)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 1 spring – Year 2 fall</dd></div><div><dt>Before this course</dt><dd>PHY 2048 and MAC 2312 (Calculus II, before or at the same time)</dd></div><div><dt>Who takes it</dt><dd>Engineering and physical-science majors</dd></div><div><dt>Credits</dt><dd>4 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><span class="unit">Electric charge &amp; fields</span></li><li><span class="unit">Gauss's law</span></li><li><span class="unit">Electric potential &amp; capacitance</span></li><li><a class="unit" href="/resources/rc-circuit-lab/" target="_blank" rel="noopener">Current &amp; DC circuits (incl. RC)</a></li><li><span class="unit">Magnetic fields &amp; forces</span></li><li><span class="unit">Induction (Faraday's law)</span></li><li><span class="unit">EM waves &amp; Maxwell's equations</span></li><li><span class="unit">AC circuits <span class="some">· some sections</span></span></li><li><span class="unit">Optics <span class="some">· some sections</span></span></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=fiu-phy2049" data-course="fiu-phy2049">Get help with PHY 2049</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%202049%20at%20FIU%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="fiu-phy2049">or message me on WhatsApp</a>
+        </div>
         <p class="flag check">Required, with the PHY 2049L lab, before Circuit Analysis (EEL 3110C).</p>
         <p class="src"><a href="https://catalog.fiu.edu/courses/0275591" target="_blank" rel="noopener" aria-label="Source for PHY 2049 at FIU (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=fiu-phy2049" data-course="fiu-phy2049">Get help with PHY 2049</a></div>
       </article>
       </div>
       <div class="school-group" data-school="fau">
@@ -629,9 +649,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics I (algebra-based)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 2–3</dd></div><div><dt>Before this course</dt><dd>C or better in MAC 1114, MAC 1147, MAC 2233, MAC 2281 or MAC 2311</dd></div><div><dt>Who takes it</dt><dd>Biology, pre-med and other pre-health students</dd></div><div><dt>Credits</dt><dd>4 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><a class="unit" href="/resources/motion-graphs-lab/" target="_blank" rel="noopener">Motion (kinematics)</a></li><li><a class="unit" href="/resources/projectile-motion-lab/" target="_blank" rel="noopener">Projectile motion</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Forces &amp; Newton's laws</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Work &amp; energy</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Momentum &amp; collisions</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Rotation &amp; torque</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Oscillations</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Waves &amp; sound</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Fluids</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Heat &amp; thermodynamics</a></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=fau-phy2053" data-course="fau-phy2053">Get help with PHY 2053</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%202053%20at%20FAU%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="fau-phy2053">or message me on WhatsApp</a>
+        </div>
         <p class="flag check">Taken with the PHY 2048L lab.</p>
         <p class="src"><a href="https://www.fau.edu/uupc/documents/materials/2024/february-26-2024/sc-phy-2053.pdf" target="_blank" rel="noopener" aria-label="Source for PHY 2053 at FAU (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=fau-phy2053" data-course="fau-phy2053">Get help with PHY 2053</a></div>
       </article>
       <article class="card" id="fau-phy2054" data-school="fau" data-group="alg2" data-code="PHY 2054" data-lab="PHY 2049L" data-title="College Physics 2">
         <div class="card-top">
@@ -642,9 +666,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics II (algebra-based)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 2–3</dd></div><div><dt>Before this course</dt><dd>PHY 2053</dd></div><div><dt>Who takes it</dt><dd>Biology, pre-med and other pre-health students</dd></div><div><dt>Credits</dt><dd>4 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><span class="unit">Electric charge &amp; fields</span></li><li><span class="unit">Electric potential &amp; capacitance</span></li><li><a class="unit" href="/resources/rc-circuit-lab/" target="_blank" rel="noopener">Current &amp; DC circuits (incl. RC)</a></li><li><span class="unit">Magnetic fields &amp; forces</span></li><li><span class="unit">Induction (Faraday's law)</span></li><li><span class="unit">EM waves &amp; Maxwell's equations</span></li><li><span class="unit">Optics</span></li><li><span class="unit">Modern physics</span></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=fau-phy2054" data-course="fau-phy2054">Get help with PHY 2054</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%202054%20at%20FAU%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="fau-phy2054">or message me on WhatsApp</a>
+        </div>
         
         <p class="src"><a href="https://www.fau.edu/uupc/documents/materials/2023/march-27-2023/hc-phy-2054.pdf" target="_blank" rel="noopener" aria-label="Source for PHY 2054 at FAU (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=fau-phy2054" data-course="fau-phy2054">Get help with PHY 2054</a></div>
       </article>
       <article class="card" id="fau-phy2048" data-school="fau" data-group="calc1" data-code="PHY 2048" data-lab="PHY 2048L" data-title="General Physics 1">
         <div class="card-top">
@@ -655,9 +683,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics I with calculus (mechanics)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 1, second term</dd></div><div><dt>Before this course</dt><dd>MAC 2311 (Calculus I)</dd></div><div><dt>Who takes it</dt><dd>Engineering and physical-science majors</dd></div><div><dt>Credits</dt><dd>4 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><a class="unit" href="/resources/motion-graphs-lab/" target="_blank" rel="noopener">Motion (kinematics)</a></li><li><a class="unit" href="/resources/projectile-motion-lab/" target="_blank" rel="noopener">Projectile motion</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Forces &amp; Newton's laws</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Work &amp; energy</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Momentum &amp; collisions</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Rotation &amp; torque</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Gravitation</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Oscillations</a></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=fau-phy2048" data-course="fau-phy2048">Get help with PHY 2048</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%202048%20at%20FAU%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="fau-phy2048">or message me on WhatsApp</a>
+        </div>
         <p class="flag check">New engineering students must pass MAC 2311 and PHY 2048 with the lab to move out of the pre-professional engineering program.</p>
         <p class="src"><a href="https://www.fau.edu/uas/documents/2026-2027/physics.pdf" target="_blank" rel="noopener" aria-label="Source for PHY 2048 at FAU (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=fau-phy2048" data-course="fau-phy2048">Get help with PHY 2048</a></div>
       </article>
       <article class="card" id="fau-phy2044" data-school="fau" data-group="calc2" data-code="PHY 2044" data-lab="PHY 2049L" data-title="Physics for Engineers 2">
         <div class="card-top">
@@ -668,10 +700,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics II with calculus (electricity &amp; magnetism)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 1 spring – Year 2 fall</dd></div><div><dt>Before this course</dt><dd>PHY 2048 and MAC 2312 (Calculus II)</dd></div><div><dt>Who takes it</dt><dd>Engineering and physical-science majors</dd></div><div><dt>Credits</dt><dd>3 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><span class="unit">Electric charge &amp; fields</span></li><li><span class="unit">Gauss's law</span></li><li><span class="unit">Electric potential &amp; capacitance</span></li><li><a class="unit" href="/resources/rc-circuit-lab/" target="_blank" rel="noopener">Current &amp; DC circuits (incl. RC)</a></li><li><span class="unit">Magnetic fields &amp; forces</span></li><li><span class="unit">Induction (Faraday's law)</span></li><li><span class="unit">EM waves &amp; Maxwell's equations</span></li><li><span class="unit">AC circuits <span class="some">· some sections</span></span></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=fau-phy2044" data-course="fau-phy2044">Get help with PHY 2044</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%202044%20at%20FAU%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="fau-phy2044">or message me on WhatsApp</a>
+        </div>
         <p class="flag check">Engineering majors take PHY 2044 (with the PHY 2049L lab) instead of PHY 2049.</p>
         <p class="flag check">Circuits 1 (EEL 3111) requires a C or better in PHY 2044 or PHY 2049.</p>
         <p class="src"><a href="https://www.fau.edu/resources/academic-success/documents/peng-electrical.pdf" target="_blank" rel="noopener" aria-label="Source for PHY 2044 at FAU (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=fau-phy2044" data-course="fau-phy2044">Get help with PHY 2044</a></div>
       </article>
       <article class="card" id="fau-phy2049" data-school="fau" data-group="calc2" data-code="PHY 2049" data-lab="PHY 2049L" data-title="General Physics 2">
         <div class="card-top">
@@ -682,9 +718,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics II with calculus (electricity &amp; magnetism)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 1 spring – Year 2 fall</dd></div><div><dt>Before this course</dt><dd>PHY 2048 and MAC 2312 (Calculus II)</dd></div><div><dt>Who takes it</dt><dd>Engineering and physical-science majors</dd></div><div><dt>Credits</dt><dd>4 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><span class="unit">Electric charge &amp; fields</span></li><li><span class="unit">Gauss's law</span></li><li><span class="unit">Electric potential &amp; capacitance</span></li><li><a class="unit" href="/resources/rc-circuit-lab/" target="_blank" rel="noopener">Current &amp; DC circuits (incl. RC)</a></li><li><span class="unit">Magnetic fields &amp; forces</span></li><li><span class="unit">Induction (Faraday's law)</span></li><li><span class="unit">EM waves &amp; Maxwell's equations</span></li><li><span class="unit">AC circuits <span class="some">· some sections</span></span></li><li><span class="unit">Optics <span class="some">· some sections</span></span></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=fau-phy2049" data-course="fau-phy2049">Get help with PHY 2049</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%202049%20at%20FAU%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="fau-phy2049">or message me on WhatsApp</a>
+        </div>
         <p class="flag check">For physics and other science majors; engineering majors take PHY 2044.</p>
         <p class="src"><a href="https://www.fau.edu/uas/documents/2026-2027/physics.pdf" target="_blank" rel="noopener" aria-label="Source for PHY 2049 at FAU (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=fau-phy2049" data-course="fau-phy2049">Get help with PHY 2049</a></div>
       </article>
       </div>
       <div class="school-group" data-school="mdc">
@@ -698,9 +738,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Preparatory physics</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 1</dd></div><div><dt>Before this course</dt><dd>MAC 1105 (College Algebra)</dd></div><div><dt>Who takes it</dt><dd>Students without high school physics</dd></div><div><dt>Credits</dt><dd>3</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><span class="unit">Units &amp; measurement</span></li><li><a class="unit" href="/resources/motion-graphs-lab/" target="_blank" rel="noopener">Motion (kinematics)</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Forces &amp; Newton's laws</a></li><li><span class="unit">Conservation laws</span></li><li><span class="unit">Basic field concepts</span></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=mdc-phy1025" data-course="mdc-phy1025">Get help with PHY 1025</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%201025%20at%20MDC%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="mdc-phy1025">or message me on WhatsApp</a>
+        </div>
         <p class="flag check">A bridge from high school to college physics, with a focus on problem solving.</p>
         <p class="src"><a href="https://www2.mdc.edu/asa/documents/competencies/pdf/PHY1025%20Basic%20Physics.pdf" target="_blank" rel="noopener" aria-label="Source for PHY 1025 at MDC (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=mdc-phy1025" data-course="mdc-phy1025">Get help with PHY 1025</a></div>
       </article>
       <article class="card" id="mdc-phy2053" data-school="mdc" data-group="alg1" data-code="PHY 2053" data-lab="PHY 2053L" data-title="Physics (without Calculus) 1">
         <div class="card-top">
@@ -711,9 +755,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics I (algebra-based)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 2–3</dd></div><div><dt>Before this course</dt><dd>MAC 1114 or MAC 1147 (trigonometry)</dd></div><div><dt>Who takes it</dt><dd>Biology, pre-med and other pre-health students</dd></div><div><dt>Credits</dt><dd>3 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><a class="unit" href="/resources/motion-graphs-lab/" target="_blank" rel="noopener">Motion (kinematics)</a></li><li><a class="unit" href="/resources/projectile-motion-lab/" target="_blank" rel="noopener">Projectile motion</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Forces &amp; Newton's laws</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Work &amp; energy</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Momentum &amp; collisions</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Rotation &amp; torque</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Oscillations</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Waves &amp; sound</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Heat &amp; thermodynamics</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Fluids <span class="some">· some sections</span></a></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=mdc-phy2053" data-course="mdc-phy2053">Get help with PHY 2053</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%202053%20at%20MDC%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="mdc-phy2053">or message me on WhatsApp</a>
+        </div>
         
         <p class="src"><a href="https://www.mdc.edu/asa/documents/competencies/pdf/PHY2053%20Physics%20(without%20Calculus)%201.pdf" target="_blank" rel="noopener" aria-label="Source for PHY 2053 at MDC (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=mdc-phy2053" data-course="mdc-phy2053">Get help with PHY 2053</a></div>
       </article>
       <article class="card" id="mdc-phy2054" data-school="mdc" data-group="alg2" data-code="PHY 2054" data-lab="PHY 2054L" data-title="Physics (without Calculus) 2">
         <div class="card-top">
@@ -724,9 +772,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics II (algebra-based)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 2–3</dd></div><div><dt>Before this course</dt><dd>PHY 2053</dd></div><div><dt>Who takes it</dt><dd>Biology, pre-med and other pre-health students</dd></div><div><dt>Credits</dt><dd>3 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><span class="unit">Electric charge &amp; fields</span></li><li><span class="unit">Electric potential &amp; capacitance</span></li><li><a class="unit" href="/resources/rc-circuit-lab/" target="_blank" rel="noopener">Current &amp; DC circuits (incl. RC)</a></li><li><span class="unit">Magnetic fields &amp; forces</span></li><li><span class="unit">Induction (Faraday's law)</span></li><li><span class="unit">Optics</span></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=mdc-phy2054" data-course="mdc-phy2054">Get help with PHY 2054</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%202054%20at%20MDC%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="mdc-phy2054">or message me on WhatsApp</a>
+        </div>
         
         <p class="src"><a href="https://mdc.edu/asa/documents/competencies/pdf/PHY2054%20Physics%20(without%20Calculus)%202.pdf" target="_blank" rel="noopener" aria-label="Source for PHY 2054 at MDC (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=mdc-phy2054" data-course="mdc-phy2054">Get help with PHY 2054</a></div>
       </article>
       <article class="card" id="mdc-phy2048" data-school="mdc" data-group="calc1" data-code="PHY 2048" data-lab="PHY 2048L" data-title="Physics with Calculus 1">
         <div class="card-top">
@@ -737,9 +789,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics I with calculus (mechanics)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 1, second term</dd></div><div><dt>Before this course</dt><dd>High school physics, PHY 1025 or PHY 2053 (or department approval), plus MAC 2311</dd></div><div><dt>Who takes it</dt><dd>Engineering and physical-science majors</dd></div><div><dt>Credits</dt><dd>4 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><a class="unit" href="/resources/motion-graphs-lab/" target="_blank" rel="noopener">Motion (kinematics)</a></li><li><a class="unit" href="/resources/projectile-motion-lab/" target="_blank" rel="noopener">Projectile motion</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Forces &amp; Newton's laws</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Work &amp; energy</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Momentum &amp; collisions</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Rotation &amp; torque</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Fluids</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Oscillations</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Waves &amp; sound</a></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=mdc-phy2048" data-course="mdc-phy2048">Get help with PHY 2048</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%202048%20at%20MDC%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="mdc-phy2048">or message me on WhatsApp</a>
+        </div>
         <p class="flag check">No physics in high school? Take PHY 1025 or PHY 2053 first.</p>
         <p class="src"><a href="https://www.mdc.edu/asa/documents/competencies/pdf/PHY2048%20Physics%20with%20Calculus%201.pdf" target="_blank" rel="noopener" aria-label="Source for PHY 2048 at MDC (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=mdc-phy2048" data-course="mdc-phy2048">Get help with PHY 2048</a></div>
       </article>
       <article class="card" id="mdc-phy2049" data-school="mdc" data-group="calc2" data-code="PHY 2049" data-lab="PHY 2049L" data-title="Physics with Calculus 2">
         <div class="card-top">
@@ -750,9 +806,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics II with calculus (electricity &amp; magnetism)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 1 spring – Year 2 fall</dd></div><div><dt>Before this course</dt><dd>PHY 2048</dd></div><div><dt>Who takes it</dt><dd>Engineering and physical-science majors</dd></div><div><dt>Credits</dt><dd>4 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><span class="unit">Electric charge &amp; fields</span></li><li><span class="unit">Electric potential &amp; capacitance</span></li><li><a class="unit" href="/resources/rc-circuit-lab/" target="_blank" rel="noopener">Current &amp; DC circuits (incl. RC)</a></li><li><span class="unit">Magnetic fields &amp; forces</span></li><li><span class="unit">Induction (Faraday's law)</span></li><li><span class="unit">AC circuits</span></li><li><span class="unit">EM waves &amp; Maxwell's equations</span></li><li><span class="unit">Optics</span></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=mdc-phy2049" data-course="mdc-phy2049">Get help with PHY 2049</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%202049%20at%20MDC%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="mdc-phy2049">or message me on WhatsApp</a>
+        </div>
         
         <p class="src"><a href="https://www.mdc.edu/asa/documents/competencies/pdf/PHY2049%20Physics%20With%20Calculus%202.pdf" target="_blank" rel="noopener" aria-label="Source for PHY 2049 at MDC (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=mdc-phy2049" data-course="mdc-phy2049">Get help with PHY 2049</a></div>
       </article>
       </div>
       <div class="school-group" data-school="bc">
@@ -766,9 +826,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics I (algebra-based)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 2–3</dd></div><div><dt>Before this course</dt><dd>MAC 1114, MTB 1326, MAC 1133 or MAC 1147, with a C or better</dd></div><div><dt>Who takes it</dt><dd>Biology, pre-med and other pre-health students</dd></div><div><dt>Credits</dt><dd>3 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><a class="unit" href="/resources/motion-graphs-lab/" target="_blank" rel="noopener">Motion (kinematics)</a></li><li><a class="unit" href="/resources/projectile-motion-lab/" target="_blank" rel="noopener">Projectile motion</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Forces &amp; Newton's laws</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Work &amp; energy</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Momentum &amp; collisions</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Rotation &amp; torque</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Fluids</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Oscillations</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Waves &amp; sound</a></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=bc-phy2053" data-course="bc-phy2053">Get help with PHY 2053</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%202053%20at%20Broward%20College%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="bc-phy2053">or message me on WhatsApp</a>
+        </div>
         
         <p class="src"><a href="https://catalog.broward.edu/course-descriptions/phy/" target="_blank" rel="noopener" aria-label="Source for PHY 2053 at Broward College (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=bc-phy2053" data-course="bc-phy2053">Get help with PHY 2053</a></div>
       </article>
       <article class="card" id="bc-phy2054" data-school="bc" data-group="alg2" data-code="PHY 2054" data-lab="PHY 2054L" data-title="General Physics II">
         <div class="card-top">
@@ -779,9 +843,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics II (algebra-based)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 2–3</dd></div><div><dt>Before this course</dt><dd>PHY 2053 and PHY 2053L</dd></div><div><dt>Who takes it</dt><dd>Biology, pre-med and other pre-health students</dd></div><div><dt>Credits</dt><dd>3 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><span class="unit">Electric charge &amp; fields</span></li><li><span class="unit">Electric potential &amp; capacitance</span></li><li><a class="unit" href="/resources/rc-circuit-lab/" target="_blank" rel="noopener">Current &amp; DC circuits (incl. RC)</a></li><li><span class="unit">Magnetic fields &amp; forces</span></li><li><span class="unit">Induction (Faraday's law)</span></li><li><span class="unit">Optics</span></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=bc-phy2054" data-course="bc-phy2054">Get help with PHY 2054</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%202054%20at%20Broward%20College%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="bc-phy2054">or message me on WhatsApp</a>
+        </div>
         
         <p class="src"><a href="https://catalog.broward.edu/course-descriptions/phy/" target="_blank" rel="noopener" aria-label="Source for PHY 2054 at Broward College (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=bc-phy2054" data-course="bc-phy2054">Get help with PHY 2054</a></div>
       </article>
       <article class="card" id="bc-phy2048" data-school="bc" data-group="calc1" data-code="PHY 2048" data-lab="PHY 2048L" data-title="General Physics with Calculus I">
         <div class="card-top">
@@ -792,9 +860,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics I with calculus (mechanics)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 1–2 (Year 2 spring if you start at College Algebra)</dd></div><div><dt>Before this course</dt><dd>MAC 2311 (Calculus I) with a C or better</dd></div><div><dt>Who takes it</dt><dd>Engineering and physical-science majors</dd></div><div><dt>Credits</dt><dd>4 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><a class="unit" href="/resources/motion-graphs-lab/" target="_blank" rel="noopener">Motion (kinematics)</a></li><li><a class="unit" href="/resources/projectile-motion-lab/" target="_blank" rel="noopener">Projectile motion</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Forces &amp; Newton's laws</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Work &amp; energy</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Momentum &amp; collisions</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Rotation &amp; torque</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Fluids</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Oscillations</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Waves &amp; sound</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Heat &amp; thermodynamics</a></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=bc-phy2048" data-course="bc-phy2048">Get help with PHY 2048</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%202048%20at%20Broward%20College%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="bc-phy2048">or message me on WhatsApp</a>
+        </div>
         <p class="flag check">Starting at College Algebra? On the Broward → FAU electrical engineering plan, PHY 2048 comes in Year 2, spring, with Calculus II.</p>
         <p class="src"><a href="https://catalog.broward.edu/course-descriptions/phy/" target="_blank" rel="noopener" aria-label="Source for PHY 2048 at Broward College (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=bc-phy2048" data-course="bc-phy2048">Get help with PHY 2048</a></div>
       </article>
       <article class="card" id="bc-phy2049" data-school="bc" data-group="calc2" data-code="PHY 2049" data-lab="PHY 2049L" data-title="General Physics with Calculus II">
         <div class="card-top">
@@ -805,9 +877,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics II with calculus (electricity &amp; magnetism)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 1 spring – Year 2 fall</dd></div><div><dt>Before this course</dt><dd>PHY 2048, plus MAC 2312 (Calculus II) before or at the same time</dd></div><div><dt>Who takes it</dt><dd>Engineering and physical-science majors</dd></div><div><dt>Credits</dt><dd>4 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><span class="unit">Electric charge &amp; fields</span></li><li><span class="unit">Electric potential &amp; capacitance</span></li><li><a class="unit" href="/resources/rc-circuit-lab/" target="_blank" rel="noopener">Current &amp; DC circuits (incl. RC)</a></li><li><span class="unit">Magnetic fields &amp; forces</span></li><li><span class="unit">Induction (Faraday's law)</span></li><li><span class="unit">Optics</span></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=bc-phy2049" data-course="bc-phy2049">Get help with PHY 2049</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%202049%20at%20Broward%20College%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="bc-phy2049">or message me on WhatsApp</a>
+        </div>
         
         <p class="src"><a href="https://catalog.broward.edu/course-descriptions/phy/" target="_blank" rel="noopener" aria-label="Source for PHY 2049 at Broward College (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=bc-phy2049" data-course="bc-phy2049">Get help with PHY 2049</a></div>
       </article>
       </div>
       <div class="school-group" data-school="um">
@@ -821,9 +897,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics I (algebra-based)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 2–3</dd></div><div><dt>Before this course</dt><dd>MTH 105 or higher (not MTH 113)</dd></div><div><dt>Who takes it</dt><dd>Biology, pre-med and other pre-health students</dd></div><div><dt>Credits</dt><dd>4 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><a class="unit" href="/resources/motion-graphs-lab/" target="_blank" rel="noopener">Motion (kinematics)</a></li><li><a class="unit" href="/resources/projectile-motion-lab/" target="_blank" rel="noopener">Projectile motion</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Forces &amp; Newton's laws</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Work &amp; energy</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Momentum &amp; collisions</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Rotation &amp; torque</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Fluids</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Waves &amp; sound</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Heat &amp; thermodynamics</a></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=um-phy101" data-course="um-phy101">Get help with PHY 101</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%20101%20at%20UM%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="um-phy101">or message me on WhatsApp</a>
+        </div>
         
         <p class="src"><a href="https://bulletin.miami.edu/courses-az/phy/" target="_blank" rel="noopener" aria-label="Source for PHY 101 at UM (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=um-phy101" data-course="um-phy101">Get help with PHY 101</a></div>
       </article>
       <article class="card" id="um-phy102" data-school="um" data-group="alg2" data-code="PHY 102" data-lab="PHY 108" data-title="College Physics II">
         <div class="card-top">
@@ -834,9 +914,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics II (algebra-based)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 2–3</dd></div><div><dt>Before this course</dt><dd>PHY 101</dd></div><div><dt>Who takes it</dt><dd>Biology, pre-med and other pre-health students</dd></div><div><dt>Credits</dt><dd>4 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><span class="unit">Electric charge &amp; fields</span></li><li><span class="unit">Electric potential &amp; capacitance</span></li><li><a class="unit" href="/resources/rc-circuit-lab/" target="_blank" rel="noopener">Current &amp; DC circuits (incl. RC)</a></li><li><span class="unit">Magnetic fields &amp; forces</span></li><li><span class="unit">Induction (Faraday's law)</span></li><li><span class="unit">EM waves &amp; Maxwell's equations</span></li><li><span class="unit">Optics</span></li><li><span class="unit">Modern physics</span></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=um-phy102" data-course="um-phy102">Get help with PHY 102</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%20102%20at%20UM%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="um-phy102">or message me on WhatsApp</a>
+        </div>
         
         <p class="src"><a href="https://bulletin.miami.edu/courses-az/phy/" target="_blank" rel="noopener" aria-label="Source for PHY 102 at UM (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=um-phy102" data-course="um-phy102">Get help with PHY 102</a></div>
       </article>
       <article class="card" id="um-phy201" data-school="um" data-group="calc1" data-code="PHY 201" data-lab="PHY 106" data-title="University Physics I for the Sciences">
         <div class="card-top">
@@ -847,9 +931,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics I with calculus (mechanics)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 1, second term</dd></div><div><dt>Before this course</dt><dd>Calculus I (MTH 141, 151, 161 or 171), plus MTH 162 or 172 before or at the same time</dd></div><div><dt>Who takes it</dt><dd>Engineering and physical-science majors</dd></div><div><dt>Credits</dt><dd>4 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><a class="unit" href="/resources/motion-graphs-lab/" target="_blank" rel="noopener">Motion (kinematics)</a></li><li><a class="unit" href="/resources/projectile-motion-lab/" target="_blank" rel="noopener">Projectile motion</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Forces &amp; Newton's laws</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Work &amp; energy</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Momentum &amp; collisions</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Rotation &amp; torque</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Oscillations</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Fluids</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Waves &amp; sound</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Heat &amp; thermodynamics</a></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=um-phy201" data-course="um-phy201">Get help with PHY 201</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%20201%20at%20UM%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="um-phy201">or message me on WhatsApp</a>
+        </div>
         <p class="flag check">The science-major version: one semester that also covers heat, fluids and waves.</p>
         <p class="src"><a href="https://bulletin.miami.edu/courses-az/phy/" target="_blank" rel="noopener" aria-label="Source for PHY 201 at UM (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=um-phy201" data-course="um-phy201">Get help with PHY 201</a></div>
       </article>
       <article class="card" id="um-phy221" data-school="um" data-group="calc1" data-code="PHY 221" data-title="University Physics I">
         <div class="card-top">
@@ -860,9 +948,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics I with calculus (mechanics)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 1, fall (EE plan)</dd></div><div><dt>Before this course</dt><dd>Calculus I (MTH 141, 151, 161 or 171); MTH 151 can be taken at the same time</dd></div><div><dt>Who takes it</dt><dd>Engineering and physical-science majors</dd></div><div><dt>Credits</dt><dd>3</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><a class="unit" href="/resources/motion-graphs-lab/" target="_blank" rel="noopener">Motion (kinematics)</a></li><li><a class="unit" href="/resources/projectile-motion-lab/" target="_blank" rel="noopener">Projectile motion</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Forces &amp; Newton's laws</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Work &amp; energy</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Momentum &amp; collisions</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Rotation &amp; torque</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Gravitation</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Oscillations</a></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=um-phy221" data-course="um-phy221">Get help with PHY 221</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%20221%20at%20UM%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="um-phy221">or message me on WhatsApp</a>
+        </div>
         <p class="flag check">First of UM's three-semester sequence for science and engineering: mechanics through gravity and harmonic motion. No lab with this one; the PHY 106 lab goes with PHY 222.</p>
         <p class="src"><a href="https://bulletin.miami.edu/courses-az/phy/" target="_blank" rel="noopener" aria-label="Source for PHY 221 at UM (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=um-phy221" data-course="um-phy221">Get help with PHY 221</a></div>
       </article>
       <article class="card" id="um-phy222" data-school="um" data-group="calcw" data-code="PHY 222" data-lab="PHY 106" data-title="University Physics II">
         <div class="card-top">
@@ -873,9 +965,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics with calculus: fluids, waves, optics &amp; heat</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 1, spring (EE plan)</dd></div><div><dt>Before this course</dt><dd>PHY 221, plus MTH 162 or 172 before or at the same time</dd></div><div><dt>Who takes it</dt><dd>Engineering and physical-science majors</dd></div><div><dt>Credits</dt><dd>3 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Fluids</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Waves &amp; sound</a></li><li><span class="unit">Optics</span></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Heat &amp; thermodynamics</a></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=um-phy222" data-course="um-phy222">Get help with PHY 222</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%20222%20at%20UM%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="um-phy222">or message me on WhatsApp</a>
+        </div>
         <p class="flag check">Second of three. Despite the name, this isn't the electricity course: that's PHY 223.</p>
         <p class="src"><a href="https://bulletin.miami.edu/courses-az/phy/" target="_blank" rel="noopener" aria-label="Source for PHY 222 at UM (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=um-phy222" data-course="um-phy222">Get help with PHY 222</a></div>
       </article>
       <article class="card" id="um-phy202" data-school="um" data-group="calc2" data-code="PHY 202" data-lab="PHY 108" data-title="University Physics II for the Sciences">
         <div class="card-top">
@@ -886,9 +982,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics II with calculus (electricity &amp; magnetism)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 1 spring – Year 2 fall</dd></div><div><dt>Before this course</dt><dd>PHY 201</dd></div><div><dt>Who takes it</dt><dd>Engineering and physical-science majors</dd></div><div><dt>Credits</dt><dd>4 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><span class="unit">Electric charge &amp; fields</span></li><li><span class="unit">Electric potential &amp; capacitance</span></li><li><a class="unit" href="/resources/rc-circuit-lab/" target="_blank" rel="noopener">Current &amp; DC circuits (incl. RC)</a></li><li><span class="unit">Magnetic fields &amp; forces</span></li><li><span class="unit">Induction (Faraday's law)</span></li><li><span class="unit">EM waves &amp; Maxwell's equations</span></li><li><span class="unit">Optics</span></li><li><span class="unit">Modern physics</span></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=um-phy202" data-course="um-phy202">Get help with PHY 202</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%20202%20at%20UM%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="um-phy202">or message me on WhatsApp</a>
+        </div>
         
         <p class="src"><a href="https://bulletin.miami.edu/courses-az/phy/" target="_blank" rel="noopener" aria-label="Source for PHY 202 at UM (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=um-phy202" data-course="um-phy202">Get help with PHY 202</a></div>
       </article>
       <article class="card" id="um-phy223" data-school="um" data-group="calc2" data-code="PHY 223" data-lab="PHY 108" data-title="University Physics III">
         <div class="card-top">
@@ -899,9 +999,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics II with calculus (electricity &amp; magnetism)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 2, fall (EE plan)</dd></div><div><dt>Before this course</dt><dd>PHY 221, plus MTH 162 or 172 before or at the same time</dd></div><div><dt>Who takes it</dt><dd>Engineering and physical-science majors</dd></div><div><dt>Credits</dt><dd>3 + 1 lab</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><span class="unit">Electric charge &amp; fields</span></li><li><span class="unit">Gauss's law</span></li><li><span class="unit">Electric potential &amp; capacitance</span></li><li><a class="unit" href="/resources/rc-circuit-lab/" target="_blank" rel="noopener">Current &amp; DC circuits (incl. RC)</a></li><li><span class="unit">Magnetic fields &amp; forces</span></li><li><span class="unit">Induction (Faraday's law)</span></li><li><span class="unit">EM waves &amp; Maxwell's equations</span></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=um-phy223" data-course="um-phy223">Get help with PHY 223</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%20223%20at%20UM%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="um-phy223">or message me on WhatsApp</a>
+        </div>
         <p class="flag check">Electricity and magnetism through Maxwell's equations. It needs PHY 221, not PHY 222.</p>
         <p class="src"><a href="https://bulletin.miami.edu/courses-az/phy/" target="_blank" rel="noopener" aria-label="Source for PHY 223 at UM (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=um-phy223" data-course="um-phy223">Get help with PHY 223</a></div>
       </article>
       </div>
       <div class="school-group" data-school="nsu">
@@ -915,10 +1019,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics I (algebra-based)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 2–3</dd></div><div><dt>Before this course</dt><dd>MATH 1250 or MATH 2100</dd></div><div><dt>Who takes it</dt><dd>Biology, pre-med and other pre-health students</dd></div><div><dt>Credits</dt><dd>4, lab included</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><a class="unit" href="/resources/motion-graphs-lab/" target="_blank" rel="noopener">Motion (kinematics)</a></li><li><a class="unit" href="/resources/projectile-motion-lab/" target="_blank" rel="noopener">Projectile motion</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Forces &amp; Newton's laws</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Work &amp; energy</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Momentum &amp; collisions</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Rotation &amp; torque</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Oscillations</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Waves &amp; sound</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Heat &amp; thermodynamics</a></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=nsu-phys2350" data-course="nsu-phys2350">Get help with PHYS 2350</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHYS%202350%20at%20NSU%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="nsu-phys2350">or message me on WhatsApp</a>
+        </div>
         
         <p class="flag">Based on an older catalog description. Confirm with your syllabus.</p>
         <p class="src"><a href="https://www.nova.edu/publications/undergrad-catalog-2014-2015/429" target="_blank" rel="noopener" aria-label="Source for PHYS 2350 at NSU (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=nsu-phys2350" data-course="nsu-phys2350">Get help with PHYS 2350</a></div>
       </article>
       <article class="card" id="nsu-phys2360" data-school="nsu" data-group="alg2" data-code="PHYS 2360" data-title="General Physics II/Lab">
         <div class="card-top">
@@ -929,10 +1037,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics II (algebra-based)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 2–3</dd></div><div><dt>Before this course</dt><dd>PHYS 2350, plus MATH 1250 or MATH 2100</dd></div><div><dt>Who takes it</dt><dd>Biology, pre-med and other pre-health students</dd></div><div><dt>Credits</dt><dd>4, lab included</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><span class="unit">Electric charge &amp; fields</span></li><li><span class="unit">Electric potential &amp; capacitance</span></li><li><a class="unit" href="/resources/rc-circuit-lab/" target="_blank" rel="noopener">Current &amp; DC circuits (incl. RC)</a></li><li><span class="unit">Magnetic fields &amp; forces</span></li><li><span class="unit">Induction (Faraday's law)</span></li><li><span class="unit">Optics</span></li><li><span class="unit">Modern physics</span></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=nsu-phys2360" data-course="nsu-phys2360">Get help with PHYS 2360</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHYS%202360%20at%20NSU%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="nsu-phys2360">or message me on WhatsApp</a>
+        </div>
         
         <p class="flag">Based on an older catalog description. Confirm with your syllabus.</p>
         <p class="src"><a href="https://www.nova.edu/publications/undergrad-catalog-2014-2015/429" target="_blank" rel="noopener" aria-label="Source for PHYS 2360 at NSU (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=nsu-phys2360" data-course="nsu-phys2360">Get help with PHYS 2360</a></div>
       </article>
       <article class="card" id="nsu-phys2400" data-school="nsu" data-group="calc1" data-code="PHYS 2400" data-title="Physics I/Lab">
         <div class="card-top">
@@ -943,10 +1055,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics I with calculus (mechanics)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 2 for engineering</dd></div><div><dt>Before this course</dt><dd>MATH 2200 (Calculus II)</dd></div><div><dt>Who takes it</dt><dd>Engineering and physical-science majors</dd></div><div><dt>Credits</dt><dd>4, lab included</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><a class="unit" href="/resources/motion-graphs-lab/" target="_blank" rel="noopener">Motion (kinematics)</a></li><li><a class="unit" href="/resources/projectile-motion-lab/" target="_blank" rel="noopener">Projectile motion</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Forces &amp; Newton's laws</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Work &amp; energy</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Momentum &amp; collisions</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Rotation &amp; torque</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Gravitation</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Oscillations</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Waves &amp; sound</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Fluids</a></li><li><a class="unit" href="/resources/phy-2053-formula-cards/" target="_blank" rel="noopener">Heat &amp; thermodynamics</a></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=nsu-phys2400" data-course="nsu-phys2400">Get help with PHYS 2400</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHYS%202400%20at%20NSU%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="nsu-phys2400">or message me on WhatsApp</a>
+        </div>
         <p class="flag check">Required for NSU's BS in Engineering.</p>
         <p class="flag">Based on an older catalog description. Confirm with your syllabus.</p>
         <p class="src"><a href="https://hcas.nova.edu/degrees/bachelors/engineering/curriculum.html" target="_blank" rel="noopener" aria-label="Source for PHYS 2400 at NSU (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=nsu-phys2400" data-course="nsu-phys2400">Get help with PHYS 2400</a></div>
       </article>
       <article class="card" id="nsu-phys2500" data-school="nsu" data-group="calc2" data-code="PHYS 2500" data-title="Physics II/Lab">
         <div class="card-top">
@@ -957,10 +1073,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="desc">Physics II with calculus (electricity &amp; magnetism)</p>
         <dl class="meta"><div><dt>Typical year</dt><dd>Year 2 for engineering</dd></div><div><dt>Before this course</dt><dd>PHYS 2400</dd></div><div><dt>Who takes it</dt><dd>Engineering and physical-science majors</dd></div><div><dt>Credits</dt><dd>4, lab included</dd></div></dl>
         <div class="covers"><p class="h">What it covers</p><ul class="units"><li><span class="unit">Electric charge &amp; fields</span></li><li><span class="unit">Electric potential &amp; capacitance</span></li><li><a class="unit" href="/resources/rc-circuit-lab/" target="_blank" rel="noopener">Current &amp; DC circuits (incl. RC)</a></li><li><span class="unit">AC circuits</span></li><li><span class="unit">Magnetic fields &amp; forces</span></li><li><span class="unit">EM waves &amp; Maxwell's equations</span></li><li><span class="unit">Optics</span></li><li><span class="unit">Modern physics</span></li></ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=nsu-phys2500" data-course="nsu-phys2500">Get help with PHYS 2500</a>
+          <p class="cta-note">Free 20-min intro call. Bring your syllabus.</p>
+          <a class="cta-wa" href="https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHYS%202500%20at%20NSU%20and%20I%27d%20like%20help." target="_blank" rel="noopener" data-wa-course="nsu-phys2500">or message me on WhatsApp</a>
+        </div>
         <p class="flag check">Also introduces diodes and transistors.</p>
         <p class="flag">Based on an older catalog description. Confirm with your syllabus.</p>
         <p class="src"><a href="https://hcas.nova.edu/degrees/bachelors/engineering/curriculum.html" target="_blank" rel="noopener" aria-label="Source for PHYS 2500 at NSU (opens in a new tab)">Source</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=nsu-phys2500" data-course="nsu-phys2500">Get help with PHYS 2500</a></div>
       </article>
       </div>
       <button type="button" class="btn btn-ghost showall" id="showall" hidden></button>
@@ -1216,7 +1336,8 @@ document.addEventListener("click", e => {
    State: one of school (+ optional group), group, course (a "Browse by school" link) or a typed query.
    Analytics (dataLayer, no personal data, never the typed text):
      select_content  content_type course_finder_school | course_finder_group | course_finder_search, item_id
-     contact_click   contact_method book_from_course, item_id = course id ("Get help with …") */
+     contact_click   contact_method book_from_course, item_id = course id ("Get help with …")
+     contact_click   contact_method whatsapp_from_course, item_id = course id (the card's WhatsApp link; never the message) */
 (function () {
   "use strict";
   var D = {"schools":{"fiu":"FIU","fau":"FAU","mdc":"MDC","bc":"Broward College","um":"UM","nsu":"NSU"},"schoolOrder":["fiu","fau","mdc","bc","um","nsu"],"groups":{"prep":"Preparatory physics","alg1":"Physics I (algebra-based)","alg2":"Physics II (algebra-based)","calc1":"Physics I with calculus (mechanics)","calcw":"Physics with calculus: fluids, waves, optics & heat","calc2":"Physics II with calculus (electricity & magnetism)"},"order":{"prep":0,"alg1":1,"alg2":2,"calc1":3,"calcw":4,"calc2":5},"s":{"count1":"1 course {where}","countN":"{n} courses {where}","at":"at {school}","matching":"matching “{q}”","ofGroup":"· {group}","none":"No course matches “{q}”. Try the number only (e.g. 2048), or pick your school.","showAll":"Show all courses at {school}"}};
@@ -1323,10 +1444,12 @@ document.addEventListener("click", e => {
     }, 800);
   });
 
-  // "Get help with PHY 2048" -> the booking page with ?course=<id>
+  // "Get help with PHY 2048" -> the booking page with ?course=<id>; the card's WhatsApp link (prefilled message)
   results.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[data-course]");
     if (a) track("contact_click", { contact_method: "book_from_course", item_id: a.dataset.course, link_location: "course_card" });
+    var w = e.target.closest && e.target.closest("a[data-wa-course]");
+    if (w) track("contact_click", { contact_method: "whatsapp_from_course", item_id: w.dataset.waCourse, link_location: "course_card" });
   });
 
   // a link straight to a card (#fiu-phy2048, e.g. from another page) shows that card

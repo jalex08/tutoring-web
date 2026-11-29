@@ -941,6 +941,8 @@ const COURSE_UI_EN = {
   older: "Based on an older catalog description. Confirm with your syllabus.",
   source: "Source", sourceLabel: "Source for {code} at {school} (opens in a new tab)",
   help: "Get help with {code}",
+  helpNote: "Free 20-min intro call. Bring your syllabus.", wa: "or message me on WhatsApp",
+  waMsg: "Hi Jose, I'm taking {code} at {school} and I'd like help.",
   count1: "1 course {where}", countN: "{n} courses {where}", at: "at {school}", matching: "matching “{q}”", ofGroup: "· {group}",
   none: "No course matches “{q}”. Try the number only (e.g. 2048), or pick your school.",
   showAll: "Show all courses at {school}",
@@ -995,9 +997,13 @@ function courseParts(D, lang) {
         <p class="desc">${h(g[lang])}</p>
         <dl class="meta">${row(U.year, D.years[c.year][lang])}${row(U.prereq, c.prereq[lang])}${row(U.who, tr.who[lang])}${row(U.credits, credits)}</dl>
         <div class="covers"><p class="h">${h(U.covers)}</p><ul class="units">${c.topics.map((k) => chip(k, false)).join("")}${(c.topicsSome || []).map((k) => chip(k, true)).join("")}</ul></div>
+        <div class="card-cta">
+          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=${c.id}" data-course="${c.id}">${h(fmt(U.help, { code: c.code }))}</a>
+          <p class="cta-note">${h(U.helpNote)}</p>
+          <a class="cta-wa" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(fmt(U.waMsg, { code: c.code, school: S.short })).replace(/'/g, "%27")}" target="_blank" rel="noopener" data-wa-course="${c.id}">${h(U.wa)}</a>
+        </div>
         ${(c.notes || []).map((n) => `<p class="flag check">${h(n[lang])}</p>`).join("\n        ")}${c.status === "older-description" ? `\n        <p class="flag">${h(U.older)}</p>` : ""}
         <p class="src"><a href="${h(src.url)}" target="_blank" rel="noopener" aria-label="${h(fmt(U.sourceLabel, { code: c.code, school: S.short }))}">${h(U.source)}</a></p>
-        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=${c.id}" data-course="${c.id}">${h(fmt(U.help, { code: c.code }))}</a></div>
       </article>`;
   };
 

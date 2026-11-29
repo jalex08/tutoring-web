@@ -636,6 +636,17 @@ srv.listen(0, async () => {
     assert.doesNotMatch(cpEs, /href="\/resources\//);
     assert.ok(cpEn.includes('href="/book/?topic=physics&amp;course=fiu-phy2048" data-course="fiu-phy2048">Get help with PHY 2048</a>'));
     assert.ok(cpEs.includes('href="/es/reservar/?topic=physics&amp;course=fiu-phy2048" data-course="fiu-phy2048">Ayuda con PHY 2048</a>'));
+    // card CTA: primary button, note, WhatsApp link with the prefilled message (number from CONFIG), right after "What it covers"
+    const wa = (h, id) => (h.match(new RegExp(`<a class="cta-wa" href="([^"]+)" target="_blank" rel="noopener" data-wa-course="${id}">`)) || [])[1];
+    assert.equal(wa(cpEn, "fiu-phy2053"), "https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%202053%20at%20FIU%20and%20I%27d%20like%20help.");
+    assert.equal(wa(cpEn, "um-phy221"), "https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%20221%20at%20UM%20and%20I%27d%20like%20help.");
+    assert.equal(wa(cpEs, "fiu-phy2053"), "https://wa.me/17868329107?text=Hola%20Jose%2C%20estoy%20en%20PHY%202053%20en%20FIU%20y%20quiero%20ayuda.");
+    assert.equal(wa(cpEs, "um-phy221"), "https://wa.me/17868329107?text=Hola%20Jose%2C%20estoy%20en%20PHY%20221%20en%20UM%20y%20quiero%20ayuda.");
+    for (const [h, note, link] of [[cpEn, "Free 20-min intro call. Bring your syllabus.", "or message me on WhatsApp"], [cpEs, "Llamada gratis de 20 min. Trae tu syllabus.", "o escríbeme por WhatsApp"]]) {
+      assert.equal((h.match(/<\/ul><\/div>\n\s*<div class="card-cta">\n\s*<a class="btn btn-primary btn-sm" href="\/(es\/reservar|book)\/\?topic=physics&amp;course=[\w-]+" data-course="[\w-]+">[^<]+<\/a>\n\s*<p class="cta-note">([^<]+)<\/p>\n\s*<a class="cta-wa"[^>]*>([^<]+)<\/a>/g) || []).length, 29);
+      assert.ok(h.includes(`<p class="cta-note">${note}</p>`) && h.includes(`>${link}</a>`));
+      assert.match(h, /track\("contact_click", \{ contact_method: "whatsapp_from_course", item_id: w\.dataset\.waCourse/);
+    }
     const fiu2053 = (h) => h.slice(h.indexOf('id="fiu-phy2053"'), h.indexOf("</article>", h.indexOf('id="fiu-phy2053"')));
     assert.match(fiu2053(cpEn), /Heat &amp; thermodynamics <span class="some">· some sections<\/span>/);
     assert.match(fiu2053(cpEs), /Calor y termodinámica <span class="some">· algunas secciones<\/span>/);
