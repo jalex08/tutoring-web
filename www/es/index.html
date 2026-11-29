@@ -213,6 +213,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .legal-links{display:flex;flex-wrap:wrap;align-items:center}
   .legal-links li + li::before{content:"\00B7";color:var(--muted);padding:0 8px}
   .legal-links a[aria-current="page"]{color:var(--graphite);text-decoration:none;border-bottom:2px solid var(--ink)}
+  /* Google line: same look as the policy links, but the dot ends the first item instead of starting
+     the second, so when the line wraps the dot stays at the end of the line above */
+  .foot-google{list-style:none;margin:2px 0;padding:0;display:flex;flex-wrap:wrap;align-items:center}
+  .foot-google li:not(:last-child)::after{content:"\00B7";color:var(--muted);padding:0 8px}
   /* contact rows: icon + label + detail, one full-width link each */
   .contact-rows{margin-bottom:6px}
   .contact-rows li{border-bottom:1px solid #E3EDDD}
@@ -577,7 +581,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     "@id": "https://josediaztutoring.com/#jose"
    },
    "sameAs": [
-    "https://www.linkedin.com/in/jalex-diaz/"
+    "https://www.linkedin.com/in/jalex-diaz/",
+    "https://www.google.com/maps?cid=598359523323591617"
    ],
    "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -1489,6 +1494,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2 class="foot-h">Jose Diaz Tutoring</h2>
       <p data-i18n="foot">Tutorías de matemáticas, física e ingeniería, en línea y en el sur de Florida.</p>
       <p data-i18n="footArea">En persona en Broward y Miami-Dade · En línea desde cualquier lugar</p>
+      <!-- Google links: hidden until their CONFIG value is set. A link whose value isn't set is removed
+           (and the whole line when neither is), by the script at the end of www/index.html and by
+           scripts/build.js for the static footers, so the dot separator never dangles. -->
+      <ul class="foot-google" id="foot-google" hidden>
+        <li id="foot-gbp"><a href="#" target="_blank" rel="noopener" data-contact="google" data-loc="footer_gbp" data-i18n="footGbp">Encuéntranos en Google</a></li>
+        <li id="foot-review"><a href="#" target="_blank" rel="noopener" data-contact="google" data-loc="footer_review" data-i18n="footReview">Deja tu reseña</a></li>
+      </ul>
       <p class="foot-exams"><a href="/es/examenes/" data-i18n="footExams">Calendario de exámenes</a></p>
       <p class="foot-exams"><a href="/es/recursos/" data-i18n="footResources">Recursos</a></p>
     </div>
@@ -1514,10 +1526,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="contact-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 1 0 -4 0"/><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/></svg></span>
           <span class="contact-txt"><span class="contact-label">LinkedIn</span> <span class="contact-detail" data-i18n="footLiDetail">Trayectoria profesional</span></span>
         </a></li>
-      </ul>
-      <ul class="foot-list">
-        <li id="foot-gbp" hidden><a href="#" target="_blank" rel="noopener" data-i18n="footGbp">Perfil en Google</a></li>
-        <li id="foot-review" hidden><a href="#" target="_blank" rel="noopener" data-i18n="footReview">Déjame una reseña en Google</a></li>
       </ul>
     </div>
     <div>
@@ -1676,8 +1684,8 @@ const CONFIG = {
   phone: "+1-786-832-9107",                         // shown in the footer and the structured data
   linkedin: "https://www.linkedin.com/in/jalex-diaz/",
   email: "jose@josediaztutoring.com",               // structured data; the footer mailto: link is plain HTML (keep in sync)
-  googleBusinessProfile: "[Google Business Profile URL]",
-  googleReview: "[Google review link]",             // "Leave a Google review" link in the footer
+  googleBusinessProfile: "https://www.google.com/maps?cid=598359523323591617",
+  googleReview: "https://g.page/r/CcG7rPPQzE0IEBM/review",  // "Leave a Google review" link in the footer
   engineeringDegree: "[exact engineering degree field]", // e.g. "Electrical Engineering"; added to the structured data
   // Real quotes only, in the person's own words, with their OK to publish.
   // Empty list = the testimonials section is hidden. Example entry:
@@ -1777,16 +1785,20 @@ document.addEventListener("click", e => {
   if (a.classList.contains("wa-link") || a.dataset.contact === "whatsapp") track("contact_click", { contact_method: "whatsapp", link_location: where });
   else if (href.startsWith("tel:")) track("contact_click", { contact_method: "phone", link_location: where });
   else if (href.startsWith("mailto:")) track("contact_click", { contact_method: "email", link_location: where });
+  else if (a.dataset.contact) track("contact_click", { contact_method: a.dataset.contact, link_location: where });
 });
 /* analytics:end */
 
-/* footer: links that stay hidden until their CONFIG value is set */
-function showLink(id, href, text){
-  const li = document.getElementById(id), a = li.querySelector("a");
-  a.href = href; if (text) a.textContent = text; li.hidden = false;
-}
-if (isSet(CONFIG.googleBusinessProfile)) showLink("foot-gbp", CONFIG.googleBusinessProfile);
-if (isSet(CONFIG.googleReview)) showLink("foot-review", CONFIG.googleReview);
+/* footer Google line: a link whose CONFIG value isn't set is removed; the line shows only if one is left.
+   scripts/build.js does the same for the static footers. */
+(function(){
+  const line = document.getElementById("foot-google");
+  for (const [id, url] of [["foot-gbp", CONFIG.googleBusinessProfile], ["foot-review", CONFIG.googleReview]]) {
+    const li = document.getElementById(id);
+    if (isSet(url)) li.querySelector("a").href = url; else li.remove();
+  }
+  if (line.children.length) line.hidden = false; else line.remove();
+})();
 
 /* footer contact rows, from CONFIG. A row whose value isn't set is removed (not just hidden),
    so the last visible row has no bottom border. scripts/build.js does the same for the static footers. */

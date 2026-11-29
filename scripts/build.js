@@ -392,8 +392,17 @@ const PARTS = { en: parts(enHtml), es: parts(es) };
 
 /** Footer without scripts: links whose CONFIG value is set are shown, the current page is marked. */
 function staticFooter(footer, current) {
-  for (const [id, url] of [["foot-gbp", CONFIG.googleBusinessProfile], ["foot-review", CONFIG.googleReview]]) {
-    if (isSet(url)) footer = replaceOne(footer, new RegExp(`<li id="${id}" hidden><a href="#"`), `<li id="${id}"><a href="${esc(url)}"`, id);
+  // Google line: links whose CONFIG value isn't set are left out, and the whole line if neither is set
+  const google = [["foot-gbp", CONFIG.googleBusinessProfile], ["foot-review", CONFIG.googleReview]];
+  if (google.some(([, url]) => isSet(url))) {
+    footer = replaceOne(footer, /<ul class="foot-google" id="foot-google" hidden>/, '<ul class="foot-google" id="foot-google">', "Google line");
+    for (const [id, url] of google) {
+      footer = isSet(url)
+        ? replaceOne(footer, new RegExp(`<li id="${id}"><a href="#"`), `<li id="${id}"><a href="${esc(url)}"`, id)
+        : replaceOne(footer, new RegExp(`\\n *<li id="${id}">[\\s\\S]*?</li>`), "", id);
+    }
+  } else {
+    footer = replaceOne(footer, /\n *<!-- Google links:[\s\S]*?-->\n *<ul class="foot-google"[\s\S]*?<\/ul>/, "", "Google line");
   }
   // contact rows whose CONFIG value isn't set are left out (the home page's script removes them the same way)
   for (const [id, value] of [["foot-wa", CONFIG.whatsapp], ["foot-tel", CONFIG.phone], ["foot-mail", CONFIG.email], ["foot-li", CONFIG.linkedin]]) {
