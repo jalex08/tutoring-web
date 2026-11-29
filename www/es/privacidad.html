@@ -210,6 +210,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .legal-links{display:flex;flex-wrap:wrap;align-items:center}
   .legal-links li + li::before{content:"\00B7";color:var(--muted);padding:0 8px}
   .legal-links a[aria-current="page"]{color:var(--graphite);text-decoration:none;border-bottom:2px solid var(--ink)}
+  /* Google line: same look as the policy links, but the dot ends the first item instead of starting
+     the second, so when the line wraps the dot stays at the end of the line above */
+  .foot-google{list-style:none;margin:2px 0;padding:0;display:flex;flex-wrap:wrap;align-items:center}
+  .foot-google li:not(:last-child)::after{content:"\00B7";color:var(--muted);padding:0 8px}
   /* contact rows: icon + label + detail, one full-width link each */
   .contact-rows{margin-bottom:6px}
   .contact-rows li{border-bottom:1px solid #E3EDDD}
@@ -550,6 +554,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2 class="foot-h">Jose Diaz Tutoring</h2>
       <p data-i18n="foot">Tutorías de matemáticas, física e ingeniería, en línea y en el sur de Florida.</p>
       <p data-i18n="footArea">En persona en Broward y Miami-Dade · En línea desde cualquier lugar</p>
+      <!-- Google links: hidden until their CONFIG value is set. A link whose value isn't set is removed
+           (and the whole line when neither is), by the script at the end of www/index.html and by
+           scripts/build.js for the static footers, so the dot separator never dangles. -->
+      <ul class="foot-google" id="foot-google">
+        <li id="foot-gbp"><a href="https://www.google.com/maps?cid=598359523323591617" target="_blank" rel="noopener" data-contact="google" data-loc="footer_gbp" data-i18n="footGbp">Encuéntranos en Google</a></li>
+        <li id="foot-review"><a href="https://g.page/r/CcG7rPPQzE0IEBM/review" target="_blank" rel="noopener" data-contact="google" data-loc="footer_review" data-i18n="footReview">Deja tu reseña</a></li>
+      </ul>
       <p class="foot-exams"><a href="/es/examenes/" data-i18n="footExams">Calendario de exámenes</a></p>
       <p class="foot-exams"><a href="/es/recursos/" data-i18n="footResources">Recursos</a></p>
     </div>
@@ -576,10 +587,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="contact-txt"><span class="contact-label">LinkedIn</span> <span class="contact-detail" data-i18n="footLiDetail">Trayectoria profesional</span></span>
         </a></li>
       </ul>
-      <ul class="foot-list">
-        <li id="foot-gbp"><a href="https://www.google.com/maps?cid=598359523323591617" target="_blank" rel="noopener" data-i18n="footGbp">Perfil en Google</a></li>
-        <li id="foot-review"><a href="https://g.page/r/CcG7rPPQzE0IEBM/review" target="_blank" rel="noopener" data-i18n="footReview">Déjame una reseña en Google</a></li>
-      </ul>
     </div>
     <div>
       <h2 class="foot-h" data-i18n="footPolicies">Políticas</h2>
@@ -604,6 +611,7 @@ document.addEventListener("click", e => {
   if (a.classList.contains("wa-link") || a.dataset.contact === "whatsapp") track("contact_click", { contact_method: "whatsapp", link_location: where });
   else if (href.startsWith("tel:")) track("contact_click", { contact_method: "phone", link_location: where });
   else if (href.startsWith("mailto:")) track("contact_click", { contact_method: "email", link_location: where });
+  else if (a.dataset.contact) track("contact_click", { contact_method: a.dataset.contact, link_location: where });
 });
 /* analytics:end */
 </script>
