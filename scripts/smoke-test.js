@@ -162,12 +162,12 @@ srv.listen(0, async () => {
   }
   // Fix for Safari's 7-day limit on JS-set cookies: every HTML page re-sends a valid lang cookie
   const html = ["/", "/es/", "/exams/", "/exams/algebra-1-eoc/", "/es/examenes/", "/es/examenes/eoc-algebra-1/",
-    "/privacy/", "/terms/", "/accessibility/", "/es/privacidad/", "/es/terminos/", "/es/accesibilidad/", "/book/", "/es/reservar/", "/nope"];
+    "/privacy/", "/terms/", "/accessibility/", "/es/privacidad/", "/es/terminos/", "/es/accesibilidad/", "/book/", "/es/reservar/", "/college/", "/college/physics/", "/es/universidad/", "/es/universidad/fisica/", "/nope"];
   const SET = (v) => `lang=${v}; Path=/; Max-Age=31536000; Secure; SameSite=Lax`;
   for (const p of html) {
     await check(`${p}: HTML private; Set-Cookie only echoes a valid lang cookie`, async () => {
       for (const [c, want] of [[null, null], ["en", SET("en")], ["es", SET("es")], ["fr", null]]) {
-        if (c === "es" && (p === "/" || p === "/exams/" || p === "/book/")) continue; // those 302 (checked above)
+        if (c === "es" && (p === "/" || p === "/exams/" || p === "/book/" || p === "/college/" || p === "/college/physics/")) continue; // those 302 (checked above)
         const r = await get(p, c ? withLang(c) : {});
         assert.match(r.headers.get("content-type"), /^text\/html/);
         assert.match(r.headers.get("cache-control"), /^private/, `${p} ${c}`);
@@ -550,6 +550,149 @@ srv.listen(0, async () => {
     assert.match(await (await get("/es/privacidad/")).text(), /<tr><td>Cal\.com<\/td><td>Agenda[^<]*<\/td><td>Tu nombre, tu correo y tus respuestas a las preguntas de la reserva<\/td><\/tr>/);
   });
 
+  console.log("college pages (/college/, /college/physics/ + Spanish)");
+  const COLLEGE = [
+    { en: "/college/", es: "/es/universidad/", h1: ["College tutoring", "Tutorías universitarias"], crumbs: 2 },
+    { en: "/college/physics/", es: "/es/universidad/fisica/", h1: ["Find your physics course", "Encuentra tu curso de física"], crumbs: 3 },
+  ];
+  const courseData = JSON.parse(require("node:fs").readFileSync("data/courses/physics.json", "utf8"));
+  const collegeHtml = {};
+  for (const pg of COLLEGE) {
+    for (const p of [pg.en, pg.es]) {
+      const base = p.slice(0, -1);
+      for (const v of [base, `${base}.html`, `${base}/index.html`]) {
+        await check(`${v} -> 301 ${p} (one hop)`, async () => {
+          const r = await get(v);
+          assert.equal(r.status, 301);
+          assert.equal(r.headers.get("location"), p);
+          assert.equal((await get(p)).status, 200);
+        });
+      }
+    }
+    await check(`${pg.en} with lang=es -> 302 ${pg.es} (query kept); ${pg.es} with lang=es -> 200`, async () => {
+      const r = await get(`${pg.en}?utm_source=x`, withLang("es"));
+      assert.equal(r.status, 302);
+      assert.equal(r.headers.get("location"), `${pg.es}?utm_source=x`);
+      assert.equal((await get(pg.es, withLang("es"))).status, 200);
+      assert.equal((await get(pg.en, withLang("en"))).status, 200);
+    });
+    for (const [i, lang] of ["en", "es"].entries()) {
+      const p = pg[lang];
+      const r = await get(p);
+      const h = await r.text();
+      collegeHtml[p] = h;
+      all[p] = h;
+      await check(`${p}: 200, lang, canonical, hreflang trio, one H1, BreadcrumbList, OG image`, () => {
+        assert.equal(r.status, 200);
+        assert.match(r.headers.get("cache-control"), /^private/);
+        assert.match(h, new RegExp(`<html lang="${lang}">`));
+        assert.ok(h.includes(`<link rel="canonical" href="https://josediaztutoring.com${p}">`));
+        assert.ok(h.includes(`<link rel="alternate" hreflang="en" href="https://josediaztutoring.com${pg.en}">`));
+        assert.ok(h.includes(`<link rel="alternate" hreflang="es" href="https://josediaztutoring.com${pg.es}">`));
+        assert.ok(h.includes(`<link rel="alternate" hreflang="x-default" href="https://josediaztutoring.com${pg.en}">`));
+        assert.ok(h.includes('<meta property="og:image" content="https://josediaztutoring.com/og-image.png">'));
+        assert.equal((h.match(/<h1\b/g) || []).length, 1);
+        assert.match(h, new RegExp(`<h1[^>]*>${pg.h1[i]}</h1>`));
+        assert.ok(h.includes(`<a href="${pg.en}" hreflang="en"`) && h.includes(`<a href="${pg.es}" hreflang="es"`), "EN/ES toggle links to the twin");
+        const ld = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+        assert.equal(ld.length, 1);
+        assert.equal(ld[0]["@type"], "BreadcrumbList");
+        assert.equal(ld[0].itemListElement.length, pg.crumbs);
+        assert.equal(ld[0].itemListElement.at(-1).item, `https://josediaztutoring.com${p}`);
+        assert.doesNotMatch(h, /"@type": "(Course|FAQPage)"/);
+        const desc = h.match(/<meta name="description" content="([^"]*)">/)[1];
+        assert.ok(desc.length < 160, `description ${desc.length} chars`);
+        assert.doesNotMatch(visible(h.slice(h.indexOf("<main"), h.indexOf("</main>"))), /\$\s?\d/, "no prices");
+      });
+    }
+    await check(`${pg.en} / ${pg.es}: same section ids`, () => {
+      const ids = (h) => [...h.matchAll(/<section[^>]*\sid="([^"]+)"/g)].map((m) => m[1]).join();
+      assert.equal(ids(collegeHtml[pg.es]), ids(collegeHtml[pg.en]));
+    });
+  }
+  const cpEn = collegeHtml["/college/physics/"], cpEs = collegeHtml["/es/universidad/fisica/"];
+  await check("physics: section ids tracks, find, browse, notice, help", () => {
+    assert.equal([...cpEn.matchAll(/<section[^>]*\sid="([^"]+)"/g)].map((m) => m[1]).join(), "tracks,find,browse,notice,help");
+  });
+  await check("physics: all 29 codes in the HTML 'Browse by school', every card, the two-track codes (no JavaScript needed)", () => {
+    for (const h of [cpEn, cpEs]) {
+      const browse = h.slice(h.indexOf('<ul class="browse">'), h.indexOf("</ul>", h.indexOf('<ul class="browse">')));
+      assert.equal(courseData.courses.length, 29);
+      for (const c of courseData.courses) {
+        assert.ok(browse.includes(`<a href="#${c.id}" data-course="${c.id}">${c.code}</a>`), `browse ${c.id}`);
+        assert.ok(h.includes(`<article class="card" id="${c.id}"`), `card ${c.id}`);
+      }
+      const steps = [...h.matchAll(/<button class="step"[^>]*data-group="(\w+)"[\s\S]*?<\/button>/g)];
+      assert.equal(steps.length, 4);
+      for (const [b, g] of steps) for (const c of courseData.courses.filter((x) => x.group === g)) {
+        const num = c.code.split(" ")[1];
+        assert.ok(visible(b).includes(num), `step ${g} lacks ${c.code}`);
+      }
+    }
+  });
+  await check("physics: cards link the right language's tools and booking page; 'some sections'; sources", () => {
+    assert.ok(cpEn.includes('<a class="unit" href="/resources/motion-graphs-lab/" target="_blank" rel="noopener">'));
+    assert.ok(cpEs.includes('<a class="unit" href="/es/recursos/laboratorio-de-graficas-de-movimiento/" target="_blank" rel="noopener">'));
+    assert.doesNotMatch(cpEs, /href="\/resources\//);
+    assert.ok(cpEn.includes('href="/book/?topic=physics&amp;course=fiu-phy2048" data-course="fiu-phy2048">Get help with PHY 2048</a>'));
+    assert.ok(cpEs.includes('href="/es/reservar/?topic=physics&amp;course=fiu-phy2048" data-course="fiu-phy2048">Ayuda con PHY 2048</a>'));
+    // card CTA: primary button, note, WhatsApp link with the prefilled message (number from CONFIG), right after "What it covers"
+    const wa = (h, id) => (h.match(new RegExp(`<a class="cta-wa" href="([^"]+)" target="_blank" rel="noopener" data-wa-course="${id}">`)) || [])[1];
+    assert.equal(wa(cpEn, "fiu-phy2053"), "https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%202053%20at%20FIU%20and%20I%27d%20like%20help.");
+    assert.equal(wa(cpEn, "um-phy221"), "https://wa.me/17868329107?text=Hi%20Jose%2C%20I%27m%20taking%20PHY%20221%20at%20UM%20and%20I%27d%20like%20help.");
+    assert.equal(wa(cpEs, "fiu-phy2053"), "https://wa.me/17868329107?text=Hola%20Jose%2C%20estoy%20en%20PHY%202053%20en%20FIU%20y%20quiero%20ayuda.");
+    assert.equal(wa(cpEs, "um-phy221"), "https://wa.me/17868329107?text=Hola%20Jose%2C%20estoy%20en%20PHY%20221%20en%20UM%20y%20quiero%20ayuda.");
+    for (const [h, note, link] of [[cpEn, "Free 20-min intro call. Bring your syllabus.", "or message me on WhatsApp"], [cpEs, "Llamada gratis de 20 min. Trae tu syllabus.", "o escríbeme por WhatsApp"]]) {
+      assert.equal((h.match(/<\/ul><\/div>\n\s*<div class="card-cta">\n\s*<a class="btn btn-primary btn-sm" href="\/(es\/reservar|book)\/\?topic=physics&amp;course=[\w-]+" data-course="[\w-]+">[^<]+<\/a>\n\s*<p class="cta-note">([^<]+)<\/p>\n\s*<a class="cta-wa"[^>]*>([^<]+)<\/a>/g) || []).length, 29);
+      assert.ok(h.includes(`<p class="cta-note">${note}</p>`) && h.includes(`>${link}</a>`));
+      assert.match(h, /track\("contact_click", \{ contact_method: "whatsapp_from_course", item_id: w\.dataset\.waCourse/);
+    }
+    const fiu2053 = (h) => h.slice(h.indexOf('id="fiu-phy2053"'), h.indexOf("</article>", h.indexOf('id="fiu-phy2053"')));
+    assert.match(fiu2053(cpEn), /Heat &amp; thermodynamics <span class="some">· some sections<\/span>/);
+    assert.match(fiu2053(cpEs), /Calor y termodinámica <span class="some">· algunas secciones<\/span>/);
+    assert.match(fiu2053(cpEn), /<a href="https:\/\/catalog\.fiu\.edu\/courses\/0275781" target="_blank" rel="noopener" aria-label="Source for PHY 2053 at FIU \(opens in a new tab\)">Source<\/a>/);
+    assert.doesNotMatch(cpEn, /college-course-map\.md/, "internal sources never linked");
+    assert.equal((cpEn.match(/<mark\b/g) || []).length, 1, "one highlighter");
+  });
+  await check("physics: notice with the checked date, WhatsApp + email, independence line", () => {
+    assert.match(cpEn, /checked <time class="cp-checked" datetime="2026-11-29">November 29, 2026<\/time>/);
+    assert.match(cpEs, /revisados el <time class="cp-checked" datetime="2026-11-29">29 de noviembre de 2026<\/time>/);
+    for (const h of [cpEn, cpEs]) {
+      assert.match(h, /<aside class="sheet notice"[\s\S]*?class="wa-link" href="https:\/\/wa\.me\/\d+"[\s\S]*?href="mailto:/);
+    }
+    assert.ok(cpEn.includes("Not affiliated with any school named on this site."));
+  });
+  await check("/es/universidad/fisica/: no English UI strings left", () => {
+    const v = visible(cpEs.slice(cpEs.indexOf("<main"), cpEs.indexOf("</main>")));
+    for (const s of ["Find your", "Typical year", "Before this course", "Who takes it", "What it covers", "Credits", "some sections", "Get help", "Source",
+      "Lab included", "Pick your school", "Browse by school", "Algebra track", "Calculus track", "See your course", "Physics I is the harder", "Spotted a change", "Want help",
+      "Algebra-based", "Calculus-based", "Year 1", "Year 2", "Based on an older", "Biology", "Engineering majors", "Book a free"])
+      assert.ok(!v.includes(s), `English left: "${s}"`);
+    assert.doesNotMatch(v, /(?<!\/)\blab\b/i, "English \"lab\" left (official titles like \"Physics I/Lab\" are fine)");
+    const vh = visible(collegeHtml["/es/universidad/"].slice(collegeHtml["/es/universidad/"].indexOf("<main"), collegeHtml["/es/universidad/"].indexOf("</main>")));
+    for (const s of ["College tutoring", "Courses I teach", "Book a free", "See rates", "Find your"]) assert.ok(!vh.includes(s), `hub: English left: "${s}"`);
+  });
+  await check("hub: links to the physics page, the booking page and the home page's rates, in its language; no prices", () => {
+    assert.ok(collegeHtml["/college/"].includes('href="/college/physics/"') && collegeHtml["/college/"].includes('href="/#rates"') && collegeHtml["/college/"].includes('href="/book/"'));
+    const es = collegeHtml["/es/universidad/"];
+    assert.ok(es.includes('href="/es/universidad/fisica/"') && es.includes('href="/es/#rates"') && es.includes('href="/es/reservar/"'));
+  });
+  await check("physics: finder script, analytics events, noscript fallback", () => {
+    for (const h of [cpEn, cpEs]) {
+      assert.match(h, /send\("course_finder_school", school\)/);
+      assert.match(h, /send\("course_finder_group", group\)/);
+      assert.match(h, /send\("course_finder_search", first\.id\)/);
+      assert.match(h, /track\("contact_click", \{ contact_method: "book_from_course", item_id: a\.dataset\.course/);
+      assert.match(h, /<noscript><style>\.cp-controls[^<]*\.results \.card\{display:block !important\}/);
+    }
+  });
+  await check("booking page: course labels bundled, prefill skipped while the Cal.com identifier is a placeholder", async () => {
+    const h = await (await get("/book/?topic=physics&course=fiu-phy2048")).text();
+    assert.ok(h.includes('var CAL_CLASS_FIELD = "[identifier from Cal.com]";'));
+    assert.ok(h.includes('"fiu-phy2048":"PHY 2048 (FIU)"'));
+    assert.match(h, /!\/\^\\\[\.\*\\\]\$\/\.test\(CAL_CLASS_FIELD\)/);
+  });
+
   console.log("exam calendar (site-exams secret, filled by the server)");
   const fsx = require("node:fs");
   const examCal = require("../exam-calendar.js");
@@ -775,6 +918,8 @@ srv.listen(0, async () => {
     for (const [from, h] of Object.entries(all)) {
       for (const [, href] of h.replace(/<script[\s\S]*?<\/script>/g, "").matchAll(/<a\b[^>]*\shref="([^"]*)"/g)) { // not inside scripts
         if (/^(https?:|mailto:|tel:)/.test(href) || href === "#") continue;
+        // a tool's page (/resources/<slug>/) exists only once it's published; the test store has none
+        if (/^\/(resources|es\/recursos)\/[^/#?]+\//.test(href)) continue;
         const [p, hash] = href.split("#");
         const target = p || from;
         if (!seen.has(target)) {
@@ -788,13 +933,13 @@ srv.listen(0, async () => {
       }
     }
   });
-  await check("sitemap lists all 14 pages, sitemap namespace only (hreflang lives in each page's <head>)", async () => {
+  await check("sitemap lists all 18 pages, sitemap namespace only (hreflang lives in each page's <head>)", async () => {
     const xml = await (await get("/sitemap.xml")).text();
-    assert.equal((xml.match(/<loc>/g) || []).length, 14);
+    assert.equal((xml.match(/<loc>/g) || []).length, 18);
     assert.doesNotMatch(xml, /xhtml|hreflang|changefreq|priority/);
     assert.deepEqual([...new Set(xml.match(/<\/?[a-z]+/g).map((t) => t.replace(/[<\/]/g, "")))].sort(), ["lastmod", "loc", "url", "urlset"]);
     assert.ok(xml.includes("<loc>https://josediaztutoring.com/es/terminos/</loc>"));
-    for (const p of ["/exams/", "/es/examenes/", "/exams/algebra-1-eoc/", "/es/examenes/eoc-algebra-1/", "/book/", "/es/reservar/"])
+    for (const p of ["/exams/", "/es/examenes/", "/exams/algebra-1-eoc/", "/es/examenes/eoc-algebra-1/", "/book/", "/es/reservar/", "/college/", "/es/universidad/", "/college/physics/", "/es/universidad/fisica/"])
       assert.match(xml, new RegExp(`<loc>https://josediaztutoring.com${p}</loc>\\n    <lastmod>\\d{4}-\\d\\d-\\d\\d</lastmod>`), p);
   });
   await check("robots.txt disallows /api/ and keeps the sitemap", async () => {
