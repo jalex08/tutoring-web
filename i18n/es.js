@@ -572,7 +572,7 @@ module.exports = {
   bkAlt: '<strong>¿Prefieres escribirme primero?</strong> <a href="/#contact">Envíame un mensaje</a> o escríbeme por <a class="wa-link" href="{{cfg:wa}}" target="_blank" rel="noopener" data-loc="book">WhatsApp</a>.',
 
   // --- college hub (/es/universidad/, from pages/college.html) ---
-  chTitle: "Tutor universitario de matemáticas, física e ingeniería | Miami y Broward",
+  chTitle: "Tutor universitario de matemáticas, física e ingeniería",
   chDesc: "Tutorías universitarias para FIU, FAU, MDC, Broward College, UM y NSU: cálculo, ecuaciones diferenciales, física e ingeniería, en línea o en persona.",
   chCrumb: "Universidad",
   chH1: "Tutorías universitarias",
@@ -589,7 +589,7 @@ module.exports = {
   chRates: "Ver precios",
 
   // --- college physics (/es/universidad/fisica/, from pages/college-physics.html) ---
-  cpTitle: "Tutor de física universitaria en Miami y Broward | PHY 2048, PHY 2053",
+  cpTitle: "Tutor de física universitaria | PHY 2048, PHY 2053",
   cpDesc: "Encuentra tu curso de física en FIU, FAU, MDC, Broward College, UM o NSU: qué cubre, el laboratorio, los prerrequisitos y herramientas gratis.",
   cpCrumb: "Física",
   cpH1: "Encuentra tu curso de física",

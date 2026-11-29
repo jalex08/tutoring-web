@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-TG7DX6ZB');</script>
 <!-- End Google Tag Manager -->
-<title>Tutor de física universitaria en Miami y Broward | PHY 2048, PHY 2053</title>
+<title>Tutor de física universitaria | PHY 2048, PHY 2053</title>
 <meta name="description" content="Encuentra tu curso de física en FIU, FAU, MDC, Broward College, UM o NSU: qué cubre, el laboratorio, los prerrequisitos y herramientas gratis.">
 <link rel="canonical" href="https://josediaztutoring.com/es/universidad/fisica/">
 <link rel="alternate" hreflang="en" href="https://josediaztutoring.com/college/physics/">
@@ -41,7 +41,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jose Diaz Tutoring">
-<meta property="og:title" content="Tutor de física universitaria en Miami y Broward | PHY 2048, PHY 2053">
+<meta property="og:title" content="Tutor de física universitaria | PHY 2048, PHY 2053">
 <meta property="og:description" content="Encuentra tu curso de física en FIU, FAU, MDC, Broward College, UM o NSU: qué cubre, el laboratorio, los prerrequisitos y herramientas gratis.">
 <meta property="og:locale" content="es_US">
 <meta property="og:locale:alternate" content="en_US">
@@ -1264,7 +1264,8 @@ document.addEventListener("click", e => {
     else if (course) where = fmt(D.s.at, { school: D.schools[list[0] ? list[0].dataset.school : ""] || "" });
     else if (school) where = fmt(D.s.at, { school: D.schools[school] });
     if (!query && !course && group) where += (where ? " " : "") + fmt(D.s.ofGroup, { group: D.groups[group] });
-    status.textContent = list && list.length ? fmt(list.length === 1 ? D.s.count1 : D.s.countN, { n: list.length, where: where }).trim() : "";
+    // no match: the same message in the live status line, so screen readers announce it
+    status.textContent = !list ? "" : list.length ? fmt(list.length === 1 ? D.s.count1 : D.s.countN, { n: list.length, where: where }).trim() : none.textContent;
     var back = !query && (course || (school && group));
     var backSchool = course && list[0] ? list[0].dataset.school : school;
     showall.hidden = !back;
