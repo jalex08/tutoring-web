@@ -19,6 +19,11 @@
  *                          www/book.html, www/es/reservar.html
  *                                           online booking page (Cal.com inline embed), from
  *                                           pages/book.{html,css,js}
+ *                          www/college.html, www/college/physics.html,
+ *                          www/es/universidad.html, www/es/universidad/fisica.html
+ *                                           college hub and college physics (course finder), from
+ *                                           pages/college*.{html,css,js} + data/courses/physics.json
+ *                                           (checked first by scripts/check-courses.js; errors stop the build)
  *                          www/sitemap.xml  (lastmod = date the page's own content last changed)
  *                          www/llms.txt     its price lines (between the pricing markers)
  *                          seo/pending-indexnow.json  pages whose content differs from
@@ -80,6 +85,18 @@ const examCal = require(path.join(ROOT, "exam-calendar.js"));
   }
 }
 
+// the college course data too (scripts/check-courses.js): errors stop the build
+const COURSE_DATA = "data/courses/physics.json";
+{
+  const r = require("node:child_process").spawnSync(process.execPath, [path.join(ROOT, "scripts/check-courses.js"), path.join(ROOT, COURSE_DATA)], { encoding: "utf8" });
+  process.stdout.write(r.stdout);
+  process.stderr.write(r.stderr);
+  if (r.status !== 0) {
+    console.error(`build: ${COURSE_DATA} has errors (see above)`);
+    process.exit(1);
+  }
+}
+
 const ES = require(path.join(ROOT, "i18n/es.js"));
 const pricing = require(path.join(ROOT, "pricing.js"));
 const LLMS = path.join(ROOT, "www/llms.txt");
@@ -101,9 +118,15 @@ const EXAM_PAGES = [
 ];
 // Online booking page (Cal.com inline embed): English source, URL in each language. Built files, no filling.
 const BOOK = { id: "book", src: "pages/book.html", en: "/book/", es: "/es/reservar/" };
+// College pages: English source (Spanish in i18n/es.js), URL in each language. Built files, no filling. The physics
+// page renders data/courses/physics.json into its placeholders (its content date follows that file too).
+const COLLEGE = [
+  { id: "college", src: "pages/college.html", en: "/college/", es: "/es/universidad/" },
+  { id: "physics", src: "pages/college-physics.html", en: "/college/physics/", es: "/es/universidad/fisica/", data: COURSE_DATA, js: "pages/college-physics.js", esKeys: ["cpUi"] },
+];
 // English path -> Spanish path, for links on the Spanish pages
 const RESOURCES = { en: "/resources/", es: "/es/recursos/" }; // the library; its pages are rendered by server.js (resources.js)
-const ES_PATH = { "/": "/es/", [RESOURCES.en]: RESOURCES.es, ...Object.fromEntries([...LEGAL, ...EXAM_PAGES, BOOK].map((p) => [p.en, p.es])) };
+const ES_PATH = { "/": "/es/", [RESOURCES.en]: RESOURCES.es, ...Object.fromEntries([...LEGAL, ...EXAM_PAGES, BOOK, ...COLLEGE].map((p) => [p.en, p.es])) };
 
 // --- small HTML helpers (the page is hand-written, so these stay simple) -------
 function fail(msg) {
@@ -724,17 +747,18 @@ function spanishAt(rev) {
  *  from the sources (the Spanish pages: the English source + the i18n/es.js entries it uses). */
 function sourcesOf(p) {
   if (p === "/" || p === "/es/") return { files: p === "/" ? ["www/index.html"] : ["www/index.html", "i18n/es.js"], src: "www/index.html", home: true, es: p === "/es/" };
-  const page = [...LEGAL, ...EXAM_PAGES, BOOK].find((x) => x.en === p || x.es === p);
-  const es = page.es === p;
-  return { files: es ? [page.src, "i18n/es.js"] : [page.src], src: page.src, home: false, es };
+  const page = [...LEGAL, ...EXAM_PAGES, BOOK, ...COLLEGE].find((x) => x.en === p || x.es === p);
+  const es = page.es === p, extra = page.data ? [page.data] : [];
+  return { files: [page.src, ...(es ? ["i18n/es.js"] : []), ...extra], src: page.src, home: false, es, extra, esKeys: page.esKeys || [] };
 }
 function sourceContent(p, rev) {
   const S = sourcesOf(p);
   const h = fileAt(rev, S.src);
   if (h === null) return null;
-  const own = S.home ? pageContent(h, { home: true }) : h.replace(/^<!--[\s\S]*?-->\s*/, "").replace(/<script\b[\s\S]*?<\/script>/g, "");
+  let own = S.home ? pageContent(h, { home: true }) : h.replace(/^<!--[\s\S]*?-->\s*/, "").replace(/<script\b[\s\S]*?<\/script>/g, "");
+  for (const f of S.extra || []) own += "\n" + (fileAt(rev, f) ?? ""); // data rendered into the page (course data)
   if (!S.es) return own;
-  const ES_ = spanishAt(rev), keys = new Set(S.home ? ["metaTitle", "metaDesc"] : []);
+  const ES_ = spanishAt(rev), keys = new Set([...(S.home ? ["metaTitle", "metaDesc"] : []), ...(S.esKeys || [])]);
   for (const m of own.matchAll(/data-i18n(?:-ph)?="([^"]+)"/g)) keys.add(m[1]);
   for (const m of own.matchAll(/data-i18n-attr="([^"]+)"/g)) for (const pair of m[1].split(";")) keys.add(pair.split(":")[1]);
   return own + "\n" + JSON.stringify([...keys].sort().map((k) => [k, ES_[k] ?? null]));
@@ -804,6 +828,10 @@ for (const page of EXAM_PAGES) {
 }
 
 // --- online booking page (/book/, /es/reservar/) ------------------------------------------------
+// ?course=<id> (the "Get help with …" buttons on the college pages) prefills the Cal.com "Class and school" question
+// with "PHY 2048 (FIU)": course id -> label, from the bundled course data.
+const COURSES = JSON.parse(fs.readFileSync(path.join(ROOT, COURSE_DATA), "utf8"));
+const COURSE_LABELS = Object.fromEntries(COURSES.courses.map((c) => [c.id, `${c.code} (${COURSES.schools[c.school].short})`]));
 /** The booking page in one language: the site's head, header, footer and scripts around pages/book.html. */
 function bookPage(lang) {
   const P = PARTS[lang];
@@ -888,7 +916,7 @@ ${P.analytics}
 ${P.langSwitch}
 </script>
 <script>
-${fs.readFileSync(path.join(ROOT, "pages/book.js"), "utf8").trim()}
+${replaceOne(fs.readFileSync(path.join(ROOT, "pages/book.js"), "utf8").trim(), /__COURSE_LABELS__/, () => JSON.stringify(COURSE_LABELS), "course labels placeholder in pages/book.js")}
 </script>
 </body>
 </html>
@@ -900,6 +928,222 @@ ${fs.readFileSync(path.join(ROOT, "pages/book.js"), "utf8").trim()}
   const built = { en: bookPage("en"), es: bookPage("es") };
   if (built.en.ids !== built.es.ids) fail(`${BOOK.src}: English and Spanish section ids differ (${built.en.ids} / ${built.es.ids})`);
   for (const lang of ["en", "es"]) outputs.push([outFile(BOOK[lang]), built[lang].html]);
+}
+
+// --- college pages (/college/, /college/physics/, /es/universidad/, /es/universidad/fisica/) -------------------
+// English text for what the build renders from the course data (cards, track steps, browse list, finder messages);
+// the Spanish is i18n/es.js `cpUi`, with the same keys. {x} = filled in here or by pages/college-physics.js.
+const COURSE_UI_EN = {
+  lab: "+ {code} lab", labIncluded: "Lab included",
+  year: "Typical year", prereq: "Before this course", who: "Who takes it", credits: "Credits",
+  creditsLab: "{n} + {lab} lab", creditsIncluded: "{n}, lab included", creditsOnly: "{n}",
+  covers: "What it covers", some: "· some sections",
+  older: "Based on an older catalog description. Confirm with your syllabus.",
+  source: "Source", sourceLabel: "Source for {code} at {school} (opens in a new tab)",
+  help: "Get help with {code}",
+  count1: "1 course {where}", countN: "{n} courses {where}", at: "at {school}", matching: "matching “{q}”", ofGroup: "· {group}",
+  none: "No course matches “{q}”. Try the number only (e.g. 2048), or pick your school.",
+  showAll: "Show all courses at {school}",
+};
+{
+  const a = Object.keys(COURSE_UI_EN).sort().join(), b = Object.keys(ES.cpUi || {}).sort().join();
+  if (a !== b) fail(`i18n/es.js cpUi must have the same keys as COURSE_UI_EN in scripts/build.js\n  en ${a}\n  es ${b}`);
+}
+const fmt = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (v[k] !== undefined ? v[k] : fail(`no value for {${k}} in "${s}"`)));
+const h = (s) => esc(String(s)).replace(/>/g, "&gt;");
+
+/** Everything the physics page renders from the course data, in one language. */
+function courseParts(D, lang) {
+  const U = lang === "es" ? ES.cpUi : COURSE_UI_EN;
+  const schoolKeys = Object.keys(D.schools);
+  const sorted = (list) => list.slice().sort((a, b) => D.groups[a.group].order - D.groups[b.group].order); // stable: JSON order within a group
+  const bySchool = schoolKeys.map((s) => [s, sorted(D.courses.filter((c) => c.school === s))]);
+  const resUrl = (k) => (D.resources[k] || fail(`unknown resource ${k}`))[lang];
+
+  // the codes on a two-track step: shared (SCNS) codes with their schools, then each school's own codes
+  const stepCodes = (g) => {
+    const list = D.courses.filter((c) => c.group === g);
+    if (!list.length) fail(`${COURSE_DATA}: no course in group ${g}`);
+    const by = new Map();
+    for (const c of list) by.set(c.code, [...(by.get(c.code) || []), c.school]);
+    const shared = [...by].filter(([, s]) => s.length > 1).map(([code, s]) => `<b>${h(code)}</b> · ${s.map((k) => h(D.schools[k].short)).join(", ")}`);
+    const own = schoolKeys.map((k) => {
+      const codes = list.filter((c) => c.school === k && by.get(c.code).length === 1).map((c) => c.code);
+      if (!codes.length) return null;
+      const prefix = codes[0].split(" ")[0];
+      return `${h(D.schools[k].short)} ` + codes.map((c, i) => `<b>${h(i && c.startsWith(prefix + " ") ? c.slice(prefix.length + 1) : c)}</b>`).join("/");
+    }).filter(Boolean);
+    return `<span class="codes">${[shared.join("<br>"), own.join(" · ")].filter(Boolean).join("<br>")}</span>`;
+  };
+
+  const card = (c) => {
+    const S = D.schools[c.school], g = D.groups[c.group], tr = D.tracks[g.track];
+    const lab = c.lab === null ? "" : c.lab === "included" ? U.labIncluded : fmt(U.lab, { code: c.lab.code });
+    const credits = c.lab === null ? fmt(U.creditsOnly, { n: c.credits }) : c.lab === "included" ? fmt(U.creditsIncluded, { n: c.credits }) : fmt(U.creditsLab, { n: c.credits, lab: c.lab.credits });
+    const chip = (k, some) => {
+      const t = D.topics[k], label = h(t[lang]) + (some ? ` <span class="some">${h(U.some)}</span>` : "");
+      return t.resource ? `<li><a class="unit" href="${resUrl(t.resource)}" target="_blank" rel="noopener">${label}</a></li>` : `<li><span class="unit">${label}</span></li>`;
+    };
+    const src = D.sources[c.sources.find((s) => !D.sources[s].internal)];
+    const row = (dt, dd) => `<div><dt>${h(dt)}</dt><dd>${h(dd)}</dd></div>`;
+    return `<article class="card" id="${c.id}" data-school="${c.school}" data-group="${c.group}" data-code="${h(c.code)}"${c.lab && c.lab.code ? ` data-lab="${h(c.lab.code)}"` : ""} data-title="${h(c.title)}">
+        <div class="card-top">
+          <div><p class="code">${h(c.code)}${lab ? `<span class="lab">${h(lab)}</span>` : ""}</p><p class="school">${h(S.name)}</p></div>
+          <span class="pill${g.track === "calc" ? " calc" : ""}">${h(tr[lang])}</span>
+        </div>
+        <h3>${h(c.title)}</h3>
+        <p class="desc">${h(g[lang])}</p>
+        <dl class="meta">${row(U.year, D.years[c.year][lang])}${row(U.prereq, c.prereq[lang])}${row(U.who, tr.who[lang])}${row(U.credits, credits)}</dl>
+        <div class="covers"><p class="h">${h(U.covers)}</p><ul class="units">${c.topics.map((k) => chip(k, false)).join("")}${(c.topicsSome || []).map((k) => chip(k, true)).join("")}</ul></div>
+        ${(c.notes || []).map((n) => `<p class="flag check">${h(n[lang])}</p>`).join("\n        ")}${c.status === "older-description" ? `\n        <p class="flag">${h(U.older)}</p>` : ""}
+        <p class="src"><a href="${h(src.url)}" target="_blank" rel="noopener" aria-label="${h(fmt(U.sourceLabel, { code: c.code, school: S.short }))}">${h(U.source)}</a></p>
+        <div class="card-cta"><a class="btn btn-ghost btn-sm" href="/book/?topic=physics&amp;course=${c.id}" data-course="${c.id}">${h(fmt(U.help, { code: c.code }))}</a></div>
+      </article>`;
+  };
+
+  const results = bySchool.map(([k, list]) => `      <div class="school-group" data-school="${k}">
+      <h3 class="school-h">${h(D.schools[k].name)}</h3>
+      ${list.map(card).join("\n      ")}
+      </div>`).join("\n");
+  const browse = `    <ul class="browse">\n${bySchool.map(([k, list]) => `      <li><b>${h(D.schools[k].short)}:</b> ${list.map((c) => `<a href="#${c.id}" data-course="${c.id}">${h(c.code)}</a>`).join('<span class="sep" aria-hidden="true">·</span>')}</li>`).join("\n")}\n    </ul>`;
+  const chips = schoolKeys.map((k) => `<button type="button" class="chip" data-school="${k}" aria-pressed="false">${h(D.schools[k].short)}</button>`).join("");
+  // what the finder script needs (names in this language, the order, the messages)
+  const client = {
+    schools: Object.fromEntries(schoolKeys.map((k) => [k, D.schools[k].short])),
+    schoolOrder: schoolKeys,
+    groups: Object.fromEntries(Object.entries(D.groups).map(([k, g]) => [k, g[lang]])),
+    order: Object.fromEntries(Object.entries(D.groups).map(([k, g]) => [k, g.order])),
+    s: Object.fromEntries(["count1", "countN", "at", "matching", "ofGroup", "none", "showAll"].map((k) => [k, U[k]])),
+  };
+  return { stepCodes, results, browse, chips, client };
+}
+
+/** One college page in one language: the site's head, header, footer and scripts around pages/college*.html. */
+function collegePage(page, lang) {
+  const P = PARTS[lang];
+  let body = fs.readFileSync(path.join(ROOT, page.src), "utf8").replace(/^<!--[\s\S]*?-->\s*/, "");
+  if (lang === "es") body = localizeLinks(translate(body));
+  const meta = (name) => {
+    const m = body.match(new RegExp(`<meta name="${name}" content="([^"]*)"[^>]*>\\n?`));
+    if (!m) fail(`${page.src}: <meta name="${name}"> missing`);
+    body = body.replace(m[0], "");
+    return m[1];
+  };
+  const title = meta("title"), desc = meta("description");
+  if (text(desc).length > 155) fail(`${page.src} (${lang}): meta description is ${text(desc).length} chars (max 155)`);
+  body = body.trim();
+
+  let js = "";
+  if (page.data) {
+    const D = JSON.parse(fs.readFileSync(path.join(ROOT, page.data), "utf8"));
+    const C = courseParts(D, lang);
+    const local = (s) => (lang === "es" ? localizeLinks(s) : s);
+    body = body.replace(/<!--cp:codes:(\w+)-->/g, (_, g) => C.stepCodes(g));
+    body = replaceOne(body, /<!--cp:chips-->/, () => C.chips, "cp:chips placeholder");
+    body = replaceOne(body, /<!--cp:results-->/, () => local(C.results), "cp:results placeholder");
+    body = replaceOne(body, /<!--cp:browse-->/, () => C.browse, "cp:browse placeholder");
+    body = body.replace(/\{\{cp:checkedIso\}\}/g, D.checked).replace(/\{\{cp:checked\}\}/g, longDate(D.checked, lang));
+    js = replaceOne(fs.readFileSync(path.join(ROOT, page.js), "utf8").trim(), /__CP_DATA__/, () => JSON.stringify(C.client), "course data placeholder in " + page.js);
+  }
+  // contact details from CONFIG, never typed in the page sources (no email link if CONFIG.email isn't set)
+  const waUrl = `https://wa.me/${CONFIG.whatsapp}`;
+  body = body.replace(/\{\{cfg:wa\}\}/g, waUrl).replace(/<!--notice-contact-->/g, () =>
+    `<a class="wa-link" href="${waUrl}" target="_blank" rel="noopener" data-loc="notice">WhatsApp</a>` +
+    (isSet(CONFIG.email) ? ` · <a href="mailto:${esc(CONFIG.email)}">${lang === "es" ? ES.footEmail : "Email"}</a>` : ""));
+  const left = body.match(/.{0,40}(\{\{(cfg|cp):[^}]*\}\}|<!--(cp:[\w:]+|notice-contact)-->).{0,20}/);
+  if (left) fail(`${page.src} (${lang}): unfilled placeholder: ${left[0]}`);
+  const ids = [...body.matchAll(/<section[^>]*\sid="([^"]+)"/g)].map((m) => m[1]).join();
+  const url = (l) => `${SITE}${page[l]}`;
+  const home = lang === "es" ? "/es/" : "/";
+  const header = P.header
+    .replace('class="mark" href="#top"', `class="mark" href="${home}"`)
+    .replace(/href="#([\w-]+)"/g, `href="${home}#$1"`)
+    .replace(/href="\/" hreflang="en"/, `href="${page.en}" hreflang="en"`)
+    .replace(/href="\/es\/" hreflang="es"/, `href="${page.es}" hreflang="es"`);
+
+  // structured data: BreadcrumbList only (the schools run the courses, so no Course schema)
+  const crumbs = [...(body.match(/<nav class="crumbs"[\s\S]*?<\/nav>/) || fail(`${page.src}: no breadcrumb`))[0].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)];
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((m, i) => {
+      const href = (m[1].match(/href="([^"]+)"/) || [])[1];
+      return { "@type": "ListItem", position: i + 1, name: text(m[1]), item: href ? SITE + href : url(lang) };
+    }),
+  };
+  const noscript = page.data
+    ? `\n<noscript><style>.cp-controls,.step .go,#empty,#none,#showall,.legend{display:none !important}.results .card{display:block !important}.school-h{display:block !important}</style></noscript>`
+    : "";
+
+  const html = `<!DOCTYPE html>
+<!-- Generated by scripts/build.js from ${page.src}${lang === "es" ? " + i18n/es.js" : ""}${page.data ? `, ${page.data}, ${page.js}` : ""}, pages/college.css and the shared parts of www/index.html. Edit those, then run \`npm run build\`. -->
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+${P.gtmHead}
+<title>${title}</title>
+<meta name="description" content="${desc}">
+<link rel="canonical" href="${url(lang)}">
+<link rel="alternate" hreflang="en" href="${url("en")}">
+<link rel="alternate" hreflang="es" href="${url("es")}">
+<link rel="alternate" hreflang="x-default" href="${url("en")}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jose Diaz Tutoring">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${desc}">
+<meta property="og:locale" content="${lang}_US">
+<meta property="og:locale:alternate" content="${lang === "en" ? "es" : "en"}_US">
+<meta property="og:url" content="${url(lang)}">
+<meta property="og:image" content="${SITE}/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE}/og-image.png">
+<meta name="theme-color" content="#1C4C9E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="${P.fonts}" rel="stylesheet">
+<style>
+  ${P.css}
+${fs.readFileSync(path.join(ROOT, "pages/college.css"), "utf8").trim()}
+</style>${noscript}
+${ldScript(ld)}
+</head>
+<body>
+${P.gtmBody}
+${P.skip}
+
+${header}
+
+<main id="main">
+${body}
+
+${P.wa.replace(" is-hidden", "")}
+</main>
+
+${staticFooter(P.footer)}
+
+<script>
+const LANG = "${lang}";
+${P.analytics}
+</script>
+<script>
+${P.langSwitch}
+</script>${js ? `\n<script>\n${js}\n</script>` : ""}
+</body>
+</html>
+`;
+  if (/\$\s?\d/.test(visibleText(body))) fail(`${page.src} (${lang}): no prices on the college pages`);
+  if ((body.match(/<h1\b/g) || []).length !== 1) fail(`${page.src} (${lang}): exactly one <h1>`);
+  return { html, ids };
+}
+for (const page of COLLEGE) {
+  const built = { en: collegePage(page, "en"), es: collegePage(page, "es") };
+  if (built.en.ids !== built.es.ids) fail(`${page.src}: English and Spanish section ids differ (${built.en.ids} / ${built.es.ids})`);
+  for (const lang of ["en", "es"]) outputs.push([outFile(page[lang]), built[lang].html]);
 }
 
 // --- 404 page: the site footer, in both languages -----------------------------------------
@@ -965,9 +1209,9 @@ outputs.push([path.join(ROOT, "admin/lib/resource-config.schema.json"), fs.readF
 for (const [p, h] of [["/", enHtml], ["/es/", es]]) pageDate(p, sha(pageContent(h, { home: true })));
 for (const [file, content] of outputs) {
   const p = "/" + path.relative(path.join(ROOT, "www"), file).replace(/\.html$/, "/");
-  if (isExamPage(p) || p === BOOK.en || p === BOOK.es) pageDate(p, sha(pageContent(content)));
+  if (isExamPage(p) || p === BOOK.en || p === BOOK.es || COLLEGE.some((c) => c.en === p || c.es === p)) pageDate(p, sha(pageContent(content)));
 }
-const pairs = [{ en: "/", es: "/es/" }, ...LEGAL, ...EXAM_PAGES, BOOK];
+const pairs = [{ en: "/", es: "/es/" }, ...LEGAL, ...EXAM_PAGES, BOOK, ...COLLEGE];
 for (const p of pairs.flatMap((x) => [x.en, x.es])) if (!lastmod[p]) fail(`no date for ${p}`);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

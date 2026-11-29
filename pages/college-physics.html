@@ -1,0 +1,129 @@
+<!--
+  College physics (/college/physics/): English source. Spanish text is in i18n/es.js (keys cp*; the card and finder
+  labels are in cpUi). `npm run build` turns this into www/college/physics.html and www/es/universidad/fisica.html,
+  with the site's header, footer, CSS, analytics, pages/college.css and pages/college-physics.js.
+  The course data comes from data/courses/physics.json (checked by scripts/check-courses.js) and is rendered
+  into placeholder comments at build time, so every code and card is in the HTML (no JavaScript needed to read it):
+    cp:codes:GROUP   the codes on a two-track step        cp:chips    the school chips
+    cp:results       every course card, by school         cp:browse   "Browse by school"
+    notice-contact   WhatsApp · Email from CONFIG         {{cp:checked}} / {{cp:checkedIso}}  the data's `checked` date
+  Section ids are the same in both languages (tracks, find, browse, notice, help), so the EN/ES switch keeps your place.
+-->
+<meta name="title" content="College Physics Tutor in Miami &amp; Broward | PHY 2048, PHY 2053" data-i18n-attr="content:cpTitle">
+<meta name="description" content="Find your physics course at FIU, FAU, MDC, Broward College, UM or NSU: what it covers, the lab, prerequisites and free tools for each unit." data-i18n-attr="content:cpDesc">
+
+<div class="pad band cp-band">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb" data-i18n-attr="aria-label:crumbLabel">
+      <ol><li><a href="/" data-i18n="crumbHome">Home</a></li><li><a href="/college/" data-i18n="chCrumb">College</a></li><li aria-current="page" data-i18n="cpCrumb">Physics</li></ol>
+    </nav>
+    <h1 data-i18n="cpH1">Find your physics course</h1>
+    <p class="lede" data-i18n="cpLede">Same physics, different course codes. Pick your school or type your code to see what your course covers and where it leads.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="sheet lift" id="tracks" aria-labelledby="tracks-h">
+    <h2 id="tracks-h" data-i18n="cpTracksH">Two ways through college physics</h2>
+    <p class="which" data-i18n="cpWhich">Not sure which one you're in? If your class uses derivatives and integrals, you're on the calculus track. If it only needs algebra and trig, you're on the algebra track.</p>
+
+    <div class="tracks">
+      <div class="track">
+        <div class="track-title">
+          <h3 data-i18n="cpAlgH">Algebra track</h3>
+          <span class="pill" data-i18n="cpAlgWho">Biology, pre-med, pre-health</span>
+        </div>
+        <div class="steps">
+          <button class="step" type="button" data-group="alg1" aria-pressed="false">
+            <span class="n" data-i18n="cpP1">Physics I</span>
+            <!--cp:codes:alg1-->
+            <span class="go" data-i18n="cpSee">See your course <span aria-hidden="true">↓</span></span>
+          </button>
+          <span class="arrow" aria-hidden="true">→</span>
+          <button class="step" type="button" data-group="alg2" aria-pressed="false">
+            <span class="n" data-i18n="cpP2">Physics II</span>
+            <!--cp:codes:alg2-->
+            <span class="go" data-i18n="cpSee">See your course <span aria-hidden="true">↓</span></span>
+          </button>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="dest">
+            <span class="n" data-i18n="cpAlgNextH">Next: the MCAT</span>
+            <span data-i18n="cpAlgNext">Physics is one of the tested sciences for medical school.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="track">
+        <div class="track-title">
+          <h3 data-i18n="cpCalcH">Calculus track</h3>
+          <span class="pill calc" data-i18n="cpCalcWho">Engineering, physics, chemistry</span>
+        </div>
+        <div class="steps">
+          <button class="step" type="button" data-group="calc1" aria-pressed="false">
+            <span class="n" data-i18n="cpP1m">Physics I · mechanics</span>
+            <!--cp:codes:calc1-->
+            <span class="go" data-i18n="cpSee">See your course <span aria-hidden="true">↓</span></span>
+          </button>
+          <span class="arrow" aria-hidden="true">→</span>
+          <button class="step" type="button" data-group="calc2" aria-pressed="false">
+            <span class="n" data-i18n="cpP2e">Physics II · electricity &amp; magnetism</span>
+            <!--cp:codes:calc2-->
+            <span class="go" data-i18n="cpSee">See your course <span aria-hidden="true">↓</span></span>
+          </button>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="dest">
+            <span class="n" data-i18n="cpCalcNextH">Next: Circuits I</span>
+            <span data-i18n="cpCalcNext">Engineering majors need Physics II before their first circuits course.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="note-hand"><mark data-i18n="cpHand">Physics I is the harder half</mark> <span aria-hidden="true">←</span> <span data-i18n="cpHand2">plan your help here</span></p>
+    <p class="src-line" data-i18n="cpHandSrc">FIU public grade data, 2022–2025: Physics I averages a 2.39 GPA (calculus) and 2.50 (algebra); Physics II averages 3.09 and 3.10.</p>
+  </section>
+
+  <section class="cp-sec" id="find" aria-labelledby="find-h">
+    <h2 id="find-h" data-i18n="cpFindH">Find your course</h2>
+    <div class="cp-controls">
+      <p class="picker-label" id="school-label" data-i18n="cpPick">Pick your school:</p>
+      <div class="chips" role="group" aria-labelledby="school-label" id="schools"><!--cp:chips--></div>
+      <div class="search">
+        <label for="q" data-i18n="cpOrType">Or type your course code:</label>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="PHY 2048">
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
+    <div class="results" id="results">
+      <p class="empty" id="empty" data-i18n="cpEmpty">Pick your school above, or type a code like PHY 2048 or PHY 221.</p>
+      <p class="empty" id="none" hidden></p>
+<!--cp:results-->
+      <button type="button" class="btn btn-ghost showall" id="showall" hidden></button>
+    </div>
+    <p class="legend" data-i18n="cpLegend">Topics in blue open a free tool for that unit.</p>
+  </section>
+
+  <section class="cp-sec" id="browse" aria-labelledby="browse-h">
+    <h2 id="browse-h" data-i18n="cpBrowseH">Browse by school</h2>
+<!--cp:browse-->
+  </section>
+
+  <section class="cp-sec" id="notice">
+    <aside class="sheet notice" aria-labelledby="notice-h"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="#1C4C9E" stroke-width="1.6"/><path d="M9 8v5" stroke="#1C4C9E" stroke-linecap="round" stroke-width="1.8"/><circle cx="9" cy="5.3" r="1.1" fill="#1C4C9E"/></svg><div>
+      <h2 id="notice-h" data-i18n="cpNoticeH">Check with your syllabus</h2>
+      <p data-i18n="cpNotice">Course codes and content checked <time class="cp-checked" datetime="{{cp:checkedIso}}">{{cp:checked}}</time> from each school's catalog. Schools update them, so confirm with your syllabus.</p>
+      <p class="notice-report"><span data-i18n="cpReport">Spotted a change? Tell me and I'll fix it:</span> <!--notice-contact--></p>
+      <p data-i18n="cpIndep">Independent tutoring service. Not affiliated with any school named on this site.</p>
+    </div></aside>
+  </section>
+</div>
+
+<section class="pad cp-cta" id="help" aria-labelledby="help-h">
+  <div class="wrap">
+    <h2 id="help-h" data-i18n="cpCtaH">Want help with your physics course?</h2>
+    <div class="acts">
+      <a class="btn btn-primary" href="/book/" data-i18n="cpCtaBook">Book a free 20-minute intro</a>
+      <a class="wa-link" href="{{cfg:wa}}" target="_blank" rel="noopener" data-loc="college_physics" data-i18n="cpCtaWa">Or message me on WhatsApp</a>
+    </div>
+  </div>
+</section>

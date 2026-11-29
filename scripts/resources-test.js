@@ -660,9 +660,9 @@ function sample(over = {}) {
   await check("sitemap: built pages + library + each live resource in both languages, nothing else", quiet(async () => {
     app.resources._clearCache();
     const x = await (await get("/sitemap.xml")).text();
-    for (const p of ["/resources/", "/es/recursos/", "/resources/unit-circle/", "/es/recursos/circulo-unitario/", "/resources/newer/", "/privacy/"]) assert.ok(x.includes(`<loc>https://josediaztutoring.com${p}</loc>`), p);
+    for (const p of ["/resources/", "/es/recursos/", "/resources/unit-circle/", "/es/recursos/circulo-unitario/", "/resources/newer/", "/privacy/", "/college/physics/", "/es/universidad/fisica/"]) assert.ok(x.includes(`<loc>https://josediaztutoring.com${p}</loc>`), p);
     for (const p of ["gone-tool", "draft-tool", "private-tool", "old-unit-circle"]) assert.ok(!x.includes(p), p);
-    assert.equal((x.match(/<loc>/g) || []).length, 14 + 2 + 4);
+    assert.equal((x.match(/<loc>/g) || []).length, 18 + 2 + 4);
     assert.doesNotMatch(x, /xhtml|hreflang/);
   }));
   await check("publishing is picked up after the 15-second cache, without a restart", quiet(async () => {

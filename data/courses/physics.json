@@ -1,0 +1,380 @@
+{
+  "version": 1,
+  "subject": "physics",
+  "checked": "2026-11-29",
+  "notes": "Course data for /college/physics/ and /es/universidad/fisica/. Every course lists the sources it was checked against. topicsFrom = 'catalog' when the topics come from that school's own course description, 'course-map' when they come from claude/college-course-map.md (syllabus research, Nov 2026). Topics in topicsSome are shown with 'some sections'. Re-check every summer before fall registration.",
+
+  "schools": {
+    "fiu": { "short": "FIU", "name": "Florida International University", "numbering": "SCNS" },
+    "fau": { "short": "FAU", "name": "Florida Atlantic University", "numbering": "SCNS" },
+    "mdc": { "short": "MDC", "name": "Miami Dade College", "numbering": "SCNS" },
+    "bc":  { "short": "Broward College", "name": "Broward College", "numbering": "SCNS" },
+    "um":  { "short": "UM", "name": "University of Miami", "numbering": "own" },
+    "nsu": { "short": "NSU", "name": "Nova Southeastern University", "numbering": "own" }
+  },
+
+  "groups": {
+    "prep":  { "track": "prep", "order": 0, "en": "Preparatory physics", "es": "Física preparatoria" },
+    "alg1":  { "track": "alg",  "order": 1, "en": "Physics I (algebra-based)", "es": "Física I (con álgebra)" },
+    "alg2":  { "track": "alg",  "order": 2, "en": "Physics II (algebra-based)", "es": "Física II (con álgebra)" },
+    "calc1": { "track": "calc", "order": 3, "en": "Physics I with calculus (mechanics)", "es": "Física I con cálculo (mecánica)" },
+    "calcw": { "track": "calc", "order": 4, "en": "Physics with calculus: fluids, waves, optics & heat", "es": "Física con cálculo: fluidos, ondas, óptica y calor" },
+    "calc2": { "track": "calc", "order": 5, "en": "Physics II with calculus (electricity & magnetism)", "es": "Física II con cálculo (electricidad y magnetismo)" }
+  },
+
+  "tracks": {
+    "alg":  { "en": "Algebra-based", "es": "Con álgebra", "who": { "en": "Biology, pre-med and other pre-health students", "es": "Estudiantes de biología, pre-med y otras carreras de salud" } },
+    "calc": { "en": "Calculus-based", "es": "Con cálculo", "who": { "en": "Engineering and physical-science majors", "es": "Estudiantes de ingeniería y ciencias físicas" } },
+    "prep": { "en": "Preparatory", "es": "Preparatorio", "who": { "en": "Students without high school physics", "es": "Estudiantes sin física en high school" } }
+  },
+
+  "resources": {
+    "cards":  { "en": "/resources/phy-2053-formula-cards/", "es": "/es/recursos/tarjetas-de-formulas-phy-2053/" },
+    "motion": { "en": "/resources/motion-graphs-lab/", "es": "/es/recursos/laboratorio-de-graficas-de-movimiento/" },
+    "proj":   { "en": "/resources/projectile-motion-lab/", "es": "/es/recursos/laboratorio-de-tiro-parabolico/" },
+    "rc":     { "en": "/resources/rc-circuit-lab/", "es": "/es/recursos/laboratorio-de-circuito-rc/" }
+  },
+
+  "topics": {
+    "units":   { "en": "Units & measurement", "es": "Unidades y mediciones" },
+    "kin":     { "en": "Motion (kinematics)", "es": "Movimiento (cinemática)", "resource": "motion" },
+    "proj":    { "en": "Projectile motion", "es": "Tiro parabólico", "resource": "proj" },
+    "newton":  { "en": "Forces & Newton's laws", "es": "Fuerzas y leyes de Newton", "resource": "cards" },
+    "energy":  { "en": "Work & energy", "es": "Trabajo y energía", "resource": "cards" },
+    "mom":     { "en": "Momentum & collisions", "es": "Cantidad de movimiento y choques", "resource": "cards" },
+    "rot":     { "en": "Rotation & torque", "es": "Rotación y torque", "resource": "cards" },
+    "grav":    { "en": "Gravitation", "es": "Gravitación", "resource": "cards" },
+    "osc":     { "en": "Oscillations", "es": "Oscilaciones", "resource": "cards" },
+    "waves":   { "en": "Waves & sound", "es": "Ondas y sonido", "resource": "cards" },
+    "fluids":  { "en": "Fluids", "es": "Fluidos", "resource": "cards" },
+    "heat":    { "en": "Heat & thermodynamics", "es": "Calor y termodinámica", "resource": "cards" },
+    "conserv": { "en": "Conservation laws", "es": "Leyes de conservación" },
+    "fields":  { "en": "Basic field concepts", "es": "Conceptos básicos de campo" },
+    "efield":  { "en": "Electric charge & fields", "es": "Carga y campo eléctrico" },
+    "gauss":   { "en": "Gauss's law", "es": "Ley de Gauss" },
+    "pot":     { "en": "Electric potential & capacitance", "es": "Potencial eléctrico y capacitancia" },
+    "dc":      { "en": "Current & DC circuits (incl. RC)", "es": "Corriente y circuitos DC (incluye RC)", "resource": "rc" },
+    "mag":     { "en": "Magnetic fields & forces", "es": "Campos y fuerzas magnéticas" },
+    "ind":     { "en": "Induction (Faraday's law)", "es": "Inducción (ley de Faraday)" },
+    "ac":      { "en": "AC circuits", "es": "Circuitos de corriente alterna" },
+    "emw":     { "en": "EM waves & Maxwell's equations", "es": "Ondas electromagnéticas y ecuaciones de Maxwell" },
+    "optics":  { "en": "Optics", "es": "Óptica" },
+    "modern":  { "en": "Modern physics", "es": "Física moderna" }
+  },
+
+  "years": {
+    "alg":     { "en": "Year 2–3", "es": "2.º–3.er año" },
+    "calc1":   { "en": "Year 1, second term", "es": "1.er año, segundo semestre" },
+    "calc2":   { "en": "Year 1 spring – Year 2 fall", "es": "De la primavera del 1.er año al otoño del 2.º" },
+    "prep":    { "en": "Year 1", "es": "1.er año" },
+    "bcCalc1": { "en": "Year 1–2 (Year 2 spring if you start at College Algebra)", "es": "1.er–2.º año (primavera del 2.º si empiezas en College Algebra)" },
+    "um221":   { "en": "Year 1, fall (EE plan)", "es": "1.er año, otoño (plan de Ing. Eléctrica)" },
+    "um222":   { "en": "Year 1, spring (EE plan)", "es": "1.er año, primavera (plan de Ing. Eléctrica)" },
+    "um223":   { "en": "Year 2, fall (EE plan)", "es": "2.º año, otoño (plan de Ing. Eléctrica)" },
+    "nsuEng":  { "en": "Year 2 for engineering", "es": "2.º año en ingeniería" }
+  },
+
+  "sources": {
+    "fiu-2053":   { "url": "https://catalog.fiu.edu/courses/0275781", "label": "FIU catalog: PHY 2053" },
+    "fiu-2054":   { "url": "https://catalog.fiu.edu/courses/0275741", "label": "FIU catalog: PHY 2054" },
+    "fiu-2048":   { "url": "https://catalog.fiu.edu/courses/0317181", "label": "FIU catalog: PHY 2048" },
+    "fiu-2049":   { "url": "https://catalog.fiu.edu/courses/0275591", "label": "FIU catalog: PHY 2049" },
+    "fiu-2048l":  { "url": "https://catalog.fiu.edu/courses/0317211", "label": "FIU catalog: PHY 2048L" },
+    "fiu-bio":    { "url": "https://case.fiu.edu/advising/files/biol_bs-program-of-study-1.pdf", "label": "FIU Biology BS program of study (lecture + lab pairs)" },
+    "fiu-minor":  { "url": "https://case.fiu.edu/advising/case-minor/physics-minor.pdf", "label": "FIU physics minor (titles, prerequisites)" },
+    "fiu-ee":     { "url": "https://tts.fiu.edu/guides/web/MDC/Electrical-Engineering", "label": "FIU–MDC transfer guide, Electrical Engineering 2025–26" },
+    "fiu-eel3110":{ "url": "https://catalog.fiu.edu/courses/0154881", "label": "FIU catalog: EEL 3110C prerequisites" },
+    "fiu-2053syl":{ "url": "https://faculty.fiu.edu/~liwenzhi/PHY2053-Summer-A-2017-Syllabus.htm", "label": "FIU PHY 2053 syllabus, 2017 (trigonometry before the course; older)" },
+    "fiu-2054pre":{ "url": "https://faculty.fiu.edu/~jrodrig/phy2054/course-prerequisites/", "label": "FIU faculty page: PHY 2054 prerequisites (older)" },
+    "fau-2053":   { "url": "https://www.fau.edu/uupc/documents/materials/2024/february-26-2024/sc-phy-2053.pdf", "label": "FAU course change form 2024: PHY 2053 College Physics 1" },
+    "fau-hc2053": { "url": "https://www.fau.edu/uupc/documents/materials/2023/march-27-2023/hc-phy-2053.pdf", "label": "FAU Honors PHY 2053 syllabus (prerequisites, PHY 2048L corequisite)" },
+    "fau-hc2054": { "url": "https://www.fau.edu/uupc/documents/materials/2023/march-27-2023/hc-phy-2054.pdf", "label": "FAU Honors PHY 2054 proposal (PHY 2053 prerequisite, PHY 2049L corequisite)" },
+    "fau-peng":   { "url": "https://www.fau.edu/resources/academic-success/documents/peng-electrical.pdf", "label": "FAU pre-engineering (Electrical) sheet 2026–27" },
+    "fau-physics":{ "url": "https://www.fau.edu/uas/documents/2026-2027/physics.pdf", "label": "FAU Physics program sheet 2026–27 (PHY 2048/2049 titles)" },
+    "fau-bio":    { "url": "https://www.fau.edu/uas/documents/2026-2027/biology.pdf", "label": "FAU Biology program sheet 2026–27 (PHY 2053/2054)" },
+    "fau-2044":   { "url": "https://www.fau.edu/uupc/documents/materials/uupcnov6-15/phy2044form.doc", "label": "FAU PHY 2044 course form (prerequisites; 2015)" },
+    "fau-eel3111":{ "url": "https://www.fau.edu/uupc/documents/materials/2025/april-21-2025/eel-3111.pdf", "label": "FAU EEL 3111 Circuits 1 (2025): PHY 2049 or PHY 2044 with C" },
+    "mdc-1025":   { "url": "https://www2.mdc.edu/asa/documents/competencies/pdf/PHY1025%20Basic%20Physics.pdf", "label": "MDC competencies: PHY 1025 (fall 2025)" },
+    "mdc-2053":   { "url": "https://www.mdc.edu/asa/documents/competencies/pdf/PHY2053%20Physics%20(without%20Calculus)%201.pdf", "label": "MDC competencies: PHY 2053 (fall 2025)" },
+    "mdc-2053l":  { "url": "https://www2.mdc.edu/asa/documents/competencies/pdf/PHY2053L%20Physics%20(without%20Calculus)%201%20Lab.pdf", "label": "MDC competencies: PHY 2053L (fall 2025)" },
+    "mdc-2054":   { "url": "https://mdc.edu/asa/documents/competencies/pdf/PHY2054%20Physics%20(without%20Calculus)%202.pdf", "label": "MDC competencies: PHY 2054 (fall 2025)" },
+    "mdc-2048":   { "url": "https://www.mdc.edu/asa/documents/competencies/pdf/PHY2048%20Physics%20with%20Calculus%201.pdf", "label": "MDC competencies: PHY 2048 (fall 2025)" },
+    "mdc-2048l":  { "url": "https://www2.mdc.edu/asa/documents/competencies/pdf/PHY2048L%20Physics%20with%20Calculus%201%20Lab.pdf", "label": "MDC competencies: PHY 2048L (fall 2025)" },
+    "mdc-2049":   { "url": "https://www.mdc.edu/asa/documents/competencies/pdf/PHY2049%20Physics%20With%20Calculus%202.pdf", "label": "MDC competencies: PHY 2049 (fall 2025)" },
+    "mdc-2049l":  { "url": "https://mdc.edu/asa/documents/competencies/pdf/PHY2049L%20Physics%20with%20Calculus%202%20Lab.pdf", "label": "MDC competencies: PHY 2049L (fall 2025)" },
+    "bc-phy":     { "url": "https://catalog.broward.edu/course-descriptions/phy/", "label": "Broward College catalog: PHY courses" },
+    "bc-2048":    { "url": "https://catalog.broward.edu/geadmin/93", "label": "Broward College PHY 2048 outcomes (includes thermodynamics)" },
+    "bc-flight":  { "url": "https://www.fau.edu/engineering/eecs/research/hsi/pdf/bc-flightplan-ee.pdf", "label": "Broward → FAU EE flight plan (PHY 2048 in Year 2 spring)" },
+    "um-phy":     { "url": "https://bulletin.miami.edu/courses-az/phy/", "label": "UM bulletin: PHY courses" },
+    "um-bsee":    { "url": "https://bulletin.miami.edu/undergraduate-academic-programs/engineering/electrical-computer-engineering/electrical-engineering-bsee-electrical-engineering-option/", "label": "UM BSEE suggested plan of study" },
+    "nsu-eng":    { "url": "https://hcas.nova.edu/degrees/bachelors/engineering/curriculum.html", "label": "NSU BS Engineering curriculum (PHYS 2400/2500)" },
+    "nsu-plan":   { "url": "https://cec.nova.edu/undergraduate/documents/bs-engineering-4yearplan.pdf", "label": "NSU BS Engineering four-year plan" },
+    "nsu-1415":   { "url": "https://www.nova.edu/publications/undergrad-catalog-2014-2015/429", "label": "NSU catalog 2014–15: PHYS descriptions (older)" },
+    "nsu-guide":  { "url": "https://libguides.nova.edu/cnso-physics", "label": "NSU library guide: PHYS 2350/2360 (fall 2024)" },
+    "course-map": { "url": "claude/college-course-map.md", "label": "Project doc: college course map (syllabus research, Nov 2026)", "internal": true }
+  },
+
+  "courses": [
+    {
+      "id": "fiu-phy2053", "school": "fiu", "code": "PHY 2053", "title": "Physics without Calculus I", "group": "alg1",
+      "credits": 4, "lab": { "code": "PHY 2048L", "credits": 1 },
+      "prereq": { "en": "Algebra and trigonometry (MAC 1114 or equivalent)", "es": "Álgebra y trigonometría (MAC 1114 o equivalente)" },
+      "topics": ["kin","proj","newton","energy","mom","rot","fluids","osc","waves"], "topicsSome": ["heat"], "topicsFrom": "catalog",
+      "year": "alg",
+      "notes": [ { "en": "At FIU the lab for PHY 2053 is PHY 2048L, the same lab calculus students take.", "es": "En FIU el laboratorio de PHY 2053 es PHY 2048L, el mismo que toman los de física con cálculo.", "source": "fiu-bio" } ],
+      "sources": ["fiu-2053","fiu-2048l","fiu-bio","fiu-2053syl"], "status": "verified"
+    },
+    {
+      "id": "fiu-phy2054", "school": "fiu", "code": "PHY 2054", "title": "Physics without Calculus II", "group": "alg2",
+      "credits": 4, "lab": { "code": "PHY 2049L", "credits": 1 },
+      "prereq": { "en": "PHY 2053 or PHY 2048", "es": "PHY 2053 o PHY 2048" },
+      "topics": ["efield","pot","dc","mag","ind","optics","modern"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "alg", "notes": [],
+      "sources": ["fiu-2054","fiu-bio","fiu-2054pre"], "status": "verified"
+    },
+    {
+      "id": "fiu-phy2048", "school": "fiu", "code": "PHY 2048", "title": "Physics with Calculus I", "group": "calc1",
+      "credits": 4, "lab": { "code": "PHY 2048L", "credits": 1 },
+      "prereq": { "en": "MAC 2311 (Calculus I), before or at the same time", "es": "MAC 2311 (Cálculo I), antes o al mismo tiempo" },
+      "topics": ["kin","proj","newton","energy","mom","rot","fluids","osc","waves"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "calc1",
+      "notes": [
+        { "en": "Electrical engineering majors don't need the PHY 2048L lab.", "es": "En Ingeniería Eléctrica no se exige el laboratorio PHY 2048L.", "source": "fiu-ee" },
+        { "en": "Transferring from MDC or Broward into engineering? You need a C or better in each prerequisite within two attempts, and drops and withdrawals count as attempts.", "es": "¿Vienes de MDC o Broward a ingeniería? Necesitas C o más en cada prerrequisito en dos intentos como máximo, y los drops y withdrawals cuentan como intentos.", "source": "fiu-ee" }
+      ],
+      "sources": ["fiu-2048","fiu-minor","fiu-ee"], "status": "verified"
+    },
+    {
+      "id": "fiu-phy2049", "school": "fiu", "code": "PHY 2049", "title": "Physics with Calculus II", "group": "calc2",
+      "credits": 4, "lab": { "code": "PHY 2049L", "credits": 1 },
+      "prereq": { "en": "PHY 2048 and MAC 2312 (Calculus II, before or at the same time)", "es": "PHY 2048 y MAC 2312 (Cálculo II, antes o al mismo tiempo)" },
+      "topics": ["efield","gauss","pot","dc","mag","ind","emw"], "topicsSome": ["ac","optics"], "topicsFrom": "course-map",
+      "year": "calc2",
+      "notes": [ { "en": "Required, with the PHY 2049L lab, before Circuit Analysis (EEL 3110C).", "es": "Es requisito, con el laboratorio PHY 2049L, para Circuit Analysis (EEL 3110C).", "source": "fiu-eel3110" } ],
+      "sources": ["fiu-2049","fiu-minor","fiu-eel3110","course-map"], "status": "verified"
+    },
+
+    {
+      "id": "fau-phy2053", "school": "fau", "code": "PHY 2053", "title": "College Physics 1", "group": "alg1",
+      "credits": 4, "lab": { "code": "PHY 2048L", "credits": 1 },
+      "prereq": { "en": "C or better in MAC 1114, MAC 1147, MAC 2233, MAC 2281 or MAC 2311", "es": "C o más en MAC 1114, MAC 1147, MAC 2233, MAC 2281 o MAC 2311" },
+      "topics": ["kin","proj","newton","energy","mom","rot","osc","waves","fluids","heat"], "topicsSome": [], "topicsFrom": "course-map",
+      "year": "alg",
+      "notes": [ { "en": "Taken with the PHY 2048L lab.", "es": "Se toma con el laboratorio PHY 2048L.", "source": "fau-hc2053" } ],
+      "sources": ["fau-2053","fau-hc2053","fau-bio","course-map"], "status": "verified"
+    },
+    {
+      "id": "fau-phy2054", "school": "fau", "code": "PHY 2054", "title": "College Physics 2", "group": "alg2",
+      "credits": 4, "lab": { "code": "PHY 2049L", "credits": 1 },
+      "prereq": { "en": "PHY 2053", "es": "PHY 2053" },
+      "topics": ["efield","pot","dc","mag","ind","emw","optics","modern"], "topicsSome": [], "topicsFrom": "course-map",
+      "year": "alg", "notes": [],
+      "sources": ["fau-hc2054","fau-bio","course-map"], "status": "verified"
+    },
+    {
+      "id": "fau-phy2048", "school": "fau", "code": "PHY 2048", "title": "General Physics 1", "group": "calc1",
+      "credits": 4, "lab": { "code": "PHY 2048L", "credits": 1 },
+      "prereq": { "en": "MAC 2311 (Calculus I)", "es": "MAC 2311 (Cálculo I)" },
+      "topics": ["kin","proj","newton","energy","mom","rot","grav","osc"], "topicsSome": [], "topicsFrom": "course-map",
+      "year": "calc1",
+      "notes": [ { "en": "New engineering students must pass MAC 2311 and PHY 2048 with the lab to move out of the pre-professional engineering program.", "es": "En ingeniería tienes que aprobar MAC 2311 y PHY 2048 con laboratorio para salir del programa preprofesional.", "source": "fau-peng" } ],
+      "sources": ["fau-physics","fau-peng","course-map"], "status": "verified"
+    },
+    {
+      "id": "fau-phy2044", "school": "fau", "code": "PHY 2044", "title": "Physics for Engineers 2", "group": "calc2",
+      "credits": 3, "lab": { "code": "PHY 2049L", "credits": 1 },
+      "prereq": { "en": "PHY 2048 and MAC 2312 (Calculus II)", "es": "PHY 2048 y MAC 2312 (Cálculo II)" },
+      "topics": ["efield","gauss","pot","dc","mag","ind","emw"], "topicsSome": ["ac"], "topicsFrom": "course-map",
+      "year": "calc2",
+      "notes": [
+        { "en": "Engineering majors take PHY 2044 (with the PHY 2049L lab) instead of PHY 2049.", "es": "En ingeniería se toma PHY 2044 (con el laboratorio PHY 2049L) en lugar de PHY 2049.", "source": "fau-peng" },
+        { "en": "Circuits 1 (EEL 3111) requires a C or better in PHY 2044 or PHY 2049.", "es": "Circuits 1 (EEL 3111) exige C o más en PHY 2044 o PHY 2049.", "source": "fau-eel3111" }
+      ],
+      "sources": ["fau-peng","fau-2044","fau-eel3111","course-map"], "status": "verified"
+    },
+    {
+      "id": "fau-phy2049", "school": "fau", "code": "PHY 2049", "title": "General Physics 2", "group": "calc2",
+      "credits": 4, "lab": { "code": "PHY 2049L", "credits": 1 },
+      "prereq": { "en": "PHY 2048 and MAC 2312 (Calculus II)", "es": "PHY 2048 y MAC 2312 (Cálculo II)" },
+      "topics": ["efield","gauss","pot","dc","mag","ind","emw"], "topicsSome": ["ac","optics"], "topicsFrom": "course-map",
+      "year": "calc2",
+      "notes": [ { "en": "For physics and other science majors; engineering majors take PHY 2044.", "es": "Para física y otras ciencias; en ingeniería se toma PHY 2044.", "source": "fau-peng" } ],
+      "sources": ["fau-physics","fau-peng","course-map"], "status": "verified"
+    },
+
+    {
+      "id": "mdc-phy1025", "school": "mdc", "code": "PHY 1025", "title": "Basic Physics", "group": "prep",
+      "credits": 3, "lab": null,
+      "prereq": { "en": "MAC 1105 (College Algebra)", "es": "MAC 1105 (College Algebra)" },
+      "topics": ["units","kin","newton","conserv","fields"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "prep",
+      "notes": [ { "en": "A bridge from high school to college physics, with a focus on problem solving.", "es": "Un puente entre la física de high school y la de la universidad, con énfasis en resolver problemas.", "source": "mdc-1025" } ],
+      "sources": ["mdc-1025"], "status": "verified"
+    },
+    {
+      "id": "mdc-phy2053", "school": "mdc", "code": "PHY 2053", "title": "Physics (without Calculus) 1", "group": "alg1",
+      "credits": 3, "lab": { "code": "PHY 2053L", "credits": 1 },
+      "prereq": { "en": "MAC 1114 or MAC 1147 (trigonometry)", "es": "MAC 1114 o MAC 1147 (trigonometría)" },
+      "topics": ["kin","proj","newton","energy","mom","rot","osc","waves","heat"], "topicsSome": ["fluids"], "topicsFrom": "catalog",
+      "year": "alg", "notes": [],
+      "sources": ["mdc-2053","mdc-2053l","mdc-2054"], "status": "verified"
+    },
+    {
+      "id": "mdc-phy2054", "school": "mdc", "code": "PHY 2054", "title": "Physics (without Calculus) 2", "group": "alg2",
+      "credits": 3, "lab": { "code": "PHY 2054L", "credits": 1 },
+      "prereq": { "en": "PHY 2053", "es": "PHY 2053" },
+      "topics": ["efield","pot","dc","mag","ind","optics"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "alg", "notes": [],
+      "sources": ["mdc-2054"], "status": "verified"
+    },
+    {
+      "id": "mdc-phy2048", "school": "mdc", "code": "PHY 2048", "title": "Physics with Calculus 1", "group": "calc1",
+      "credits": 4, "lab": { "code": "PHY 2048L", "credits": 1 },
+      "prereq": { "en": "High school physics, PHY 1025 or PHY 2053 (or department approval), plus MAC 2311", "es": "Física de high school, PHY 1025 o PHY 2053 (o aprobación del departamento), más MAC 2311" },
+      "topics": ["kin","proj","newton","energy","mom","rot","fluids","osc","waves"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "calc1",
+      "notes": [ { "en": "No physics in high school? Take PHY 1025 or PHY 2053 first.", "es": "¿No tomaste física en high school? Toma primero PHY 1025 o PHY 2053.", "source": "mdc-2048" } ],
+      "sources": ["mdc-2048","mdc-2048l"], "status": "verified"
+    },
+    {
+      "id": "mdc-phy2049", "school": "mdc", "code": "PHY 2049", "title": "Physics with Calculus 2", "group": "calc2",
+      "credits": 4, "lab": { "code": "PHY 2049L", "credits": 1 },
+      "prereq": { "en": "PHY 2048", "es": "PHY 2048" },
+      "topics": ["efield","pot","dc","mag","ind","ac","emw","optics"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "calc2", "notes": [],
+      "sources": ["mdc-2049","mdc-2049l"], "status": "verified"
+    },
+
+    {
+      "id": "bc-phy2053", "school": "bc", "code": "PHY 2053", "title": "General Physics I", "group": "alg1",
+      "credits": 3, "lab": { "code": "PHY 2053L", "credits": 1 },
+      "prereq": { "en": "MAC 1114, MTB 1326, MAC 1133 or MAC 1147, with a C or better", "es": "MAC 1114, MTB 1326, MAC 1133 o MAC 1147, con C o más" },
+      "topics": ["kin","proj","newton","energy","mom","rot","fluids","osc","waves"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "alg", "notes": [],
+      "sources": ["bc-phy"], "status": "verified"
+    },
+    {
+      "id": "bc-phy2054", "school": "bc", "code": "PHY 2054", "title": "General Physics II", "group": "alg2",
+      "credits": 3, "lab": { "code": "PHY 2054L", "credits": 1 },
+      "prereq": { "en": "PHY 2053 and PHY 2053L", "es": "PHY 2053 y PHY 2053L" },
+      "topics": ["efield","pot","dc","mag","ind","optics"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "alg", "notes": [],
+      "sources": ["bc-phy"], "status": "verified"
+    },
+    {
+      "id": "bc-phy2048", "school": "bc", "code": "PHY 2048", "title": "General Physics with Calculus I", "group": "calc1",
+      "credits": 4, "lab": { "code": "PHY 2048L", "credits": 1 },
+      "prereq": { "en": "MAC 2311 (Calculus I) with a C or better", "es": "MAC 2311 (Cálculo I) con C o más" },
+      "topics": ["kin","proj","newton","energy","mom","rot","fluids","osc","waves","heat"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "bcCalc1",
+      "notes": [ { "en": "Starting at College Algebra? On the Broward → FAU electrical engineering plan, PHY 2048 comes in Year 2, spring, with Calculus II.", "es": "¿Empiezas en College Algebra? En el plan de Broward → FAU para Ingeniería Eléctrica, PHY 2048 llega en la primavera del 2.º año, junto con Cálculo II.", "source": "bc-flight" } ],
+      "sources": ["bc-phy","bc-2048","bc-flight"], "status": "verified"
+    },
+    {
+      "id": "bc-phy2049", "school": "bc", "code": "PHY 2049", "title": "General Physics with Calculus II", "group": "calc2",
+      "credits": 4, "lab": { "code": "PHY 2049L", "credits": 1 },
+      "prereq": { "en": "PHY 2048, plus MAC 2312 (Calculus II) before or at the same time", "es": "PHY 2048, más MAC 2312 (Cálculo II) antes o al mismo tiempo" },
+      "topics": ["efield","pot","dc","mag","ind","optics"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "calc2", "notes": [],
+      "sources": ["bc-phy"], "status": "verified"
+    },
+
+    {
+      "id": "um-phy101", "school": "um", "code": "PHY 101", "title": "College Physics I", "group": "alg1",
+      "credits": 4, "lab": { "code": "PHY 106", "credits": 1 },
+      "prereq": { "en": "MTH 105 or higher (not MTH 113)", "es": "MTH 105 o superior (no MTH 113)" },
+      "topics": ["kin","proj","newton","energy","mom","rot","fluids","waves","heat"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "alg", "notes": [],
+      "sources": ["um-phy"], "status": "verified"
+    },
+    {
+      "id": "um-phy102", "school": "um", "code": "PHY 102", "title": "College Physics II", "group": "alg2",
+      "credits": 4, "lab": { "code": "PHY 108", "credits": 1 },
+      "prereq": { "en": "PHY 101", "es": "PHY 101" },
+      "topics": ["efield","pot","dc","mag","ind","emw","optics","modern"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "alg", "notes": [],
+      "sources": ["um-phy"], "status": "verified"
+    },
+    {
+      "id": "um-phy201", "school": "um", "code": "PHY 201", "title": "University Physics I for the Sciences", "group": "calc1",
+      "credits": 4, "lab": { "code": "PHY 106", "credits": 1 },
+      "prereq": { "en": "Calculus I (MTH 141, 151, 161 or 171), plus MTH 162 or 172 before or at the same time", "es": "Cálculo I (MTH 141, 151, 161 o 171), más MTH 162 o 172 antes o al mismo tiempo" },
+      "topics": ["kin","proj","newton","energy","mom","rot","osc","fluids","waves","heat"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "calc1",
+      "notes": [ { "en": "The science-major version: one semester that also covers heat, fluids and waves.", "es": "La versión para ciencias: un semestre que también cubre calor, fluidos y ondas.", "source": "um-phy" } ],
+      "sources": ["um-phy"], "status": "verified"
+    },
+    {
+      "id": "um-phy202", "school": "um", "code": "PHY 202", "title": "University Physics II for the Sciences", "group": "calc2",
+      "credits": 4, "lab": { "code": "PHY 108", "credits": 1 },
+      "prereq": { "en": "PHY 201", "es": "PHY 201" },
+      "topics": ["efield","pot","dc","mag","ind","emw","optics","modern"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "calc2", "notes": [],
+      "sources": ["um-phy"], "status": "verified"
+    },
+    {
+      "id": "um-phy221", "school": "um", "code": "PHY 221", "title": "University Physics I", "group": "calc1",
+      "credits": 3, "lab": null,
+      "prereq": { "en": "Calculus I (MTH 141, 151, 161 or 171); MTH 151 can be taken at the same time", "es": "Cálculo I (MTH 141, 151, 161 o 171); MTH 151 puede ir al mismo tiempo" },
+      "topics": ["kin","proj","newton","energy","mom","rot","grav","osc"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "um221",
+      "notes": [
+        { "en": "First of UM's three-semester sequence for science and engineering: mechanics through gravity and harmonic motion. No lab with this one; the PHY 106 lab goes with PHY 222.", "es": "Primero de la secuencia de tres semestres de UM para ciencias e ingeniería: mecánica hasta gravedad y movimiento armónico. Este no lleva laboratorio; el PHY 106 va con PHY 222.", "source": "um-phy" }
+      ],
+      "sources": ["um-phy","um-bsee"], "status": "verified"
+    },
+    {
+      "id": "um-phy222", "school": "um", "code": "PHY 222", "title": "University Physics II", "group": "calcw",
+      "credits": 3, "lab": { "code": "PHY 106", "credits": 1 },
+      "prereq": { "en": "PHY 221, plus MTH 162 or 172 before or at the same time", "es": "PHY 221, más MTH 162 o 172 antes o al mismo tiempo" },
+      "topics": ["fluids","waves","optics","heat"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "um222",
+      "notes": [ { "en": "Second of three. Despite the name, this isn't the electricity course: that's PHY 223.", "es": "Segundo de tres. Aunque se llama \"II\", no es el curso de electricidad: ese es PHY 223.", "source": "um-phy" } ],
+      "sources": ["um-phy","um-bsee"], "status": "verified"
+    },
+    {
+      "id": "um-phy223", "school": "um", "code": "PHY 223", "title": "University Physics III", "group": "calc2",
+      "credits": 3, "lab": { "code": "PHY 108", "credits": 1 },
+      "prereq": { "en": "PHY 221, plus MTH 162 or 172 before or at the same time", "es": "PHY 221, más MTH 162 o 172 antes o al mismo tiempo" },
+      "topics": ["efield","gauss","pot","dc","mag","ind","emw"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "um223",
+      "notes": [ { "en": "Electricity and magnetism through Maxwell's equations. It needs PHY 221, not PHY 222.", "es": "Electricidad y magnetismo hasta las ecuaciones de Maxwell. Pide PHY 221, no PHY 222.", "source": "um-phy" } ],
+      "sources": ["um-phy","um-bsee"], "status": "verified"
+    },
+
+    {
+      "id": "nsu-phys2350", "school": "nsu", "code": "PHYS 2350", "title": "General Physics I/Lab", "group": "alg1",
+      "credits": 4, "lab": "included",
+      "prereq": { "en": "MATH 1250 or MATH 2100", "es": "MATH 1250 o MATH 2100" },
+      "topics": ["kin","proj","newton","energy","mom","rot","osc","waves","heat"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "alg", "notes": [],
+      "sources": ["nsu-1415","nsu-guide"], "status": "older-description"
+    },
+    {
+      "id": "nsu-phys2360", "school": "nsu", "code": "PHYS 2360", "title": "General Physics II/Lab", "group": "alg2",
+      "credits": 4, "lab": "included",
+      "prereq": { "en": "PHYS 2350, plus MATH 1250 or MATH 2100", "es": "PHYS 2350, más MATH 1250 o MATH 2100" },
+      "topics": ["efield","pot","dc","mag","ind","optics","modern"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "alg", "notes": [],
+      "sources": ["nsu-1415","nsu-guide"], "status": "older-description"
+    },
+    {
+      "id": "nsu-phys2400", "school": "nsu", "code": "PHYS 2400", "title": "Physics I/Lab", "group": "calc1",
+      "credits": 4, "lab": "included",
+      "prereq": { "en": "MATH 2200 (Calculus II)", "es": "MATH 2200 (Cálculo II)" },
+      "topics": ["kin","proj","newton","energy","mom","rot","grav","osc","waves","fluids","heat"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "nsuEng",
+      "notes": [ { "en": "Required for NSU's BS in Engineering.", "es": "Obligatorio en el BS en Ingeniería de NSU.", "source": "nsu-eng" } ],
+      "sources": ["nsu-eng","nsu-1415","nsu-plan"], "status": "older-description"
+    },
+    {
+      "id": "nsu-phys2500", "school": "nsu", "code": "PHYS 2500", "title": "Physics II/Lab", "group": "calc2",
+      "credits": 4, "lab": "included",
+      "prereq": { "en": "PHYS 2400", "es": "PHYS 2400" },
+      "topics": ["efield","pot","dc","ac","mag","emw","optics","modern"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "nsuEng",
+      "notes": [ { "en": "Also introduces diodes and transistors.", "es": "También introduce diodos y transistores.", "source": "nsu-1415" } ],
+      "sources": ["nsu-eng","nsu-1415","nsu-plan"], "status": "older-description"
+    }
+  ]
+}

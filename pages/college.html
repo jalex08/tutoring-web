@@ -1,0 +1,42 @@
+<!--
+  College hub (/college/): English source. Spanish text is in i18n/es.js (keys ch*).
+  `npm run build` turns this into www/college.html and www/es/universidad.html (/es/universidad/), with the
+  site's header, footer, CSS, analytics and pages/college.css. No prices on this page: rates live on the home page.
+  Section ids are the same in both languages, so the EN/ES switch keeps your place.
+-->
+<meta name="title" content="College Math, Physics &amp; Engineering Tutor | Miami &amp; Broward" data-i18n-attr="content:chTitle">
+<meta name="description" content="College tutoring for FIU, FAU, MDC, Broward College, UM and NSU: calculus, differential equations, physics and engineering courses, online or in person." data-i18n-attr="content:chDesc">
+
+<div class="pad band cp-band hub">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb" data-i18n-attr="aria-label:crumbLabel">
+      <ol><li><a href="/" data-i18n="crumbHome">Home</a></li><li aria-current="page" data-i18n="chCrumb">College</li></ol>
+    </nav>
+    <h1 data-i18n="chH1">College tutoring</h1>
+    <p class="lede" data-i18n="chLede">Math, physics and engineering courses at FIU, FAU, MDC, Broward College, UM and NSU, online or in person in Broward and Miami-Dade.</p>
+  </div>
+</div>
+
+<div class="wrap hub-wrap">
+  <section class="sheet lift" id="courses" aria-labelledby="courses-h">
+    <h2 id="courses-h" data-i18n="chCoursesH">Courses I teach</h2>
+    <div class="hub-groups">
+      <div class="hub-group">
+        <h3 data-i18n="chPhysH">Physics</h3>
+        <p data-i18n="chPhysP">Physics I and II, algebra- or calculus-based</p>
+        <p class="acts"><a class="btn btn-primary btn-sm" href="/college/physics/" data-i18n="chPhysLink">Find your physics course <span aria-hidden="true">→</span></a></p>
+      </div>
+      <div class="hub-group">
+        <h3 data-i18n="chMathH">Math</h3>
+        <p data-i18n="chMathP">College Algebra, Calculus I–III, Differential Equations</p>
+        <p class="acts"><a class="btn btn-ghost btn-sm" href="/book/" data-i18n="chBook">Book a free intro</a></p>
+      </div>
+      <div class="hub-group">
+        <h3 data-i18n="chEngH">Engineering</h3>
+        <p data-i18n="chEngP">Electric Circuits I–II, Digital Logic, Programming in C/C++/Python, Microcontrollers &amp; Embedded Systems</p>
+        <p class="acts"><a class="btn btn-ghost btn-sm" href="/book/" data-i18n="chBook">Book a free intro</a></p>
+      </div>
+    </div>
+    <p class="hub-rates"><a href="/#rates" data-i18n="chRates">See rates</a></p>
+  </section>
+</div>

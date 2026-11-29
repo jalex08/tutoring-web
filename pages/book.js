@@ -7,6 +7,11 @@
    - Language: each page embeds its own event. /book/ -> josediaztutoring/20min (English);
      /es/reservar/ -> josediaztutoring/20min-es, which is set to Spanish in Cal.com (its own title,
      description and booking questions). Cal.com has no documented language option for embeds.
+   - ?course=<id> (the "Get help with PHY 2048" buttons on /college/physics/): when the id is a course in the
+     bundled data (data/courses/physics.json, COURSES below, filled in by scripts/build.js), the booking question
+     "Class and school" is prefilled with "PHY 2048 (FIU)" (Cal.com prefills a booking question from the config key
+     named after its identifier, https://cal.com/help/embedding/prefill-booking-form-embed). Skipped while
+     CAL_CLASS_FIELD is still the placeholder. topic and course are never sent to analytics.
    LANG and track() come from the page's analytics block (scripts/build.js). */
 (function () {
   var box = document.querySelector(".cal-box"), el = document.getElementById("cal-inline");
@@ -15,6 +20,9 @@
   var LINK = LANG === "es" ? "josediaztutoring/20min-es" : "josediaztutoring/20min";
   var BRAND = { "cal-brand": "#1C4C9E", "cal-brand-emphasis": "#143A7A", "cal-brand-text": "#FFFFFF" };
   var failed = function () { box.classList.add("is-failed"); };
+  // the identifier of the Cal.com booking question "Class and school" (event type > Advanced > booking questions)
+  var CAL_CLASS_FIELD = "[identifier from Cal.com]";
+  var COURSES = __COURSE_LABELS__;
   try {
     // Cal.com's loader snippet, unchanged
     (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; var s = d.createElement("script"); s.src = A; s.onerror = failed; d.head.appendChild(s); cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, ORIGIN + "/embed/embed.js", "init");
@@ -24,6 +32,8 @@
     new URLSearchParams(location.search).forEach(function (v, k) {
       if (/^utm_[a-z0-9_]{1,40}$/i.test(k) && v) config[k.toLowerCase()] = v.slice(0, 200);
     });
+    var course = new URLSearchParams(location.search).get("course");
+    if (course && Object.prototype.hasOwnProperty.call(COURSES, course) && !/^\[.*\]$/.test(CAL_CLASS_FIELD)) config[CAL_CLASS_FIELD] = COURSES[course];
     var cal = Cal.ns[NS];
     cal("inline", { elementOrSelector: "#cal-inline", config: config, calLink: LINK });
     cal("ui", { theme: "light", cssVarsPerTheme: { light: BRAND, dark: BRAND }, hideEventTypeDetails: false, layout: "month_view" });
