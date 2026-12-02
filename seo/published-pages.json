@@ -1,19 +1,19 @@
 {
   "https://josediaztutoring.com/": {
-    "hash": "e94bc474ade72783c60637ca0862d88cb94da7bc02d50deb201fb891f7c145fa",
-    "lastmod": "2026-11-19"
+    "hash": "9831eebd23e9d017be3d761471edfbdd28a2f3010ed338a4cc68cf00c2b154e1",
+    "lastmod": "2026-12-02"
   },
   "https://josediaztutoring.com/es/": {
-    "hash": "c674e31aa594821cbec346eb294f333052361fcba09de7fa7b7166f676c97236",
-    "lastmod": "2026-11-19"
+    "hash": "02f767c4addfa308c719e0186f733d2ad8cc5e8b348f7416b4980acb726889db",
+    "lastmod": "2026-12-02"
   },
   "https://josediaztutoring.com/privacy/": {
-    "hash": "60706d01c6e0f4b38d0e07ff68ea1bc57f95a3ede8a239d38cf76c9c3fc7283f",
-    "lastmod": "2026-11-20"
+    "hash": "1b2cea3c6ec98da8cd728bba367ac23ff389772600b9c02b05a62ab0a5c3cf18",
+    "lastmod": "2026-11-26"
   },
   "https://josediaztutoring.com/es/privacidad/": {
-    "hash": "f8ec92befa83a6b19165603e7dc11b003cca3a9d392ef713bab55547aebe9e87",
-    "lastmod": "2026-11-20"
+    "hash": "4e4e63964117eb4e17f3a7b21830ee60a78239369e6a3073da33a1c570a79685",
+    "lastmod": "2026-11-26"
   },
   "https://josediaztutoring.com/terms/": {
     "hash": "47c682a1173e6888d690ac8a6bf28219e9a769e54155f61135682924931432f0",
@@ -32,27 +32,59 @@
     "lastmod": "2026-11-17"
   },
   "https://josediaztutoring.com/exams/": {
-    "hash": "d7327f2d34380520bd9dfe51c082ad3370c65bf602c1603225df2c55e91558e4",
-    "lastmod": "2026-11-19",
-    "changed": "2026-11-19",
+    "hash": "90eb174aabfae7c9f708ea03286b5e2f970fdb32f222aa311824566688515ee4",
+    "lastmod": "2026-11-26",
+    "changed": "2026-11-26",
     "rev": 4
   },
   "https://josediaztutoring.com/es/examenes/": {
-    "hash": "02af9f653b1dfeff5d894b55aa2dd4591df3597dffaac12c9a64d075898a34e2",
-    "lastmod": "2026-11-19",
-    "changed": "2026-11-19",
+    "hash": "175efd538907331f716a64c42b99a39c54a2384a66b8a721db05ab4d872901d2",
+    "lastmod": "2026-11-26",
+    "changed": "2026-11-26",
     "rev": 4
   },
   "https://josediaztutoring.com/exams/algebra-1-eoc/": {
-    "hash": "5cd62860328572f79a3edfbd5dc72607f7390d499ad2c00cb2d225ff13541251",
-    "lastmod": "2026-11-19",
-    "changed": "2026-11-19",
+    "hash": "861d464761fc409983c894202b2485c7b5ddbcb5e42597b2f155b170d4d5a569",
+    "lastmod": "2026-11-26",
+    "changed": "2026-11-26",
     "rev": 4
   },
   "https://josediaztutoring.com/es/examenes/eoc-algebra-1/": {
-    "hash": "eecb69641aa851b259f1414651c2f74b2a94e7aa5569a03f121c49fcb2991726",
-    "lastmod": "2026-11-19",
-    "changed": "2026-11-19",
+    "hash": "48a957d19a9c18cb4b793a3097ca73e4095c4ef84f6228e26b58a192af645288",
+    "lastmod": "2026-11-26",
+    "changed": "2026-11-26",
     "rev": 4
+  },
+  "https://josediaztutoring.com/book/": {
+    "hash": "c24ba956566d904fb162ce5c18e6cce7f6377cf4e6cbf99f3e44ea953bea2252",
+    "lastmod": "2026-11-26"
+  },
+  "https://josediaztutoring.com/es/reservar/": {
+    "hash": "1642de3c3cc72bff4b5226214d6198d699995b1f26939db62d7428b14467fcff",
+    "lastmod": "2026-11-26"
+  },
+  "https://josediaztutoring.com/college/": {
+    "hash": "1485c07dc0f6d363a78097133e0cd11b2e55e03898386fd7c5b965d6481ba573",
+    "lastmod": "2026-12-02"
+  },
+  "https://josediaztutoring.com/es/universidad/": {
+    "hash": "2cbbb4384360bd80b01c415906f839de352ea12032c1722cf2b72f8e9f64317d",
+    "lastmod": "2026-12-02"
+  },
+  "https://josediaztutoring.com/college/physics/": {
+    "hash": "72611c099044627b941d8197663c1bf2e369ecb9c2db37bc8c7a3aebce0659d0",
+    "lastmod": "2026-12-02"
+  },
+  "https://josediaztutoring.com/es/universidad/fisica/": {
+    "hash": "75be16ef250922636908dcdac092217adebe4aec5bbb55667b2525e95c7c8829",
+    "lastmod": "2026-12-02"
+  },
+  "https://josediaztutoring.com/college/calculus/": {
+    "hash": "5bac77444fa447a0007e32e4a6a072f22642c95e21b07a4c2ea385d495533eee",
+    "lastmod": "2026-12-02"
+  },
+  "https://josediaztutoring.com/es/universidad/calculo/": {
+    "hash": "5a5ce4110ad9d524b718af3c0cd5c6dfb00d555ce538dd0cfe322e22eaab27b9",
+    "lastmod": "2026-12-02"
   }
 }
