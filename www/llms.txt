@@ -82,6 +82,9 @@ Free Florida test dates for the school year, each linked to its official source 
 - [Calendario de exámenes de Florida](https://josediaztutoring.com/es/examenes/): the same calendar in Spanish.
 - [Algebra 1 EOC guide](https://josediaztutoring.com/exams/algebra-1-eoc/): the passing score (400), the 2026–27 testing windows, other scores that meet the graduation requirement, and free official practice.
 - [Guía del EOC de Álgebra 1](https://josediaztutoring.com/es/examenes/eoc-algebra-1/): the Algebra 1 EOC guide in Spanish.
+- [Geometry EOC guide](https://josediaztutoring.com/exams/geometry-eoc/): Level 3 at 404, the 2026–27 testing windows, Geometry as an alternative for the Algebra 1 graduation requirement, and free official practice.
+- [SAT Math guide](https://josediaztutoring.com/exams/sat/): Bright Futures SAT scores (1330 Academic Scholars, 1190 Medallion Scholars, class of 2027), 2026–27 test dates and registration deadlines, and SAT Math 420 for the Algebra 1 graduation requirement.
+- [ACT Math guide](https://josediaztutoring.com/exams/act/): Bright Futures ACT scores (29 Academic Scholars, 24 Medallion Scholars), 2026–27 test dates and registration deadlines, and ACT Math 16 for the Algebra 1 graduation requirement.
 
 ## Free interactive tools
 

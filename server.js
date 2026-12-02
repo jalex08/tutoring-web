@@ -22,11 +22,13 @@
  * Language preference: /, /exams/, /resources/, /book/, /college/, /college/physics/ and /college/calculus/ send a visitor with the cookie lang=es (saved by the EN/ES
  * toggle) to their Spanish twins (302). See LANG_ENTRY below.
  *
- * Exam calendar: /exams/, /exams/algebra-1-eoc/, /es/examenes/, /es/examenes/eoc-algebra-1/ are
- * built templates (www/exams.html, ...) filled here at request time from the JSON secret
- * `site-exams` (cached EXAMS_TTL = 10 minutes; see exam-calendar.js), with dates worked out for
- * today in Florida. The same data is served at /exams/data.json. If the secret is missing or
- * invalid, the copy built into the templates (data/exams/<year>.json) is used and a warning is logged.
+ * Exam calendar: /exams/, /es/examenes/ and every exam guide (the list is www/exam-pages.json, written by the
+ * build: one pair per file in data/exams/guides/) are built templates (www/exams.html, ...) filled here at request
+ * time from the JSON secret `site-exams` (cached EXAMS_TTL = 10 minutes; see exam-calendar.js), with dates worked
+ * out for today in Florida. The same data is served at /exams/data.json. If the secret is missing or invalid, the
+ * copy built into the templates (data/exams/<year>.json) is used and a warning is logged. A guide whose exam isn't
+ * pageLive in that data is noindex (meta + X-Robots-Tag) and left out of /sitemap.xml, so `pageLive: true` in the
+ * secret publishes it with no deploy.
  *
  * Everything about the mail server lives in Secret Manager (never in this
  * repo), so it can be changed without a redeploy: values are re-read every
@@ -491,17 +493,16 @@ let examsCache = null; // { value, at }
 let examsLoad = null;
 let examsToday = () => examCal.todayInFlorida(); // tests can pin the day
 
-const EXAM_PAGES = {
-  "/exams/": "www/exams.html",
-  "/exams/algebra-1-eoc/": "www/exams/algebra-1-eoc.html",
-  "/es/examenes/": "www/es/examenes.html",
-  "/es/examenes/eoc-algebra-1/": "www/es/examenes/eoc-algebra-1.html",
-};
+// URL -> { file, exam }: the hub and the guides, from the build (www/exam-pages.json); exam = the guide's exam id
+const EXAM_PAGES = {};
+for (const p of JSON.parse(fs.readFileSync(path.join(__dirname, "www/exam-pages.json"), "utf8"))) {
+  for (const lang of ["en", "es"]) EXAM_PAGES[p[lang]] = { file: p.files[lang], exam: p.exam };
+}
 const EXAM_DATA_URL = "/exams/data.json";
 let examFallback = null; // the data built into the templates
 
 function examTemplate(pathname) {
-  if (!pageFiles.has(pathname)) pageFiles.set(pathname, fs.readFileSync(path.join(__dirname, EXAM_PAGES[pathname]), "utf8"));
+  if (!pageFiles.has(pathname)) pageFiles.set(pathname, fs.readFileSync(path.join(__dirname, EXAM_PAGES[pathname].file), "utf8"));
   return pageFiles.get(pathname);
 }
 function bundledExams() {
@@ -553,20 +554,25 @@ function renderExam(pathname, data, day) {
 
 async function examPage(req, res, pathname) {
   const day = examsToday();
-  let body;
+  let body, data;
   try {
-    body = renderExam(pathname, await currentExams(), day);
+    data = await currentExams();
+    body = renderExam(pathname, data, day);
   } catch (err) {
     console.error(`Exams: couldn't fill ${pathname} from the live data (${err.message}); using the bundled data.`);
+    data = bundledExams();
     try {
-      body = renderExam(pathname, bundledExams(), day);
+      body = renderExam(pathname, data, day);
     } catch (err2) {
       // still a working page: the script renders everything from the data built into it
       console.error(`Exams: couldn't fill ${pathname} from the bundled data either (${err2.message}); sending the template.`);
       body = examTemplate(pathname);
     }
   }
-  res.writeHead(200, { ...SECURITY_HEADERS, "Content-Type": "text/html; charset=utf-8", ...htmlHeaders(req, pathname) });
+  // a guide stays out of search engines until its exam is pageLive in the data it was filled from
+  const { exam } = EXAM_PAGES[pathname];
+  const robots = exam && !examCal.guideLive(data, exam) ? { "X-Robots-Tag": "noindex" } : {};
+  res.writeHead(200, { ...SECURITY_HEADERS, "Content-Type": "text/html; charset=utf-8", ...robots, ...htmlHeaders(req, pathname) });
   res.end(req.method === "HEAD" ? undefined : body);
 }
 
@@ -592,7 +598,7 @@ const REDIRECTS = { "/index.html": "/", "/es": "/es/", "/es/index.html": "/es/" 
 for (const p of ["/privacy", "/terms", "/accessibility", "/es/privacidad", "/es/terminos", "/es/accesibilidad"]) {
   REDIRECTS[p] = REDIRECTS[`${p}.html`] = REDIRECTS[`${p}/index.html`] = `${p}/`;
 }
-// exam pages: /exams, /exams.html and /exams/index.html -> /exams/ (and the same for the other three)
+// exam pages: /exams, /exams.html and /exams/index.html -> /exams/ (and the same for every exam page)
 for (const p of Object.keys(EXAM_PAGES).map((u) => u.slice(0, -1))) {
   REDIRECTS[p] = REDIRECTS[`${p}.html`] = REDIRECTS[`${p}/index.html`] = `${p}/`;
 }
@@ -750,7 +756,13 @@ function page(req, res, pathname, query, search = "") {
   return notFoundPage(req, res);
 }
 
-resources.init({ SECURITY_HEADERS, htmlHeaders, notFoundPage });
+/** The guide URLs that are noindex with the current exam data (exam not pageLive): /sitemap.xml leaves them out. */
+async function hiddenExamPages() {
+  let data;
+  try { data = await currentExams(); } catch { data = bundledExams(); }
+  return Object.entries(EXAM_PAGES).filter(([, p]) => p.exam && !examCal.guideLive(data, p.exam)).map(([u]) => u);
+}
+resources.init({ SECURITY_HEADERS, htmlHeaders, notFoundPage, hiddenExamPages });
 
 const server = http.createServer((req, res) => {
   let url;

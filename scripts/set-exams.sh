@@ -8,12 +8,15 @@
 #   scripts/set-exams.sh --no-indexnow data/exams/2026-27.json   skip the IndexNow ping (e.g. before
 #                                                                the pages are deployed)
 #
-# 1. Checks the file with scripts/check-exams.js (errors stop here, warnings print) and with the
-#    rules the server uses (exam-calendar.js).
+# 1. Checks the file with scripts/check-exams.js (errors stop here, warnings print), including every
+#    guide file in data/exams/guides/ against it (so a data change can never break a built guide), and
+#    with the rules the server uses (exam-calendar.js).
 # 2. Minifies it and refuses it if it's over 60 KB (Secret Manager's limit is 64 KiB).
 # 3. Confirms the target is the tutoring project (jalex-hub), then adds a new version of the
 #    secret `site-exams`. Nothing else in the project is touched.
-# 4. Pings IndexNow for the four exam pages.
+# 4. Pings IndexNow for the hub (EN/ES) and every guide pair whose exam is pageLive in this file.
+#    A guide goes live with no deploy: set its exam's "pageLive": true here (the page stops being noindex
+#    and joins /sitemap.xml as soon as the server has this version).
 #
 # The live pages pick up the new version within ~10 minutes (server cache), and every visitor sees
 # it within ~20 minutes (plus 10 minutes of browser cache). Format and workflow: docs/exam-calendar.md.
@@ -88,7 +91,18 @@ fi
 if (( INDEXNOW )); then
   echo
   echo "== IndexNow"
-  (cd "$ROOT" && node scripts/indexnow.js --urls /exams/ /es/examenes/ /exams/algebra-1-eoc/ /es/examenes/eoc-algebra-1/) || true
+  # the hub + each guide (data/exams/guides/<id>.json) whose exam is pageLive in the file being sent
+  URLS=$(node -e '
+    const fs = require("fs"), path = require("path");
+    const D = JSON.parse(fs.readFileSync(process.argv[1], "utf8")), dir = process.argv[2], urls = ["/exams/", "/es/examenes/"];
+    for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {
+      const G = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")), x = D.exams.find((e) => e.id === G.id);
+      if (x && x.pageLive) urls.push(G.path.en, G.path.es);
+    }
+    console.log(urls.join(" "));' "$FILE" "$ROOT/data/exams/guides")
+  echo "Pages: $URLS"
+  # shellcheck disable=SC2086
+  (cd "$ROOT" && node scripts/indexnow.js --urls $URLS) || true
 fi
 
 echo

@@ -235,9 +235,20 @@ async function sitemap(req, res) {
     } catch (err) {
       console.error("Resources: sitemap without resources:", err.message);
     }
-    if (!sitemapCache) return send(req, res, 200, { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=60" }, body);
+    if (!sitemapCache) return send(req, res, 200, { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=60" }, await withoutHidden(body));
   }
-  send(req, res, 200, { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=600" }, sitemapCache.body);
+  send(req, res, 200, { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=600" }, await withoutHidden(sitemapCache.body));
+}
+/** The sitemap without the exam guides that are noindex with the current exam data (not pageLive yet). */
+async function withoutHidden(body) {
+  let hidden = [];
+  try { hidden = H.hiddenExamPages ? await H.hiddenExamPages() : []; } catch (err) { console.error("Sitemap: exam pages:", err.message); }
+  for (const p of hidden) {
+    const at = body.indexOf(`<loc>https://josediaztutoring.com${p}</loc>`);
+    if (at < 0) continue;
+    body = body.slice(0, body.lastIndexOf("\n  <url>", at)) + body.slice(body.indexOf("</url>", at) + "</url>".length);
+  }
+  return body;
 }
 
 // --- home page: the "Free interactive tools" section -------------------------------------------------

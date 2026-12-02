@@ -1,0 +1,151 @@
+{
+  "$note": "ACT Math guide. Stable page text (EN/ES) for pages/exams/guide.html. Bright Futures composites, class years, the Algebra 1 alternative score and test dates come from the exam data (targets, algebra1Requirement, events) at request time.",
+  "id": "act",
+  "path": { "en": "/exams/act/", "es": "/es/examenes/act/" },
+  "head": {
+    "title": {
+      "en": "ACT Math in Florida: Bright Futures scores, dates and free practice | Jose Diaz Tutoring",
+      "es": "ACT Math en Florida: notas de Bright Futures, fechas y práctica gratis | Jose Diaz Tutoring"
+    },
+    "description": {
+      "en": "ACT Math in Florida: Bright Futures composites ({{x:goal.act.fas}} and {{x:goal.act.fms}}), {{x:year}} test dates and registration deadlines, and free official practice.",
+      "es": "ACT Math en Florida: notas compuestas de Bright Futures ({{x:goal.act.fas}} y {{x:goal.act.fms}}), fechas y plazos de inscripción {{x:year}} y práctica oficial gratis."
+    }
+  },
+  "crumb": { "en": "ACT Math", "es": "ACT Math" },
+  "h1": { "en": "ACT Math", "es": "ACT Math" },
+  "lede": {
+    "en": "The math section of the ACT. Since Science became optional, Math is a third of the composite, the score Bright Futures uses.",
+    "es": "La sección de matemáticas del ACT. Desde que Science pasó a ser opcional, Math es un tercio de la nota compuesta, la que usa Bright Futures."
+  },
+  "hero": {
+    "scale": { "target": "act", "goal": "fas" },
+    "cap": {
+      "en": "ACT composite for 100% Bright Futures, class of {{x:goalClass.act.fas}}",
+      "es": "nota compuesta del ACT para el 100% de Bright Futures, clase de {{x:goalClass.act.fas}}"
+    },
+    "scaleH": { "en": "Where {{x:goal.act.fas}} sits on the scale", "es": "Dónde queda el {{x:goal.act.fas}} en la escala" },
+    "foot": {
+      "en": "Composite = average of English, Math and Reading. The 75% award needs {{x:goal.act.fms}}. Both also need a weighted GPA, service hours and core courses.",
+      "es": "Nota compuesta = promedio de English, Math y Reading. La beca del 75% pide {{x:goal.act.fms}}. Las dos piden además promedio ponderado, horas de servicio y cursos básicos."
+    },
+    "note": { "en": "← 100% award", "es": "← beca del 100%" }
+  },
+  "short": {
+    "items": {
+      "en": [
+        "Bright Futures, class of {{x:goalClass.act.fas}}: <b>{{x:goal.act.fas}}</b> composite for 100% of tuition, {{x:goal.act.fms}} for 75%. Class of {{x:goalClass.act.fas-next}}: {{x:goal.act.fas-next}} and {{x:goal.act.fms-next}}.",
+        "Next ACT: <b data-nexttest=\"en\">{{x:nexttest}}</b>.",
+        "Bright Futures combines the best section scores from different dates, so a retake can only help.",
+        "ACT Math {{x:cut.act}} also meets the Algebra 1 graduation requirement.",
+        "Math is 45 questions in 50 minutes, four answer choices each, calculator allowed on the whole section."
+      ],
+      "es": [
+        "Bright Futures, clase de {{x:goalClass.act.fas}}: <b>{{x:goal.act.fas}}</b> de nota compuesta para el 100% de la matrícula, {{x:goal.act.fms}} para el 75%. Clase de {{x:goalClass.act.fas-next}}: {{x:goal.act.fas-next}} y {{x:goal.act.fms-next}}.",
+        "Próximo ACT: <b data-nexttest=\"es\">{{x:nexttest}}</b>.",
+        "Bright Futures combina las mejores secciones de distintas fechas, así que repetir el examen solo puede ayudar.",
+        "Un {{x:cut.act}} en ACT Math también cumple el requisito de graduación de Álgebra 1.",
+        "Math son 45 preguntas en 50 minutos, con cuatro opciones cada una y calculadora permitida en toda la sección."
+      ]
+    }
+  },
+  "glance": {
+    "rows": {
+      "en": [
+        ["Who takes it", "Mostly juniors and seniors. Each Florida district gives 11th graders one free School Day test (SAT, ACT or CLT)."],
+        ["Math section", "45 questions in 50 minutes, about a minute each"],
+        ["Format", "On paper or online. Not adaptive: the questions don't change based on your answers."],
+        ["Questions", "Multiple choice, four answer choices"],
+        ["Tools", "Calculator allowed on the whole section (check ACT's list of permitted models)"],
+        ["What's tested", "Number and quantity, algebra, functions, geometry, and statistics and probability, plus questions that combine skills or model real situations"],
+        ["Score", "Math 1–36. The composite is the average of English, Math and Reading; Science and Writing are optional."]
+      ],
+      "es": [
+        ["Quién lo toma", "Sobre todo estudiantes de 11.º y 12.º. Cada distrito de Florida le da a 11.º grado un examen gratis en horario escolar (SAT, ACT o CLT)."],
+        ["Sección de Math", "45 preguntas en 50 minutos, alrededor de un minuto cada una"],
+        ["Formato", "En papel o en línea. No es adaptativo: las preguntas no cambian según las respuestas."],
+        ["Preguntas", "Opción múltiple, con cuatro opciones"],
+        ["Herramientas", "Calculadora permitida en toda la sección (revisa la lista de modelos permitidos del ACT)"],
+        ["Qué evalúa", "Números y cantidades, álgebra, funciones, geometría, y estadística y probabilidad, más preguntas que combinan destrezas o modelan situaciones reales"],
+        ["Nota", "Math de 1 a 36. La nota compuesta es el promedio de English, Math y Reading; Science y Writing son opcionales."]
+      ]
+    }
+  },
+  "dates": {
+    "mode": "tests",
+    "h": { "en": "{{x:year}} test dates and deadlines", "es": "Fechas y plazos {{x:year}}" },
+    "note": {
+      "en": "Register before the deadline; late registration costs extra. The School Day date is set by your school.",
+      "es": "Inscríbete antes de la fecha límite; la inscripción tardía cuesta más. La fecha del examen en horario escolar la fija la escuela."
+    }
+  },
+  "checker": {
+    "type": "targets",
+    "scales": ["act", "actmath"],
+    "h": { "en": "Check a score against Florida's targets", "es": "Compara una nota con las metas de Florida" },
+    "p": {
+      "en": "Pick the composite or the Math score. Nothing you type leaves this page.",
+      "es": "Elige la nota compuesta o la de Math. Nada de lo que escribas sale de esta página."
+    }
+  },
+  "stat": null,
+  "breaks": {
+    "p": {
+      "en": "Common sticking points in the skills this test covers. I check these in the first session.",
+      "es": "Puntos donde los estudiantes suelen trabarse en lo que evalúa este examen. Los reviso en la primera sesión."
+    },
+    "items": [
+      { "en": ["Pacing", "45 questions in 50 minutes. Knowing when to skip a long one and come back is worth points."],
+        "es": ["El ritmo", "45 preguntas en 50 minutos. Saber cuándo saltar una larga y volver después vale puntos."],
+        "ex": "50 min ÷ 45 ≈ 67 s" },
+      { "en": ["Function notation and composition", "Working from the inside out, one function at a time."],
+        "es": ["Notación y composición de funciones", "Trabajar de adentro hacia afuera, una función a la vez."],
+        "ex": "f(g(2))" },
+      { "en": ["Trigonometry past SOH-CAH-TOA", "Unit-circle values, identities and trig graphs."],
+        "es": ["Trigonometría más allá de SOH-CAH-TOA", "Valores del círculo unitario, identidades y gráficas trigonométricas."],
+        "ex": "sin²θ + cos²θ = 1" },
+      { "en": ["Exponents and logarithms", "Rewriting a log as an exponent to solve it."],
+        "es": ["Exponentes y logaritmos", "Reescribir un logaritmo como exponente para resolverlo."],
+        "ex": "log₂ 32 = 5" },
+      { "en": ["Complex numbers", "Remembering that i² = −1 when multiplying."],
+        "es": ["Números complejos", "Recordar que i² = −1 al multiplicar."],
+        "ex": "(2 + i)(2 − i) = 5" },
+      { "en": ["Probability", "Deciding whether events are independent before multiplying."],
+        "es": ["Probabilidad", "Decidir si los eventos son independientes antes de multiplicar."],
+        "ex": "P(A ∩ B) = P(A) · P(B | A)" },
+      { "en": ["Sequences", "Telling arithmetic from geometric, then using the right formula."],
+        "es": ["Sucesiones", "Distinguir una aritmética de una geométrica y usar la fórmula correcta."],
+        "ex": "aₙ = a₁ + (n − 1)d" }
+    ]
+  },
+  "faq": {
+    "h": { "en": "Common questions", "es": "Preguntas frecuentes" },
+    "items": {
+      "en": [
+        ["Which ACT score counts for Bright Futures?", "The composite. Class of {{x:goalClass.act.fas}}: {{x:goal.act.fas}} for Academic Scholars (100% of tuition) and {{x:goal.act.fms}} for Medallion Scholars (75%). Class of {{x:goalClass.act.fas-next}}: {{x:goal.act.fas-next}} and {{x:goal.act.fms-next}}. Both awards also need a minimum weighted GPA, service hours and the required courses."],
+        ["Does Science still count?", "Not in the composite. On the current ACT, the composite is the average of English, Math and Reading, and Science is optional. Some colleges may still ask for it, so check before skipping it."],
+        ["Can scores from different test dates be combined?", "Yes. Bright Futures combines the best section scores from different dates, and an average ending in .5 rounds up. Tests taken through August 31 after graduation count."],
+        ["Does the ACT count for the Algebra 1 requirement?", "Yes. ACT Math or PreACT Secure Math {{x:cut.act}} meets it."],
+        ["SAT or ACT?", "Bright Futures accepts either, but the two can't be mixed. A practice test of each usually shows which one fits better. Then stick with that one."]
+      ],
+      "es": [
+        ["¿Qué nota del ACT cuenta para Bright Futures?", "La nota compuesta. Clase de {{x:goalClass.act.fas}}: {{x:goal.act.fas}} para Academic Scholars (100% de la matrícula) y {{x:goal.act.fms}} para Medallion Scholars (75%). Clase de {{x:goalClass.act.fas-next}}: {{x:goal.act.fas-next}} y {{x:goal.act.fms-next}}. Las dos becas piden además un promedio ponderado mínimo, horas de servicio y los cursos requeridos."],
+        ["¿Todavía cuenta Science?", "No en la nota compuesta. En el ACT actual, la nota compuesta es el promedio de English, Math y Reading, y Science es opcional. Algunas universidades todavía pueden pedirla, así que confírmalo antes de saltarla."],
+        ["¿Se pueden combinar notas de distintas fechas?", "Sí. Bright Futures combina las mejores secciones de distintas fechas, y un promedio que termina en ,5 se redondea hacia arriba. Cuentan los exámenes tomados hasta el 31 de agosto después de graduarse."],
+        ["¿El ACT cuenta para el requisito de Álgebra 1?", "Sí. Un {{x:cut.act}} en ACT Math o PreACT Secure Math lo cumple."],
+        ["¿SAT o ACT?", "Bright Futures acepta cualquiera de los dos, pero no se pueden mezclar. Un examen de práctica de cada uno suele mostrar cuál conviene más. Después, quédate con ese."]
+      ]
+    }
+  },
+  "help": {
+    "group": {
+      "en": "<h3>Small-group ACT Math review</h3><p>3 to 5 students, 2 hours, scheduled before a test date. We work the skills above on official-style questions.</p><div class=\"acts\"><a class=\"btn btn-primary\" href=\"/#contact\">Ask about the next group</a></div>",
+      "es": "<h3>Repaso de ACT Math en grupo pequeño</h3><p>De 3 a 5 estudiantes, 2 horas, antes de una fecha de examen. Trabajamos las destrezas de arriba con preguntas al estilo oficial.</p><div class=\"acts\"><a class=\"btn btn-primary\" href=\"/es/#contact\">Pregunta por el próximo grupo</a></div>"
+    },
+    "one": {
+      "en": "<h3>One-on-one</h3><p>A first session to find the skills that cost the most points, then a plan up to test day. Online or in person in Broward and Miami-Dade.</p><div class=\"acts\"><a class=\"btn btn-ghost\" href=\"/book/\">Book a free 20-minute intro</a></div>",
+      "es": "<h3>Clases individuales</h3><p>Una primera sesión para encontrar las destrezas que más puntos cuestan y luego un plan hasta el día del examen. En línea o en persona en Broward y Miami-Dade.</p><div class=\"acts\"><a class=\"btn btn-ghost\" href=\"/es/reservar/\">Agenda una llamada gratis de 20 minutos</a></div>"
+    }
+  },
+  "sources": ["act-enhanced", "act-faq", "act", "bf", "fdoe-grad", "fdoe-schedule"]
+}

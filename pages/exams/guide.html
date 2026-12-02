@@ -1,0 +1,150 @@
+<!--
+  Exam guide template: one page pair per file in data/exams/guides/<id>.json (EN + ES).
+  `npm run build` fills it per language from the guide file and writes the page templates (www/exams/<slug>.html,
+  www/es/examenes/<slug>.html); the server then fills the {{x:name}} tokens from the exam data at request time
+  (exam-calendar.js). Nothing in this file is exam-specific: see docs/exam-calendar.md, "Add a guide".
+
+  Build-time parts (scripts/build.js):
+    data-i18n="eg…" / data-i18n-attr="…:eg…"  slots: the build puts the guide file's text there (EN and ES alike).
+                                             Slots with text here (egShortH, egGlanceH, egBrkH, egLinksH, egFaqH,
+                                             egClaudeBtn, egClaudeP, egChkTest, egChkScore, egChkBtn, egSrcH) are
+                                             defaults, Spanish in i18n/es.js; a guide may override the headings.
+    {{g:id}} {{g:big}} {{g:breaks}}          the exam id, the big number's token, the field notes (built HTML)
+    "if:x" … "/if:x" comment pairs           kept only when the guide has it: stat, group (help.group), picker
+                                             (the test picker: not for checker.type "levels")
+  The FAQ is copied word for word into the page's FAQPage structured data by the build.
+-->
+<meta name="title" content="" data-i18n-attr="content:egTitle">
+<meta name="description" content="" data-i18n-attr="content:egDesc">
+<meta name="exam" content="{{g:id}}">
+
+<div class="pad band exam-band">
+  <div class="wrap hero2">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb" data-i18n-attr="aria-label:crumbLabel">
+        <ol><li><a href="/" data-i18n="crumbHome">Home</a></li><li><a href="/exams/" data-i18n="exCrumb">Exam calendar</a></li><li aria-current="page" data-i18n="egCrumb"></li></ol>
+      </nav>
+      <h1 data-i18n="egH1"></h1>
+      <p class="lede" data-i18n="egLede"></p>
+      <p class="status" id="examStatus">{{x:examStatus}}</p>
+      <p class="notice-short"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="#1C4C9E" stroke-width="1.6"/><path d="M9 8v5" stroke="#1C4C9E" stroke-linecap="round" stroke-width="1.8"/><circle cx="9" cy="5.3" r="1.1" fill="#1C4C9E"/></svg><span data-notice="short">{{x:notice.short}}</span></p>
+    </div>
+    <div class="sheet margin pass">
+      <div>
+        <span class="big">{{g:big}}<span aria-hidden="true" class="swipe"></span></span>
+        <span class="big-cap" data-i18n="egBigCap"></span>
+      </div>
+      <div>
+        <h2 class="pass-h" data-i18n="egScaleH"></h2>
+        <svg aria-label="{{x:rulerLabel}}" class="ruler" id="heroRuler" role="img" viewBox="0 0 640 150">{{x:heroRuler}}</svg>
+      </div>
+      <p class="foot" data-i18n="egScaleFoot"></p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <aside aria-labelledby="tk" class="short" id="takeaways">
+    <h2 id="tk" data-i18n="egShortH">The short version</h2>
+    <ul data-i18n="egShort"></ul>
+    <div class="claude">
+      <a class="btn btn-ghost" href="https://claude.ai/new" id="claudeBtn" rel="noopener" target="_blank">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 4.5h12M3 9h8M3 13.5h10" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>
+        <span data-i18n="egClaudeBtn">Summarize with Claude</span>
+      </a>
+      <p data-i18n="egClaudeP">Opens Claude in a new tab with this page's key facts, so you can ask about your own situation. You may need to sign in.</p>
+      <p class="claude-ai"><span data-notice="claude">{{x:notice.claude}}</span></p>
+    </div>
+  </aside>
+</div>
+
+<section>
+  <div class="wrap two">
+    <div class="sheet glance">
+      <h2 class="sm-h" data-i18n="egGlanceH">At a glance</h2>
+      <dl data-i18n="egGlance"></dl>
+    </div>
+    <div class="sheet windows">
+      <h2 class="sm-h" data-i18n="egWinH"></h2>
+      <ol id="winList">{{x:winList}}</ol>
+      <p class="fine-note" data-i18n="egWinNote"></p>
+    </div>
+  </div>
+</section>
+
+<section id="checker" class="sec-tight">
+  <div class="wrap">
+    <div class="sheet margin checker">
+      <h2 data-i18n="egChkH"></h2>
+      <p class="muted chk-lede" data-i18n="egChkP"></p>
+      <form class="form" id="chkForm" novalidate>
+        <!--if:picker--><label class="field"><span data-i18n="egChkTest">Test</span>
+          <select id="chkTest">{{x:chkOptions}}</select>
+        </label>
+        <!--/if:picker--><label class="field"><span data-i18n="egChkScore">Score</span>
+          <input id="chkScore" inputmode="numeric" required type="number">
+        </label>
+        <button class="btn btn-primary" type="submit" data-i18n="egChkBtn">Check score</button>
+      </form>
+      <ul class="nexts chk-list nojs-only">{{x:chkList}}</ul>
+      <div aria-live="polite" class="result" id="chkResult"></div>
+      <p class="fine-note" id="chkNote">{{x:chkNote}}</p>
+      <p class="fine-note"><span data-notice="checker">{{x:notice.checker}}</span></p>
+    </div>
+  </div>
+</section>
+
+<!--if:stat--><section class="sec-tight">
+  <div class="wrap">
+    <div class="sheet stat">
+      <div class="waffle" id="waffle" role="img" aria-label="{{x:waffleLabel}}">{{x:waffle}}</div>
+      <div data-i18n="egStat"></div>
+    </div>
+  </div>
+</section>
+
+<!--/if:stat--><section class="sec-tight">
+  <div class="wrap">
+    <div class="sheet margin breaks">
+      <h2 data-i18n="egBrkH">Where students lose points</h2>
+      <p class="src-line" data-i18n="egBrkP"></p>
+      <div id="brkList">{{g:breaks}}</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-tight">
+  <div class="wrap two">
+    <div>
+      <h2 class="sm-h" data-i18n="egLinksH">Free official practice</h2>
+      <div class="links" id="examLinks">{{x:examLinks}}</div>
+    </div>
+    <div class="faq">
+      <h2 class="sm-h faq-h" data-i18n="egFaqH">Questions parents ask</h2>
+      <div data-i18n="egFaq"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-tight">
+  <div class="wrap">
+    <div class="sheet help">
+      <!--if:group--><div data-i18n="egHelpGroup"></div>
+      <!--/if:group--><div data-i18n="egHelpOne"></div>
+    </div>
+    <aside class="sheet notice notice-guide" aria-labelledby="notice-h-exam"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="#1C4C9E" stroke-width="1.6"/><path d="M9 8v5" stroke="#1C4C9E" stroke-linecap="round" stroke-width="1.8"/><circle cx="9" cy="5.3" r="1.1" fill="#1C4C9E"/></svg><div>
+        <h2 id="notice-h-exam"><span data-notice="title">{{x:notice.title}}</span></h2>
+        <p><span data-notice="body">{{x:notice.body}}</span></p>
+        <p class="notice-report"><span data-notice="report">{{x:notice.report}}</span> <!--notice-contact--></p>
+      </div></aside>
+    <div class="sources">
+      <b><span data-i18n="egSrcH">Sources, checked</span> <span data-checked>{{x:checked}}</span></b>
+      <ul id="srcList">{{x:srcList}}</ul>
+    </div>
+  </div>
+</section>
+
+<div class="motto">
+  <!--site-motto-->
+  <div class="wrap acts"><a class="btn btn-primary" href="/book/" data-i18n="ctaLong">Book a free 20-minute intro</a><a class="btn btn-ghost wa-link" href="{{cfg:wa}}" target="_blank" rel="noopener">WhatsApp</a></div>
+</div>

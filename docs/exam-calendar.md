@@ -18,7 +18,7 @@ data/exams/2026-27.json  ──(scripts/set-exams.sh)──▶  Secret Manager: 
         │                                                      │
         │ npm run build: checked, then written into            │ server.js reads it, cached 10 min
         ▼ each page template as the fallback copy              ▼
-www/exams.html, www/exams/algebra-1-eoc.html,  ──▶  exam-calendar.js fills the {{x:…}} tokens and the
+www/exams.html, www/exams/<guide>.html,       ──▶  exam-calendar.js fills the {{x:…}} tokens and the
 www/es/examenes.html, www/es/examenes/…           <script id="exam-data"> block, for today in Florida
                                                                 │
                                                                 ▼
@@ -29,8 +29,9 @@ www/es/examenes.html, www/es/examenes/…           <script id="exam-data"> bloc
                                     "Coming up", .ics, score checker, Summarize with Claude
 ```
 
-- **Templates.** `pages/exams/hub.html` and `pages/exams/algebra-1-eoc.html` (English, with
-  `data-i18n` keys; Spanish in `i18n/es.js`, keys `ex*` and `eg*`), plus `pages/exams/exams.css`
+- **Templates.** `pages/exams/hub.html` (English, with `data-i18n` keys; Spanish in
+  `i18n/es.js`, keys `ex*`) and `pages/exams/guide.html`, filled per guide from
+  `data/exams/guides/<id>.json` (see "Exam guides" below), plus `pages/exams/exams.css`
   and `pages/exams/exams.js`, are built by `scripts/build.js` into self-contained pages with the
   site's header, footer, GTM and WhatsApp button. Don't edit the `www/` output.
 - **Server-rendered content.** Every `{{x:name}}` token is filled by `exam-calendar.js` at request
@@ -116,23 +117,79 @@ Test any day in the browser: `?debug=1&today=2027-05-12`. Pre-select a grade: `?
 
 - Template or layout changes: anything in `pages/exams/`, or text that isn't in the data
   (headings, FAQ, "At a glance", the stat sentence).
-- A new guide page (see below).
+- A new guide file or a change to one (see below).
 - A new bundled fallback file (`EXAM_DATA`).
 - New interface strings (`STRINGS` in `exam-calendar.js`).
 
 Deploy the usual way: `npm run build` → `gcloud app deploy app.yaml --project=jalex-hub` →
 confirm 100% traffic → `npm run indexnow` → commit `seo/published-pages.json` + `www/sitemap.xml`.
 
-## Make another guide live (e.g. the Geometry EOC)
+## Exam guides: one template, one file per guide
 
-1. Add `pages/exams/<page>.html` (copy `algebra-1-eoc.html`; `<meta name="exam" content="geo">`
-   sets `<body data-exam>`) and its Spanish keys in `i18n/es.js`.
-2. Add it to `EXAM_PAGES` in `scripts/build.js` and in `server.js`, and the sources list to
-   `GUIDE_SOURCES` in `exam-calendar.js`. The exam needs `windows` (events with a `short` name).
-3. Build, test (`npm test`), deploy.
-4. Then set `pageLive: true` for that exam in the data and send it with `set-exams.sh`: the
-   "Read the guide" links appear on the hub. Never set `pageLive` before the page is deployed
-   (the link would 404). There is no "coming soon" state.
+Every guide page (Algebra 1 EOC, Geometry EOC, SAT Math, ACT Math, …) is built from one template,
+`pages/exams/guide.html`, and one file per guide, `data/exams/guides/<id>.json` (`<id>` = the exam id
+in the data). The build writes `www/exams/<slug>.html` and `www/es/examenes/<slug>.html` for each file
+and lists every page in `www/exam-pages.json` (the hub first, then the guides: `alg1` first, the rest
+by id). That list drives the server routes and redirects, the sitemap pairs, hreflang, the
+BreadcrumbList and the IndexNow list; nothing else names the guides.
+
+### The guide file
+
+Text fields are `{"en": …, "es": …}` and may use any `{{x:…}}` token (filled from the data at request
+time, so they follow the data). HTML is allowed where the template expects it (lists, `<b>`, links).
+
+| Key | What it is |
+|---|---|
+| `id`, `path` | the exam id (must match the file name) and `{"en": "/exams/<slug>/", "es": "/es/examenes/<slug>/"}` |
+| `head` | `title`, `description` (the `<title>` and meta description) |
+| `crumb`, `h1`, `lede` | breadcrumb label, the page's only H1, the line under it |
+| `hero` | `scale`: `{"test": "<id>"}` (a cut score from `cuts`) or `{"target": "<scale>", "goal": "<goal id>"}` (a goal from `targets`); `cap`, `scaleH`, `foot`; optional `note` (the label on the ruler) |
+| `short` | `items`: the "short version" bullets; optional `h` |
+| `glance` | `rows`: `[label, value]` pairs; optional `h` |
+| `dates` | `mode`: `"windows"` (testing windows: the exam's `windows`, or its window events) or `"tests"` (test dates with registration deadlines); `h`, `note` |
+| `checker` | `type`: `"requirement"` (the Algebra 1 test picker), `"levels"` (one test, shows the level; `test`) or `"targets"` (`scales`: the `targets` scales to pick from); `h`, `p` |
+| `stat` | `null`, or `key` (a block in `stats`) + `html` (the sentence next to the waffle) |
+| `breaks` | `p` and `items`: the "where students lose points" field notes |
+| `faq` | `items`: `[question, answer]` pairs, copied word for word into the FAQPage data; optional `h` |
+| `help` | `one` (1-on-1 box) and `group` (small-group box, or `null`) |
+| `sources` | source ids (from `sources` in the data) for the "Sources, checked" list |
+
+`node scripts/check-exams.js <data file>` checks every guide file against the data it's checking:
+ids, paths, sources, scales and goals exist, and every token resolves in both languages on the
+first, last and checked days of the year. A guide file changes the built page, so it needs a deploy.
+
+### The `targets` block (data)
+
+`targets.scales[]`: `{id, en, es, min, max, step, goals: [{id, score, class, en, es}]}`, plus `src`
+and `note`. The SAT and ACT guides use it for the Bright Futures scores and the Algebra 1
+concordant scores. **Goal ids shift every school year:** `fas`/`fms` are always this year's class
+and `fas-next`/`fms-next` the next one. When you start next year's file, move the `-next` scores up
+to `fas`/`fms`, add the new class as `-next`, and update `class`.
+
+`stats` holds the numbers behind the waffle charts: `{"<key>": {"all": 61, …, "src": "fdoe-results"}}`.
+
+### Tokens for guides
+
+| Token | Gives |
+|---|---|
+| `{{x:goal.<scale>.<goal>}}` | the goal's score, e.g. `goal.sat.fas` → 1330 |
+| `{{x:goalClass.<scale>.<goal>}}` | its class year, e.g. 2027 |
+| `{{x:goalLabel.<scale>.<goal>}}` | its label in the page language |
+| `{{x:nexttest}}` | the next test you can still register for and its deadline (`dates.mode` "tests") |
+| `{{x:stat.<key>.<field>}}` | a number from `stats`, e.g. `stat.geoPassRate2026.all` |
+
+### Make a guide live (no deploy)
+
+1. Add `data/exams/guides/<id>.json`; build, test (`npm test`), deploy. The page is served
+   right away but stays out of search: `<meta name="robots" content="noindex">`, an
+   `X-Robots-Tag: noindex` header, left out of `/sitemap.xml` and IndexNow, and the hub
+   shows no "Read the guide" link.
+2. When it's ready, set `pageLive: true` for that exam in the data and send it with
+   `set-exams.sh`. Within 10 minutes the noindex goes away, the page joins the sitemap, the hub
+   links to it, and `set-exams.sh` sends it to IndexNow. No deploy.
+
+Algebra 1 is guarded by `scripts/guide-regression.js`: `npm test` compares the page (server HTML
+and browser state) against `test/fixtures/alg1-before/`, so an engine change can't move it.
 
 ## Analytics
 

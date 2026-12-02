@@ -1,0 +1,47 @@
+[
+  {
+    "exam": null,
+    "en": "/exams/",
+    "es": "/es/examenes/",
+    "files": {
+      "en": "www/exams.html",
+      "es": "www/es/examenes.html"
+    }
+  },
+  {
+    "exam": "alg1",
+    "en": "/exams/algebra-1-eoc/",
+    "es": "/es/examenes/eoc-algebra-1/",
+    "files": {
+      "en": "www/exams/algebra-1-eoc.html",
+      "es": "www/es/examenes/eoc-algebra-1.html"
+    }
+  },
+  {
+    "exam": "act",
+    "en": "/exams/act/",
+    "es": "/es/examenes/act/",
+    "files": {
+      "en": "www/exams/act.html",
+      "es": "www/es/examenes/act.html"
+    }
+  },
+  {
+    "exam": "geo",
+    "en": "/exams/geometry-eoc/",
+    "es": "/es/examenes/eoc-geometria/",
+    "files": {
+      "en": "www/exams/geometry-eoc.html",
+      "es": "www/es/examenes/eoc-geometria.html"
+    }
+  },
+  {
+    "exam": "sat",
+    "en": "/exams/sat/",
+    "es": "/es/examenes/sat/",
+    "files": {
+      "en": "www/exams/sat.html",
+      "es": "www/es/examenes/sat.html"
+    }
+  }
+]

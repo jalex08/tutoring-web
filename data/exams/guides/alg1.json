@@ -1,0 +1,188 @@
+{
+  "$note": "Algebra 1 EOC guide. Stable page text (EN/ES) for the generic guide template pages/exams/guide.html; built into the page at build time. Dates, cut scores and pass rates come from the exam data at request time through x-tokens. Changing this file needs a build + deploy.",
+  "id": "alg1",
+  "path": {
+    "en": "/exams/algebra-1-eoc/",
+    "es": "/es/examenes/eoc-algebra-1/"
+  },
+  "head": {
+    "title": {
+      "en": "Algebra 1 EOC: passing score, dates and how to prepare | Jose Diaz Tutoring",
+      "es": "EOC de Álgebra 1: nota para aprobar, fechas y cómo prepararse | Jose Diaz Tutoring"
+    },
+    "description": {
+      "en": "Florida Algebra 1 EOC: passing score {{x:cut.alg1}}, {{x:year}} testing windows, other scores that meet the requirement, and free official practice.",
+      "es": "EOC de Álgebra 1 en Florida: se aprueba con {{x:cut.alg1}}, períodos {{x:year}}, otras notas que cumplen el requisito y práctica oficial gratis."
+    }
+  },
+  "crumb": {
+    "en": "Algebra 1 EOC",
+    "es": "EOC de Álgebra 1"
+  },
+  "h1": {
+    "en": "Algebra 1 EOC",
+    "es": "EOC de Álgebra 1"
+  },
+  "lede": {
+    "en": "Florida's end-of-course exam for Algebra 1. Passing it, or an approved alternative, is part of earning a standard high school diploma.",
+    "es": "El examen de fin de curso de Álgebra 1 en Florida. Aprobarlo, o una alternativa aprobada, es parte de obtener el diploma estándar de high school."
+  },
+  "hero": {
+    "scale": { "test": "alg1" },
+    "cap": {
+      "en": "the score that passes",
+      "es": "la nota para aprobar"
+    },
+    "scaleH": {
+      "en": "Where {{x:cut.alg1}} sits on the scale",
+      "es": "Dónde queda el {{x:cut.alg1}} en la escala"
+    },
+    "foot": {
+      "en": "Levels from FDOE's {{x:year}} EOC fact sheet. Level 3 means on grade level. Geometry passes at {{x:cut.geo}}.",
+      "es": "Niveles según la hoja informativa del FDOE {{x:year}}. El Nivel 3 significa nivel de grado. Geometría se aprueba con {{x:cut.geo}}."
+    }
+  },
+  "short": {
+    "items": {
+      "en": [
+        "Passing score is <b>{{x:cut.alg1}}</b> (Level 3). It's a graduation requirement, and it usually counts for 30% of the Algebra 1 grade.",
+        "Next chance: <b data-nextwin=\"en\">{{x:nextwin}}</b>. Your school picks the exact day.",
+        "Not passed yet? SAT Math {{x:cut.sat}}, ACT Math {{x:cut.act}}, PSAT Math {{x:cut.psat}} or Geometry EOC Level 3 also meets the requirement.",
+        "It's on the computer and adapts to each answer: 160 minutes, with a built-in scientific calculator and reference sheet. Do the official practice test first."
+      ],
+      "es": [
+        "Para aprobar hace falta <b>{{x:cut.alg1}}</b> (Nivel 3). Es requisito de graduación y casi siempre vale el 30% de la nota de Álgebra 1.",
+        "Próxima oportunidad: <b data-nextwin=\"es\">{{x:nextwin}}</b>. La escuela elige el día exacto.",
+        "¿Todavía no lo aprueba? Un {{x:cut.sat}} en SAT Math, {{x:cut.act}} en ACT Math, {{x:cut.psat}} en PSAT Math o Nivel 3 en el EOC de Geometría también cumplen el requisito.",
+        "Se hace en computadora y se adapta a cada respuesta: 160 minutos, con calculadora científica y hoja de fórmulas incluidas. Haz primero el examen de práctica oficial."
+      ]
+    }
+  },
+  "glance": {
+    "rows": {
+      "en": [
+        ["Who takes it", "Everyone enrolled in Algebra 1, middle schoolers included"],
+        ["Format", "On the computer, computer-adaptive: questions get harder or easier based on answers"],
+        ["Length", "One 160-minute session, break after 80 minutes. Students can keep working up to a normal school day."],
+        ["Tools", "Online scientific calculator and reference sheet built in"],
+        ["Results", "Reported to the school within 24 hours"],
+        ["Retakes", "Every window, until passed"]
+      ],
+      "es": [
+        ["Quién lo toma", "Todo el que cursa Álgebra 1, incluso en middle school"],
+        ["Formato", "En computadora y adaptativo: las preguntas suben o bajan de dificultad según las respuestas"],
+        ["Duración", "Una sesión de 160 minutos con descanso a los 80. Se puede seguir trabajando hasta completar un día escolar normal."],
+        ["Herramientas", "Calculadora científica y hoja de fórmulas en pantalla"],
+        ["Resultados", "Llegan a la escuela en 24 horas"],
+        ["Repetirlo", "En cada período, hasta aprobarlo"]
+      ]
+    }
+  },
+  "dates": {
+    "mode": "windows",
+    "h": {
+      "en": "{{x:year}} testing windows",
+      "es": "Períodos de examen {{x:year}}"
+    },
+    "note": {
+      "en": "Your school picks the day inside each window. Ask the teacher or counselor.",
+      "es": "La escuela elige el día dentro de cada período. Pregúntale al maestro o al consejero."
+    }
+  },
+  "checker": {
+    "type": "requirement",
+    "h": {
+      "en": "Check a score against the requirement",
+      "es": "Revisa una nota contra el requisito"
+    },
+    "p": {
+      "en": "Any one of these meets the Algebra 1 graduation requirement. Nothing you type leaves this page.",
+      "es": "Cualquiera de estas notas cumple el requisito de graduación de Álgebra 1. Nada de lo que escribas sale de esta página."
+    }
+  },
+  "stat": {
+    "key": "alg1PassRate2026",
+    "html": {
+      "en": "<div class=\"num\">{{x:stat.grades9to12}}%</div><p>of high schoolers (grades 9–12) who took the Algebra 1 EOC in spring 2026 passed. Students who took it in 8th grade or earlier passed at {{x:stat.grade8AndLower}}%.</p><p>In my experience, students who don't pass are usually missing a handful of skills, not the whole course. Find those skills and the score moves.</p><p class=\"fine-note\">Source: FDOE, 2026 FAST and B.E.S.T. EOC results.</p>",
+      "es": "<div class=\"num\">{{x:stat.grades9to12}}%</div><p>de los estudiantes de high school (9.º a 12.º) que tomaron el EOC de Álgebra 1 en la primavera de 2026 lo aprobaron. Los que lo tomaron en 8.º grado o antes lo aprobaron en un {{x:stat.grade8AndLower}}%.</p><p>En mi experiencia, a quien no aprueba casi siempre le faltan unas pocas destrezas, no el curso entero. Cuando se encuentran, la nota sube.</p><p class=\"fine-note\">Fuente: FDOE, resultados 2026 de FAST y EOC B.E.S.T.</p>"
+    }
+  },
+  "breaks": {
+    "p": {
+      "en": "From my sessions with students, not official data. I check these in the first session.",
+      "es": "De mis sesiones con estudiantes, no son datos oficiales. Los reviso en la primera sesión."
+    },
+    "items": [
+      {
+        "en": ["Fractions inside equations", "Students clear one side and forget the other."],
+        "es": ["Fracciones dentro de ecuaciones", "Se limpia un lado y se olvida el otro."],
+        "ex": "½x − 3 = ⅔x + 1"
+      },
+      {
+        "en": ["Slope as a rate of change", "Reading slope from a table or a word problem, not just a formula."],
+        "es": ["La pendiente como razón de cambio", "Leer la pendiente en una tabla o un problema, no solo con fórmula."],
+        "ex": "m = Δy / Δx"
+      },
+      {
+        "en": ["Function notation", "f(3) means \"put 3 in,\" not \"f times 3.\""],
+        "es": ["Notación de funciones", "f(3) significa \"sustituye el 3\", no \"f por 3\"."],
+        "ex": "f(x) = 2x² − 5,  f(3) = ?"
+      },
+      {
+        "en": ["Factoring quadratics", "Finding the two numbers fast, then using the factors."],
+        "es": ["Factorizar cuadráticas", "Encontrar los dos números rápido y luego usar los factores."],
+        "ex": "x² + 5x + 6 = (x + 2)(x + 3)"
+      },
+      {
+        "en": ["Exponent rules", "Multiplying exponents when they should be added, and the reverse."],
+        "es": ["Leyes de los exponentes", "Multiplicar exponentes cuando se suman, y al revés."],
+        "ex": "(x³)² = x⁶ ,  x³·x² = x⁵"
+      },
+      {
+        "en": ["Systems of equations", "Choosing substitution or elimination, then finishing the second variable."],
+        "es": ["Sistemas de ecuaciones", "Elegir sustitución o eliminación y terminar la segunda variable."],
+        "ex": "y = 2x + 1 ,  3x + y = 11"
+      },
+      {
+        "en": ["Word problems to equations", "Turning the sentence into math is the real skill being tested."],
+        "es": ["De problemas a ecuaciones", "Pasar la frase a matemáticas es la destreza que de verdad se evalúa."],
+        "ex": "“…” → 2x + 4"
+      }
+    ]
+  },
+  "faq": {
+    "items": {
+      "en": [
+        ["Can my child graduate without passing the EOC?", "Yes, with an approved score on another test: SAT Math {{x:cut.sat}}, PSAT/NMSQT or PSAT 10 Math {{x:cut.psat}}, ACT Math or PreACT Secure Math {{x:cut.act}}, CLT or CLT10 Quantitative Reasoning {{x:cut.clt}}, or Level 3 on the Geometry EOC."],
+        ["How many times can they retake it?", "As many as it takes. It's offered in fall, winter, spring and summer windows."],
+        ["Does the PERT still count?", "No. It isn't on FDOE's current list of alternative scores."],
+        ["When will we see the score?", "Results reach the school within 24 hours of finishing the test."]
+      ],
+      "es": [
+        ["¿Se puede graduar sin aprobar el EOC?", "Sí, con una nota aprobada en otro examen: {{x:cut.sat}} en SAT Math, {{x:cut.psat}} en PSAT/NMSQT o PSAT 10 Math, {{x:cut.act}} en ACT Math o PreACT Secure Math, {{x:cut.clt}} en CLT o CLT10 Quantitative Reasoning, o Nivel 3 en el EOC de Geometría."],
+        ["¿Cuántas veces puede repetirlo?", "Las que haga falta. Se ofrece en otoño, invierno, primavera y verano."],
+        ["¿Todavía cuenta el PERT?", "No. No aparece en la lista actual de notas alternativas del FDOE."],
+        ["¿Cuándo sabremos la nota?", "Los resultados llegan a la escuela en 24 horas."]
+      ]
+    }
+  },
+  "help": {
+    "group": {
+      "en": "<h3>Small-group EOC review</h3><p>3 to 5 students, 2 hours, scheduled right before each testing window. We work the skills above on official-style questions.</p><div class=\"acts\"><a class=\"btn btn-primary\" href=\"/#contact\">Ask about the next group</a></div>",
+      "es": "<h3>Repaso del EOC en grupo pequeño</h3><p>De 3 a 5 estudiantes, 2 horas, justo antes de cada período de examen. Trabajamos las destrezas de arriba con preguntas al estilo oficial.</p><div class=\"acts\"><a class=\"btn btn-primary\" href=\"/es/#contact\">Pregunta por el próximo grupo</a></div>"
+    },
+    "one": {
+      "en": "<h3>One-on-one</h3><p>A first session to find the missing skills, then a plan up to test day. Online or in person in Broward and Miami-Dade.</p><div class=\"acts\"><a class=\"btn btn-ghost\" href=\"/book/\">Book a free 20-minute intro</a></div>",
+      "es": "<h3>Clases individuales</h3><p>Una primera sesión para encontrar lo que falta y luego un plan hasta el día del examen. En línea o en persona en Broward y Miami-Dade.</p><div class=\"acts\"><a class=\"btn btn-ghost\" href=\"/es/reservar/\">Agenda una llamada gratis de 20 minutos</a></div>"
+    }
+  },
+  "sources": [
+    "fdoe-eoc",
+    "fdoe-schedule",
+    "fdoe-grad",
+    "fdoe-results",
+    "flfast",
+    "sat",
+    "act"
+  ]
+}

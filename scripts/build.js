@@ -99,10 +99,15 @@ const LEGAL = [
   { id: "terms", src: "pages/terms.html", en: "/terms/", es: "/es/terminos/", strict: true, noPrices: true },
   { id: "accessibility", src: "pages/accessibility.html", en: "/accessibility/", es: "/es/accesibilidad/" },
 ];
-// Exam calendar pages: English source (Spanish in i18n/es.js), URL in each language. Templates the server fills.
+// Exam calendar pages: the hub (English source, Spanish in i18n/es.js) and one guide per file in data/exams/guides/
+// (pages/exams/guide.html filled from the guide file, both languages; Algebra 1 first, then by id). URL in each
+// language. Templates the server fills. The list is also written to www/exam-pages.json for server.js.
+const GUIDE_DIR = "data/exams/guides", GUIDE_TPL = "pages/exams/guide.html";
+const GUIDES = fs.readdirSync(path.join(ROOT, GUIDE_DIR)).filter((f) => f.endsWith(".json")).map((f) => ({ file: `${GUIDE_DIR}/${f}`, G: JSON.parse(fs.readFileSync(path.join(ROOT, GUIDE_DIR, f), "utf8")) }))
+  .sort((a, b) => (a.G.id === "alg1" ? -1 : b.G.id === "alg1" ? 1 : a.G.id.localeCompare(b.G.id)));
 const EXAM_PAGES = [
   { id: "hub", src: "pages/exams/hub.html", en: "/exams/", es: "/es/examenes/" },
-  { id: "alg1", src: "pages/exams/algebra-1-eoc.html", en: "/exams/algebra-1-eoc/", es: "/es/examenes/eoc-algebra-1/" },
+  ...GUIDES.map(({ file, G }) => ({ id: G.id, src: GUIDE_TPL, guide: G, guideFile: file, en: G.path.en, es: G.path.es })),
 ];
 // Online booking page (Cal.com inline embed): English source, URL in each language. Built files, no filling.
 const BOOK = { id: "book", src: "pages/book.html", en: "/book/", es: "/es/reservar/" };
@@ -327,24 +332,26 @@ const missing = Object.keys(enStrings).filter((k) => !["metaDesc", "jobTitle"].i
 if (missing.length) fail(`i18n/es.js is missing: ${missing.join(", ")}`);
 
 /** The Spanish version of an English page or fragment (every data-i18n* must be in i18n/es.js). */
-function translate(src) {
+/** Fills data-i18n elements and attributes from `dict` (default i18n/es.js). `strict`: every key must be there;
+ *  otherwise keys not in `dict` are left alone (the English guide slots, see guidePage). */
+function translate(src, dict = ES, strict = true) {
   let out = src;
   // inner HTML of data-i18n elements, last to first so offsets stay valid
   for (const el of i18nElements(out).reverse()) {
-    if (!(el.key in ES)) fail(`i18n/es.js is missing: ${el.key}`);
-    out = out.slice(0, el.start) + ES[el.key] + out.slice(el.end);
+    if (!(el.key in dict)) { if (strict) fail(`i18n/es.js is missing: ${el.key}`); continue; }
+    out = out.slice(0, el.start) + dict[el.key] + out.slice(el.end);
   }
   out = out.replace(/<[^>]*\sdata-i18n-ph="([^"]+)"[^>]*>/g, (tag, k) => {
-    if (!(k in ES)) fail(`i18n/es.js is missing placeholder ${k}`);
-    return replaceOne(tag, /(\splaceholder=")[^"]*"/, (_, a) => `${a}${esc(ES[k])}"`, `placeholder for ${k}`);
+    if (!(k in dict)) { if (strict) fail(`i18n/es.js is missing placeholder ${k}`); return tag; }
+    return replaceOne(tag, /(\splaceholder=")[^"]*"/, (_, a) => `${a}${esc(dict[k])}"`, `placeholder for ${k}`);
   });
   out = out.replace(/<[^>]*\sdata-i18n-attr="([^"]+)"[^>]*>/g, (tag, spec) => {
     for (const pair of spec.split(";")) {
       const [attr, k] = pair.split(":");
-      if (!(k in ES)) fail(`i18n/es.js is missing ${k}`);
+      if (!(k in dict)) { if (strict) fail(`i18n/es.js is missing ${k}`); continue; }
       const re = new RegExp(`(\\s${attr}=")[^"]*"`);
       if (!re.test(tag)) fail(`${attr} not found on element with data-i18n-attr="${spec}"`);
-      tag = tag.replace(re, (_, a) => `${a}${esc(ES[k])}"`);
+      tag = tag.replace(re, (_, a) => `${a}${esc(dict[k])}"`);
     }
     return tag;
   });
@@ -467,11 +474,68 @@ function faqLd(body, url, lang) {
   };
 }
 
+/** Top-level elements of an HTML snippet ("<h3>…</h3><p>…</p>" -> ["<h3>…</h3>", "<p>…</p>"]), for the guide slots
+ *  that hold blocks (stat.html, help.*): each goes on its own line, indented like the rest of the page. */
+function htmlBlocks(h, what) {
+  const out = [], VOID = /^(br|img|hr|input|meta|link|wbr|source)$/i, re = /<(\/?)([a-zA-Z][\w-]*)\b[^>]*?(\/?)>/g;
+  let depth = 0, start = 0, last = 0, m;
+  while ((m = re.exec(h))) {
+    if (m[1]) { if (--depth === 0) { out.push(h.slice(start, re.lastIndex)); last = re.lastIndex; } if (depth < 0) fail(`${what}: unbalanced </${m[2]}>`); }
+    else if (!m[3] && !VOID.test(m[2])) { if (depth++ === 0) { if (h.slice(last, m.index).trim()) fail(`${what}: text outside an element`); start = m.index; } }
+  }
+  if (depth) fail(`${what}: unclosed element`);
+  if (h.slice(last).trim()) fail(`${what}: text outside an element`);
+  return out;
+}
+
+/** The body of a guide page in one language: pages/exams/guide.html with its slots filled from the guide file. */
+function guideBody(page, lang) {
+  const G = page.guide, where = `${page.guideFile} (${lang})`;
+  const x = examData.exams.find((e) => e.id === G.id);
+  if (!x || x.page !== page.en || x.pageEs !== page.es) fail(`${page.guideFile}: path must equal the data's page/pageEs for exam ${G.id}`);
+  let body = examCal.guideSections(fs.readFileSync(path.join(ROOT, page.src), "utf8"), G)
+    .replace(/\{\{g:id\}\}/g, G.id)
+    .replace(/\{\{g:big\}\}/g, () => examCal.guideBigToken(G))
+    .replace(/\{\{g:breaks\}\}/g, () => G.breaks.items.map((b, i) =>
+      `<div class="brk"><span class="n">${i + 1}</span><div><p class="skill">${examCal.escHtml(b[lang][0])}</p><p class="why">${examCal.escHtml(b[lang][1])}</p></div><span class="ex">${examCal.escHtml(b.ex)}</span></div>`).join(""));
+  if (/\{\{g:/.test(body)) fail(`${page.src}: unknown {{g:…}} placeholder`);
+  const v = (o) => o[lang];
+  // a list slot: one item per line, indented one step past the slot's element (as the hand-written pages were)
+  const list = (key, items) => {
+    const at = body.search(new RegExp(`\\sdata-i18n="${key}"`));
+    if (at < 0) fail(`${page.src}: no data-i18n="${key}"`);
+    const ind = body.slice(body.lastIndexOf("\n", at) + 1).match(/^ */)[0];
+    return items.map((it) => `\n${ind}  ${it}`).join("") + `\n${ind}`;
+  };
+  const slots = {
+    egTitle: v(G.head.title), egDesc: v(G.head.description), egCrumb: v(G.crumb), egH1: v(G.h1), egLede: v(G.lede),
+    egBigCap: v(G.hero.cap), egScaleH: v(G.hero.scaleH), egScaleFoot: v(G.hero.foot),
+    egShort: list("egShort", v(G.short.items).map((it) => `<li>${it}</li>`)),
+    egGlance: list("egGlance", v(G.glance.rows).map(([dt, dd]) => `<dt>${dt}</dt><dd>${dd}</dd>`)),
+    egWinH: v(G.dates.h), egWinNote: v(G.dates.note), egChkH: v(G.checker.h), egChkP: v(G.checker.p), egBrkP: v(G.breaks.p),
+    egFaq: list("egFaq", v(G.faq.items).map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`)),
+    egHelpOne: list("egHelpOne", htmlBlocks(v(G.help.one), `${where} help.one`)),
+  };
+  if (G.stat) slots.egStat = list("egStat", htmlBlocks(v(G.stat.html), `${where} stat.html`));
+  if (G.help.group) slots.egHelpGroup = list("egHelpGroup", htmlBlocks(v(G.help.group), `${where} help.group`));
+  // optional heading overrides (the defaults are in the template and i18n/es.js)
+  for (const [key, o] of [["egShortH", G.short.h], ["egGlanceH", G.glance.h], ["egBrkH", G.breaks.h], ["egLinksH", G.links && G.links.h], ["egFaqH", G.faq.h]]) if (o) slots[key] = v(o);
+  body = lang === "es" ? localizeLinks(translate(body, { ...ES, ...slots })) : translate(body, slots, false);
+  // "levels" checker: no test picker, so the score label shows the range
+  if (G.checker.type === "levels") body = replaceOne(body, /(<span data-i18n="egChkScore">)([^<]*)(<\/span>)/, (_, a, t, b) => `${a}${t} ({{x:chkRange}})${b}`, "checker score label");
+  if ((body.match(/<h1\b/g) || []).length !== 1) fail(`${where}: needs exactly one <h1>`);
+  return body;
+}
+
 /** One exam page template in one language: the site's head, header, footer and scripts around pages/exams/*.html. */
 function examPage(page, lang) {
   const P = PARTS[lang];
-  let body = fs.readFileSync(path.join(ROOT, page.src), "utf8").replace(/^<!--[\s\S]*?-->\s*/, "");
-  if (lang === "es") body = localizeLinks(translate(body));
+  let body;
+  if (page.guide) body = guideBody(page, lang);
+  else {
+    body = fs.readFileSync(path.join(ROOT, page.src), "utf8").replace(/^<!--[\s\S]*?-->\s*/, "");
+    if (lang === "es") body = localizeLinks(translate(body));
+  }
   const meta = (name, required = true) => {
     const m = body.match(new RegExp(`<meta name="${name}" content="([^"]*)"[^>]*>\\n?`));
     if (!m) { if (required) fail(`${page.src}: <meta name="${name}"> missing`); return null; }
@@ -479,6 +543,7 @@ function examPage(page, lang) {
     return m[1];
   };
   const title = meta("title"), desc = meta("description"), exam = meta("exam", false);
+  if (!text(title) || !text(desc)) fail(`${page.guideFile || page.src} (${lang}): empty title or description`);
   body = replaceOne(body.trim(), /<!--site-motto-->/g, () => P.motto, "motto placeholder");
   // contact details from CONFIG, never typed in the page sources (no email link if CONFIG.email isn't set)
   const waUrl = `https://wa.me/${CONFIG.whatsapp}`;
@@ -512,7 +577,7 @@ function examPage(page, lang) {
   if (faq) ld.push(faq);
 
   const html = `<!DOCTYPE html>
-<!-- Generated by scripts/build.js from ${page.src}${lang === "es" ? " + i18n/es.js" : ""}, pages/exams/exams.{css,js} and the shared parts of www/index.html.
+<!-- Generated by scripts/build.js from ${page.src}${page.guideFile ? ` + ${page.guideFile}` : ""}${lang === "es" ? " + i18n/es.js" : ""}, pages/exams/exams.{css,js} and the shared parts of www/index.html.
      Edit those, then run \`npm run build\`. The {{x:…}} tokens and the exam data are filled by server.js at request time. -->
 <html lang="${lang}">
 <head>
@@ -563,7 +628,7 @@ ${body}
 
 ${footer}
 
-<script id="exam-data" type="application/json">${examCal.inlineJson(examData)}</script>
+${page.guide ? `<script id="guide-config" type="application/json">${examCal.inlineJson(examCal.guideRuntime(page.guide, lang))}</script>\n` : ""}<script id="exam-data" type="application/json">${examCal.inlineJson(examData)}</script>
 <script>
 const LANG = "${lang}";
 ${P.analytics}
@@ -763,7 +828,7 @@ function spanishAt(rev) {
 function sourcesOf(p) {
   if (p === "/" || p === "/es/") return { files: p === "/" ? ["www/index.html"] : ["www/index.html", "i18n/es.js"], src: "www/index.html", home: true, es: p === "/es/" };
   const page = [...LEGAL, ...EXAM_PAGES, BOOK, ...COLLEGE].find((x) => x.en === p || x.es === p);
-  const es = page.es === p, extra = [...(page.data ? [page.data] : []), ...(page.parts ? [COLLEGE_PARTS] : [])];
+  const es = page.es === p, extra = [...(page.data ? [page.data] : []), ...(page.parts ? [COLLEGE_PARTS] : []), ...(page.guideFile ? [page.guideFile] : [])];
   return { files: [page.src, ...(es ? ["i18n/es.js"] : []), ...extra], src: page.src, home: false, es, extra, esKeys: page.esKeys || [] };
 }
 function sourceContent(p, rev) {
@@ -801,6 +866,8 @@ const examRev = examRaw.revision;
 const examRevDate = ((examRaw.changelog || []).find((c) => c.revision === examRev) || {}).date;
 if (!/^\d{4}-\d\d-\d\d$/.test(examRevDate || "")) fail(`${EXAM_DATA}: no changelog entry with a date for revision ${examRev}`);
 const isExamPage = (p) => EXAM_PAGES.some((x) => x.en === p || x.es === p);
+// a guide whose exam isn't pageLive in the bundled data is noindex (exam-calendar.js fill()): not sent to IndexNow
+const notLiveGuide = (p) => EXAM_PAGES.some((x) => x.guide && (x.en === p || x.es === p) && !examCal.guideLive(examData, x.id));
 
 const lastmod = {}, basis = {}, pending = [], seed = {};
 /** The date for page p whose built content hashes to `hash`: lastmod (sitemap, "Last updated"). */
@@ -815,7 +882,7 @@ function pageDate(p, hash) {
   if (exam && examRevDate > changed) basis[p] += `; exam data revision ${examRev} (${examRevDate})`;
   const entry = exam ? { hash, lastmod: date, changed, rev: examRev } : { hash, lastmod: date };
   seed[url] = entry;
-  if (!pub || pub.hash !== hash || (exam && pub.rev !== examRev)) pending.push({ url, ...entry });
+  if ((!pub || pub.hash !== hash || (exam && pub.rev !== examRev)) && !notLiveGuide(p)) pending.push({ url, ...entry });
   lastmod[p] = date;
   return date;
 }
@@ -835,6 +902,10 @@ for (const page of LEGAL) {
   if (built.en.sections !== built.es.sections) fail(`${page.src}: English has ${built.en.sections} sections, Spanish ${built.es.sections}`);
 }
 
+// the exam pages for server.js: URL -> built template, and the guide's exam id (noindex until its pageLive)
+outputs.push([path.join(ROOT, "www/exam-pages.json"), JSON.stringify(EXAM_PAGES.map((p) => ({
+  exam: p.guide ? p.id : null, en: p.en, es: p.es, files: { en: path.relative(ROOT, outFile(p.en)), es: path.relative(ROOT, outFile(p.es)) },
+})), null, 2) + "\n"]);
 for (const page of EXAM_PAGES) {
   const built = { en: examPage(page, "en"), es: examPage(page, "es") };
   const tokens = (h) => [...new Set([...h.matchAll(examCal.TOKEN_RE)].map((m) => m[1]))].sort().join();
