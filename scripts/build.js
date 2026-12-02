@@ -947,7 +947,8 @@ ${replaceOne(fs.readFileSync(path.join(ROOT, "pages/book.js"), "utf8").trim(), /
 
 // --- college pages (/college/, /college/physics/, /college/calculus/ and their Spanish twins) ---------------------
 // English text for what the build renders from the course data (cards, track steps, browse list, finder messages);
-// the Spanish is i18n/es.js `cpUi`, with the same keys. {x} = filled in here or by pages/college-finder.js.
+// the Spanish is i18n/es.js `cpUi`, with the same keys. {x} = filled in here or by pages/college-finder.js; {ex} in
+// `none` = the number of the first code in the page's search placeholder (filled in by collegePage).
 const COURSE_UI_EN = {
   lab: "+ {code} lab", labIncluded: "Lab included",
   year: "Typical year", prereq: "Before this course", who: "Who takes it", credits: "Credits",
@@ -959,7 +960,7 @@ const COURSE_UI_EN = {
   helpNote: "Free 20-min intro call. Bring your syllabus.", wa: "or message me on WhatsApp",
   waMsg: "Hi Jose, I'm taking {code} at {school} and I'd like help.",
   count1: "1 course {where}", countN: "{n} courses {where}", at: "at {school}", matching: "matching “{q}”", ofGroup: "· {group}",
-  none: "No course matches “{q}”. Try the number only (e.g. 2048), or pick your school.",
+  none: "No course matches “{q}”. Try the number only (e.g. {ex}), or pick your school.",
   showAll: "Show all courses at {school}",
 };
 {
@@ -1112,6 +1113,10 @@ function collegePage(page, lang) {
     body = replaceOne(body, /<!--cp:results-->/, () => local(C.results), "cp:results placeholder");
     body = replaceOne(body, /<!--cp:browse-->/, () => C.browse, "cp:browse placeholder");
     body = body.replace(/\{\{cp:checkedIso\}\}/g, D.checked).replace(/\{\{cp:checked\}\}/g, longDate(D.checked, lang));
+    // the no-match message's example: the number of the first code in the page's search placeholder (PHY 2048 -> 2048)
+    const ph = (body.match(/<input id="q"[^>]*\splaceholder="[A-Z]{2,4} (\d{3,4})/) || fail(`${page.src}: the search placeholder must start with a course code`))[1];
+    if (!C.client.s.none.includes("{ex}")) fail(`the finder's "none" message (${lang}) needs {ex}`);
+    C.client.s.none = C.client.s.none.split("{ex}").join(ph);
     js = replaceOne(fs.readFileSync(path.join(ROOT, FINDER_JS), "utf8").trim(), /__CP_DATA__/, () => JSON.stringify(C.client), "course data placeholder in " + FINDER_JS);
   }
   // contact details from CONFIG, never typed in the page sources (no email link if CONFIG.email isn't set)

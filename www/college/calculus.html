@@ -318,6 +318,7 @@ a{text-underline-offset:3px}
 .arrow{align-self:center;color:var(--ink);font:700 1.4rem/1 var(--display)}
 .dest{background:var(--pad);border:1px solid var(--grid);border-radius:6px;padding:14px;font-size:.95rem}
 .dest .n{display:block;font:700 1rem/1.3 var(--display)}
+@media (min-width:761px){.dest-fit{align-self:center}} /* "Then Calculus I ↓": as tall as its text on desktop, not the steps' height */
 .note-hand{font-family:var(--hand);color:var(--ink);font-size:1.1rem;margin:16px 0 0;line-height:1.35}
 .note-hand mark{background:linear-gradient(transparent 12%,var(--hi) 12%,var(--hi) 88%,transparent 88%);color:var(--graphite);padding:0 4px}
 .src-line{font-size:.84rem;color:var(--muted);margin-top:4px;max-width:80ch}
@@ -665,7 +666,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span class="go" data-i18n="cpSee">See your course <span aria-hidden="true">↓</span></span>
           </button>
           <span class="arrow" aria-hidden="true">→</span>
-          <div class="dest">
+          <div class="dest dest-fit">
             <span class="n" data-i18n="cxThenCalc">Then Calculus I <span aria-hidden="true">↓</span></span>
           </div>
         </div>
@@ -683,7 +684,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span class="go" data-i18n="cpSee">See your course <span aria-hidden="true">↓</span></span>
           </button>
           <span class="arrow" aria-hidden="true">→</span>
-          <div class="dest">
+          <div class="dest dest-fit">
             <span class="n" data-i18n="cxThenCalc">Then Calculus I <span aria-hidden="true">↓</span></span>
           </div>
         </div>
@@ -1400,7 +1401,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="trap">“<span data-i18n="cxT3">The derivative of sin(3x) is cos(3x).</span>”</p>
         <p data-i18n="cxTrue3">Chain rule: the derivative of the outside times the derivative of the inside, so it's 3 cos(3x). It's also hiding inside implicit differentiation, related rates and u-substitution.</p>
         <p class="cost"><b data-i18n="cxCostLbl">Where it costs points:</b> <span data-i18n="cxCost3">Every derivative after the first few weeks, and u-substitution in Calculus II.</span></p>
-        <p class="src-line"><span data-i18n="cxSrcLbl">Source:</span> <span lang="en">Clark et al., “<a href="https://doi.org/10.1016/S0732-3123(97)90012-2" target="_blank" rel="noopener">Constructing a schema: The case of the chain rule</a>,” <i>Journal of Mathematical Behavior</i> 16, 345 (1997)</span></p>
+        <p class="src-line"><span data-i18n="cxSrcLbl">Source:</span> <span lang="en">Clark et al., “<a href="https://doi.org/10.1016/S0732-3123(97)90012-2" target="_blank" rel="noopener">Constructing a schema: The case of the chain rule?</a>,” <i>Journal of Mathematical Behavior</i> 16, 345 (1997)</span></p>
       </li>
       <li class="trap-card">
         <p class="trap">“<span data-i18n="cxT4">Plug in the numbers, then take the derivative.</span>”</p>
@@ -1760,7 +1761,7 @@ document.addEventListener("click", e => {
      contact_click   contact_method whatsapp_from_course, item_id = course id (the card's WhatsApp link; never the message) */
 (function () {
   "use strict";
-  var D = {"schools":{"fiu":"FIU","fau":"FAU","mdc":"MDC","bc":"Broward College","um":"UM","nsu":"NSU"},"schoolOrder":["fiu","fau","mdc","bc","um","nsu"],"groups":{"prealg":"Precalculus algebra","trig":"Trigonometry","precomb":"Precalculus: algebra & trigonometry in one course","calc1":"Calculus I","calc2":"Calculus II"},"order":{"prealg":1,"trig":2,"precomb":3,"calc1":4,"calc2":5},"s":{"count1":"1 course {where}","countN":"{n} courses {where}","at":"at {school}","matching":"matching “{q}”","ofGroup":"· {group}","none":"No course matches “{q}”. Try the number only (e.g. 2048), or pick your school.","showAll":"Show all courses at {school}"}};
+  var D = {"schools":{"fiu":"FIU","fau":"FAU","mdc":"MDC","bc":"Broward College","um":"UM","nsu":"NSU"},"schoolOrder":["fiu","fau","mdc","bc","um","nsu"],"groups":{"prealg":"Precalculus algebra","trig":"Trigonometry","precomb":"Precalculus: algebra & trigonometry in one course","calc1":"Calculus I","calc2":"Calculus II"},"order":{"prealg":1,"trig":2,"precomb":3,"calc1":4,"calc2":5},"s":{"count1":"1 course {where}","countN":"{n} courses {where}","at":"at {school}","matching":"matching “{q}”","ofGroup":"· {group}","none":"No course matches “{q}”. Try the number only (e.g. 2311), or pick your school.","showAll":"Show all courses at {school}"}};
   var results = document.getElementById("results");
   if (!results) return;
   var cards = [].slice.call(results.querySelectorAll(".card"));

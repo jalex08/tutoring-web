@@ -635,7 +635,7 @@ module.exports = {
     helpNote: "Llamada gratis de 20 min. Trae tu syllabus.", wa: "o escríbeme por WhatsApp",
     waMsg: "Hola Jose, estoy en {code} en {school} y quiero ayuda.",
     count1: "1 curso {where}", countN: "{n} cursos {where}", at: "en {school}", matching: "para “{q}”", ofGroup: "· {group}",
-    none: "Ningún curso coincide con “{q}”. Prueba solo el número (por ejemplo, 2048) o elige tu universidad.",
+    none: "Ningún curso coincide con “{q}”. Prueba solo el número (por ejemplo, {ex}) o elige tu universidad.",
     showAll: "Ver todos los cursos de {school}",
   },
 

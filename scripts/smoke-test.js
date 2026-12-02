@@ -767,6 +767,20 @@ srv.listen(0, async () => {
     }
     assert.ok(cxEn.includes(">dy/dt = −1.5 ft/s</text>") && cxEs.includes(">dy/dt = −1.5 pies/s</text>"));
   });
+  await check("finder no-match message: the example is the page's own placeholder code (EN + ES)", () => {
+    for (const [h, ex, ph] of [[cpEn, "e.g. 2048", "PHY 2048"], [cpEs, "por ejemplo, 2048", "PHY 2048"], [cxEn, "e.g. 2311", "MAC 2311"], [cxEs, "por ejemplo, 2311", "MAC 2311"]]) {
+      assert.ok(h.includes(`placeholder="${ph}"`));
+      const none = JSON.parse(`"${h.match(/"none":"((?:[^"\\]|\\.)*)"/)[1]}"`);
+      assert.ok(none.includes(`(${ex})`) && !none.includes("{ex}"), none);
+    }
+  });
+  await check("calculus: trap 3 cites the chain-rule paper with its question mark; 'Then Calculus I' boxes fit their content", () => {
+    for (const h of [cxEn, cxEs]) {
+      assert.ok(h.includes(">Constructing a schema: The case of the chain rule?</a>"));
+      assert.equal((h.match(/<div class="dest dest-fit">/g) || []).length, 2);
+      assert.match(h, /@media \(min-width:761px\)\{\.dest-fit\{align-self:center\}\}/);
+    }
+  });
   await check("/es/universidad/calculo/: no English UI strings left", () => {
     const v = visible(mainOf(cxEs).replace(/<span lang="en">[\s\S]*?<\/span><\/p>/g, "</p>")); // the citations stay in English
     for (const s of ["Find your", "Typical year", "Before this course", "Who takes it", "What it covers", "Credits", "Get help", "Source", "Pick your school",
