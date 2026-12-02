@@ -94,5 +94,8 @@ Interactive math, physics and engineering tools Jose made for his students (slid
 
 - [Jose Diaz Tutoring (English)](https://josediaztutoring.com/)
 - [Jose Diaz Tutoring (Spanish)](https://josediaztutoring.com/es/)
+- [College tutoring](https://josediaztutoring.com/college/): the college tutoring hub (math, physics and engineering courses at FIU, FAU, MDC, Broward College, UM and NSU).
+- [College physics course finder](https://josediaztutoring.com/college/physics/): find a physics course at FIU, FAU, MDC, Broward College, UM or NSU by school or course code, with what it covers, the lab and prerequisites.
+- [College precalculus and calculus course finder](https://josediaztutoring.com/college/calculus/): find a precalculus, Calculus I or Calculus II course at FIU, FAU, MDC, Broward College, UM or NSU by school or course code, with what each course covers, its prerequisites and typical year.
 - [Jose Diaz on LinkedIn](https://www.linkedin.com/in/jalex-diaz/)
 - Policies: [Privacy Policy](https://josediaztutoring.com/privacy/), [Terms of Service](https://josediaztutoring.com/terms/), [Accessibility Statement](https://josediaztutoring.com/accessibility/). 24-hour cancellation; no graded work done for students; independent of any school.

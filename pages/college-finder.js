@@ -1,4 +1,4 @@
-/* College physics course finder (/college/physics/, /es/universidad/fisica/). scripts/build.js inlines this
+/* College course finder (/college/physics/, /college/calculus/ and their Spanish twins). scripts/build.js inlines this
    after the page's analytics block (LANG, track) and fills D below with the page language's names and
    strings. Every course card is already in the HTML (grouped by school, see build.js); this script only shows
    and hides them and sets their order, it never re-renders them. Without JavaScript the <noscript> style shows
@@ -114,7 +114,7 @@
     }, 800);
   });
 
-  // "Get help with PHY 2048" -> the booking page with ?course=<id>; the card's WhatsApp link (prefilled message)
+  // "Get help with PHY 2048" / "MAC 2311" -> the booking page with ?course=<id>; the card's WhatsApp link (prefilled message)
   results.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[data-course]");
     if (a) track("contact_click", { contact_method: "book_from_course", item_id: a.dataset.course, link_location: "course_card" });
@@ -122,7 +122,7 @@
     if (w) track("contact_click", { contact_method: "whatsapp_from_course", item_id: w.dataset.waCourse, link_location: "course_card" });
   });
 
-  // a link straight to a card (#fiu-phy2048, e.g. from another page) shows that card
+  // a link straight to a card (#fiu-phy2048 or #fiu-mac2311, e.g. from another page) shows that card
   var hash = location.hash.slice(1);
   if (hash && cards.some(function (c) { return c.id === hash; })) course = hash;
   render();

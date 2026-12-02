@@ -85,18 +85,6 @@ const examCal = require(path.join(ROOT, "exam-calendar.js"));
   }
 }
 
-// the college course data too (scripts/check-courses.js): errors stop the build
-const COURSE_DATA = "data/courses/physics.json";
-{
-  const r = require("node:child_process").spawnSync(process.execPath, [path.join(ROOT, "scripts/check-courses.js"), path.join(ROOT, COURSE_DATA)], { encoding: "utf8" });
-  process.stdout.write(r.stdout);
-  process.stderr.write(r.stderr);
-  if (r.status !== 0) {
-    console.error(`build: ${COURSE_DATA} has errors (see above)`);
-    process.exit(1);
-  }
-}
-
 const ES = require(path.join(ROOT, "i18n/es.js"));
 const pricing = require(path.join(ROOT, "pricing.js"));
 const LLMS = path.join(ROOT, "www/llms.txt");
@@ -118,12 +106,30 @@ const EXAM_PAGES = [
 ];
 // Online booking page (Cal.com inline embed): English source, URL in each language. Built files, no filling.
 const BOOK = { id: "book", src: "pages/book.html", en: "/book/", es: "/es/reservar/" };
-// College pages: English source (Spanish in i18n/es.js), URL in each language. Built files, no filling. The physics
-// page renders data/courses/physics.json into its placeholders (its content date follows that file too).
+// College pages: English source (Spanish in i18n/es.js), URL in each language. Built files, no filling. A subject page
+// (one with `data`) renders its data/courses/<subject>.json into its placeholders with pages/college-finder.js (its
+// content date follows that file too); pages/college-parts.html holds the sections the subject pages share.
+const FINDER_JS = "pages/college-finder.js", COLLEGE_PARTS = "pages/college-parts.html";
 const COLLEGE = [
   { id: "college", src: "pages/college.html", en: "/college/", es: "/es/universidad/" },
-  { id: "physics", src: "pages/college-physics.html", en: "/college/physics/", es: "/es/universidad/fisica/", data: COURSE_DATA, js: "pages/college-physics.js", esKeys: ["cpUi"] },
+  { id: "physics", src: "pages/college-physics.html", en: "/college/physics/", es: "/es/universidad/fisica/", data: "data/courses/physics.json", esKeys: ["cpUi"] },
+  { id: "calculus", src: "pages/college-calculus.html", en: "/college/calculus/", es: "/es/universidad/calculo/", data: "data/courses/calculus.json", esKeys: ["cpUi"], parts: true },
 ];
+// the college course data (scripts/check-courses.js, every file at once, so ids and `related` links are checked
+// across files): errors stop the build
+const COURSE_FILES = COLLEGE.filter((c) => c.data).map((c) => c.data);
+{
+  const r = require("node:child_process").spawnSync(process.execPath, [path.join(ROOT, "scripts/check-courses.js"), ...COURSE_FILES.map((f) => path.join(ROOT, f))], { encoding: "utf8" });
+  process.stdout.write(r.stdout);
+  process.stderr.write(r.stderr);
+  if (r.status !== 0) {
+    console.error(`build: ${COURSE_FILES.join(", ")}: errors (see above)`);
+    process.exit(1);
+  }
+}
+// course data by file, and the subject pages by subject ("physics" -> its COLLEGE entry), for `related` links
+const COURSE_DATA = Object.fromEntries(COURSE_FILES.map((f) => [f, JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8"))]));
+const SUBJECT_PAGE = Object.fromEntries(COLLEGE.filter((c) => c.data).map((c) => [COURSE_DATA[c.data].subject, c]));
 // English path -> Spanish path, for links on the Spanish pages
 const RESOURCES = { en: "/resources/", es: "/es/recursos/" }; // the library; its pages are rendered by server.js (resources.js)
 const ES_PATH = { "/": "/es/", [RESOURCES.en]: RESOURCES.es, ...Object.fromEntries([...LEGAL, ...EXAM_PAGES, BOOK, ...COLLEGE].map((p) => [p.en, p.es])) };
@@ -408,6 +414,9 @@ function parts(page) {
     // exam pages only: the motto band (markup + CSS) and the fonts link with Kalam
     motto: between(page, '<figure class="wrap">', "</figure>", "motto band", true),
     mottoCss: between(page, "/* motto band */", "/* sections */", "motto CSS", true).replace(/\/\* sections \*\/$/, "").trim(),
+    // college subject pages (pages/college-parts.html): the about portrait and the rates guarantee note
+    portrait: (page.match(/<img class="portrait"[^>]*>/) || fail("portrait not found in the home page"))[0],
+    guarantee: between(page, '<div class="guarantee">', "</div>", "guarantee note", true),
     fonts: (page.match(/<link href="(https:\/\/fonts\.googleapis\.com\/css2\?[^"]+)" rel="stylesheet">/) || fail("fonts link not found in www/index.html"))[1],
   };
 }
@@ -443,6 +452,20 @@ const examCss = fs.readFileSync(path.join(ROOT, "pages/exams/exams.css"), "utf8"
 const ldScript = (data) => `<script type="application/ld+json">\n${pricing.ldJson(data)}\n</script>`;
 // days the build fills every template with, to prove the server can (start, mid-year, end, after the year)
 const FILL_DAYS = [...new Set([today, examData.range.start, examData.checked, "2026-12-02", "2027-05-12", examData.range.end, "2027-08-02"])];
+
+/** FAQPage JSON-LD from a page's visible FAQ (<details><summary>Q</summary><p>A</p></details>), word for word,
+ *  or null when it has none. Used by the exam guides and the college subject pages, so the two can't drift. */
+function faqLd(body, url, lang) {
+  const faq = [...body.matchAll(/<details(?:\s[^>]*)?>\s*<summary(?:\s[^>]*)?>([\s\S]*?)<\/summary>\s*<p(?:\s[^>]*)?>([\s\S]*?)<\/p>\s*<\/details>/g)];
+  if (!faq.length) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    url,
+    inLanguage: lang,
+    mainEntity: faq.map((m) => ({ "@type": "Question", name: text(m[1]), acceptedAnswer: { "@type": "Answer", text: text(m[2]) } })),
+  };
+}
 
 /** One exam page template in one language: the site's head, header, footer and scripts around pages/exams/*.html. */
 function examPage(page, lang) {
@@ -485,16 +508,8 @@ function examPage(page, lang) {
       return { "@type": "ListItem", position: i + 1, name: text(m[1]), item: href ? SITE + href : url(lang) };
     }),
   }];
-  const faq = [...body.matchAll(/<details><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)];
-  if (faq.length) {
-    ld.push({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      url: url(lang),
-      inLanguage: lang,
-      mainEntity: faq.map((m) => ({ "@type": "Question", name: text(m[1]), acceptedAnswer: { "@type": "Answer", text: text(m[2]) } })),
-    });
-  }
+  const faq = faqLd(body, url(lang), lang);
+  if (faq) ld.push(faq);
 
   const html = `<!DOCTYPE html>
 <!-- Generated by scripts/build.js from ${page.src}${lang === "es" ? " + i18n/es.js" : ""}, pages/exams/exams.{css,js} and the shared parts of www/index.html.
@@ -748,7 +763,7 @@ function spanishAt(rev) {
 function sourcesOf(p) {
   if (p === "/" || p === "/es/") return { files: p === "/" ? ["www/index.html"] : ["www/index.html", "i18n/es.js"], src: "www/index.html", home: true, es: p === "/es/" };
   const page = [...LEGAL, ...EXAM_PAGES, BOOK, ...COLLEGE].find((x) => x.en === p || x.es === p);
-  const es = page.es === p, extra = page.data ? [page.data] : [];
+  const es = page.es === p, extra = [...(page.data ? [page.data] : []), ...(page.parts ? [COLLEGE_PARTS] : [])];
   return { files: [page.src, ...(es ? ["i18n/es.js"] : []), ...extra], src: page.src, home: false, es, extra, esKeys: page.esKeys || [] };
 }
 function sourceContent(p, rev) {
@@ -829,9 +844,9 @@ for (const page of EXAM_PAGES) {
 
 // --- online booking page (/book/, /es/reservar/) ------------------------------------------------
 // ?course=<id> (the "Get help with …" buttons on the college pages) prefills the Cal.com "Class and school" question
-// with "PHY 2048 (FIU)": course id -> label, from the bundled course data.
-const COURSES = JSON.parse(fs.readFileSync(path.join(ROOT, COURSE_DATA), "utf8"));
-const COURSE_LABELS = Object.fromEntries(COURSES.courses.map((c) => [c.id, `${c.code} (${COURSES.schools[c.school].short})`]));
+// with "PHY 2048 (FIU)" or "MAC 2311 (FIU)": course id -> label, from every bundled course data file (ids are unique
+// across files, scripts/check-courses.js).
+const COURSE_LABELS = Object.fromEntries(Object.values(COURSE_DATA).flatMap((D) => D.courses.map((c) => [c.id, `${c.code} (${D.schools[c.school].short})`])));
 /** The booking page in one language: the site's head, header, footer and scripts around pages/book.html. */
 function bookPage(lang) {
   const P = PARTS[lang];
@@ -930,9 +945,9 @@ ${replaceOne(fs.readFileSync(path.join(ROOT, "pages/book.js"), "utf8").trim(), /
   for (const lang of ["en", "es"]) outputs.push([outFile(BOOK[lang]), built[lang].html]);
 }
 
-// --- college pages (/college/, /college/physics/, /es/universidad/, /es/universidad/fisica/) -------------------
+// --- college pages (/college/, /college/physics/, /college/calculus/ and their Spanish twins) ---------------------
 // English text for what the build renders from the course data (cards, track steps, browse list, finder messages);
-// the Spanish is i18n/es.js `cpUi`, with the same keys. {x} = filled in here or by pages/college-physics.js.
+// the Spanish is i18n/es.js `cpUi`, with the same keys. {x} = filled in here or by pages/college-finder.js.
 const COURSE_UI_EN = {
   lab: "+ {code} lab", labIncluded: "Lab included",
   year: "Typical year", prereq: "Before this course", who: "Who takes it", credits: "Credits",
@@ -954,8 +969,30 @@ const COURSE_UI_EN = {
 const fmt = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (v[k] !== undefined ? v[k] : fail(`no value for {${k}} in "${s}"`)));
 const h = (s) => esc(String(s)).replace(/>/g, "&gt;");
 
-/** Everything the physics page renders from the course data, in one language. */
-function courseParts(D, lang) {
+const COLLEGE_PART_SRC = fs.readFileSync(path.join(ROOT, COLLEGE_PARTS), "utf8");
+
+/** SVG text can't wrap: <text x=.. font-size=.. data-wrap="N" data-lines="L">words</text> becomes lines of at most N
+ *  characters (tspans, 1.3 × font-size apart), in the page's language; more than L lines stops the build. Words are
+ *  split at ordinary spaces only. */
+function wrapSvgText(body, where) {
+  return body.replace(/<text\b([^>]*?)\sdata-wrap="(\d+)"\sdata-lines="(\d+)"([^>]*)>([\s\S]*?)<\/text>/g, (m, a, n, max, b, inner) => {
+    const attrs = a + b, x = (attrs.match(/\sx="([\d.]+)"/) || fail(`${where}: data-wrap text needs x`))[1];
+    const size = +(attrs.match(/\sfont-size="([\d.]+)"/) || fail(`${where}: data-wrap text needs font-size`))[1];
+    if (/</.test(inner)) fail(`${where}: data-wrap text must be plain text: ${inner}`);
+    const lines = [];
+    for (const w of inner.trim().split(/[ \t\n]+/)) { // no-break spaces keep a chunk (y = √(100 − 36) = 8) on one line
+      const last = lines.length - 1;
+      if (last >= 0 && (lines[last] + " " + w).length <= +n) lines[last] += " " + w;
+      else lines.push(w);
+    }
+    if (lines.length > +max) fail(`${where}: "${text(inner)}" needs ${lines.length} lines of ${n} characters (max ${max})`);
+    const lh = Math.round(size * 1.3 * 10) / 10;
+    return `<text${attrs}>${lines.map((l, i) => `<tspan x="${x}"${i ? ` dy="${lh}"` : ""}>${l}</tspan>`).join("")}</text>`;
+  });
+}
+
+/** Everything a subject page (physics, calculus) renders from its course data `D` (from `file`), in one language. */
+function courseParts(D, lang, file) {
   const U = lang === "es" ? ES.cpUi : COURSE_UI_EN;
   const schoolKeys = Object.keys(D.schools);
   const sorted = (list) => list.slice().sort((a, b) => D.groups[a.group].order - D.groups[b.group].order); // stable: JSON order within a group
@@ -965,7 +1002,7 @@ function courseParts(D, lang) {
   // the codes on a two-track step: shared (SCNS) codes with their schools, then each school's own codes
   const stepCodes = (g) => {
     const list = D.courses.filter((c) => c.group === g);
-    if (!list.length) fail(`${COURSE_DATA}: no course in group ${g}`);
+    if (!list.length) fail(`${file}: no course in group ${g}`);
     const by = new Map();
     for (const c of list) by.set(c.code, [...(by.get(c.code) || []), c.school]);
     const shared = [...by].filter(([, s]) => s.length > 1).map(([code, s]) => `<b>${h(code)}</b> · ${s.map((k) => h(D.schools[k].short)).join(", ")}`);
@@ -988,20 +1025,26 @@ function courseParts(D, lang) {
     };
     const src = D.sources[c.sources.find((s) => !D.sources[s].internal)];
     const row = (dt, dd) => `<div><dt>${h(dt)}</dt><dd>${h(dd)}</dd></div>`;
+    const pill = `<span class="pill${g.track === "calc" ? " calc" : ""}">${h(tr[lang])}</span>`;
+    // optional: the course's variant (a small outline tag next to the pill), its group's link to another subject page
+    const tags = c.variant ? `<span class="tags">${pill}<span class="tag">${h(D.variants[c.variant][lang])}</span></span>` : pill;
+    const rel = g.related && SUBJECT_PAGE[g.related.page];
+    if (g.related && !rel) fail(`${file}: group ${c.group}: no college page for subject "${g.related.page}"`);
+    const related = rel ? `\n        <p class="related"><a href="${rel[lang]}#find">${h(g.related[lang])} <span aria-hidden="true">→</span></a></p>` : "";
     return `<article class="card" id="${c.id}" data-school="${c.school}" data-group="${c.group}" data-code="${h(c.code)}"${c.lab && c.lab.code ? ` data-lab="${h(c.lab.code)}"` : ""} data-title="${h(c.title)}">
         <div class="card-top">
           <div><p class="code">${h(c.code)}${lab ? `<span class="lab">${h(lab)}</span>` : ""}</p><p class="school">${h(S.name)}</p></div>
-          <span class="pill${g.track === "calc" ? " calc" : ""}">${h(tr[lang])}</span>
+          ${tags}
         </div>
         <h3>${h(c.title)}</h3>
         <p class="desc">${h(g[lang])}</p>
         <dl class="meta">${row(U.year, D.years[c.year][lang])}${row(U.prereq, c.prereq[lang])}${row(U.who, tr.who[lang])}${row(U.credits, credits)}</dl>
         <div class="covers"><p class="h">${h(U.covers)}</p><ul class="units">${c.topics.map((k) => chip(k, false)).join("")}${(c.topicsSome || []).map((k) => chip(k, true)).join("")}</ul></div>
         <div class="card-cta">
-          <a class="btn btn-primary btn-sm" href="/book/?topic=physics&amp;course=${c.id}" data-course="${c.id}">${h(fmt(U.help, { code: c.code }))}</a>
+          <a class="btn btn-primary btn-sm" href="/book/?topic=${h(D.subject)}&amp;course=${c.id}" data-course="${c.id}">${h(fmt(U.help, { code: c.code }))}</a>
           <p class="cta-note">${h(U.helpNote)}</p>
           <a class="cta-wa" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(fmt(U.waMsg, { code: c.code, school: S.short })).replace(/'/g, "%27")}" target="_blank" rel="noopener" data-wa-course="${c.id}">${h(U.wa)}</a>
-        </div>
+        </div>${related}
         ${(c.notes || []).map((n) => `<p class="flag check">${h(n[lang])}</p>`).join("\n        ")}${c.status === "older-description" ? `\n        <p class="flag">${h(U.older)}</p>` : ""}
         <p class="src"><a href="${h(src.url)}" target="_blank" rel="noopener" aria-label="${h(fmt(U.sourceLabel, { code: c.code, school: S.short }))}">${h(U.source)}</a></p>
       </article>`;
@@ -1028,6 +1071,11 @@ function courseParts(D, lang) {
 function collegePage(page, lang) {
   const P = PARTS[lang];
   let body = fs.readFileSync(path.join(ROOT, page.src), "utf8").replace(/^<!--[\s\S]*?-->\s*/, "");
+  // the shared sections (pages/college-parts.html), in English, before translating
+  body = body.replace(/<!--college:(\w+)-->/g, (_, name) => {
+    if (!page.parts) fail(`${page.src}: <!--college:${name}--> needs parts: true in COLLEGE (scripts/build.js)`);
+    return between(COLLEGE_PART_SRC, `<!--part:${name}-->`, `<!--/part:${name}-->`, `${COLLEGE_PARTS} part "${name}"`).replace(/^\n|\n$/g, "");
+  });
   if (lang === "es") body = localizeLinks(translate(body));
   const meta = (name) => {
     const m = body.match(new RegExp(`<meta name="${name}" content="([^"]*)"[^>]*>\\n?`));
@@ -1037,26 +1085,41 @@ function collegePage(page, lang) {
   };
   const title = meta("title"), desc = meta("description");
   if (text(desc).length > 155) fail(`${page.src} (${lang}): meta description is ${text(desc).length} chars (max 155)`);
+  if (text(title).length > 65) fail(`${page.src} (${lang}): title is ${text(title).length} chars (max 65)`);
   body = body.trim();
+  // the shared sections' per-page text (a <meta> in the page source) and their copies of home-page parts
+  if (page.parts) {
+    for (const [tok, name] of [["about:last", "about-last"], ["rates:lede", "rates-lede"]]) {
+      if (!body.includes(`{{${tok}}}`)) continue;
+      const v = meta(name);
+      body = body.split(`{{${tok}}}`).join(v);
+    }
+    body = body
+      .replace(/<!--home:portrait-->/g, () => P.portrait)
+      .replace(/<!--home:guarantee-->/g, () => P.guarantee)
+      .replace(/<!--home:motto-->/g, () => P.motto.replace('<figure class="wrap">', '<figure class="cl-motto">').replace(/<svg[\s\S]*?<\/svg>/g, ""));
+    body = wrapSvgText(body, `${page.src} (${lang})`);
+  }
 
   let js = "";
   if (page.data) {
-    const D = JSON.parse(fs.readFileSync(path.join(ROOT, page.data), "utf8"));
-    const C = courseParts(D, lang);
+    const D = COURSE_DATA[page.data];
+    const C = courseParts(D, lang, page.data);
     const local = (s) => (lang === "es" ? localizeLinks(s) : s);
     body = body.replace(/<!--cp:codes:(\w+)-->/g, (_, g) => C.stepCodes(g));
+    body = body.replace(/<!--cp:who:(\w+)-->/g, (_, t) => h((D.tracks[t] || fail(`${page.src}: unknown track ${t}`)).who[lang]));
     body = replaceOne(body, /<!--cp:chips-->/, () => C.chips, "cp:chips placeholder");
     body = replaceOne(body, /<!--cp:results-->/, () => local(C.results), "cp:results placeholder");
     body = replaceOne(body, /<!--cp:browse-->/, () => C.browse, "cp:browse placeholder");
     body = body.replace(/\{\{cp:checkedIso\}\}/g, D.checked).replace(/\{\{cp:checked\}\}/g, longDate(D.checked, lang));
-    js = replaceOne(fs.readFileSync(path.join(ROOT, page.js), "utf8").trim(), /__CP_DATA__/, () => JSON.stringify(C.client), "course data placeholder in " + page.js);
+    js = replaceOne(fs.readFileSync(path.join(ROOT, FINDER_JS), "utf8").trim(), /__CP_DATA__/, () => JSON.stringify(C.client), "course data placeholder in " + FINDER_JS);
   }
   // contact details from CONFIG, never typed in the page sources (no email link if CONFIG.email isn't set)
   const waUrl = `https://wa.me/${CONFIG.whatsapp}`;
   body = body.replace(/\{\{cfg:wa\}\}/g, waUrl).replace(/<!--notice-contact-->/g, () =>
     `<a class="wa-link" href="${waUrl}" target="_blank" rel="noopener" data-loc="notice">WhatsApp</a>` +
     (isSet(CONFIG.email) ? ` · <a href="mailto:${esc(CONFIG.email)}">${lang === "es" ? ES.footEmail : "Email"}</a>` : ""));
-  const left = body.match(/.{0,40}(\{\{(cfg|cp):[^}]*\}\}|<!--(cp:[\w:]+|notice-contact)-->).{0,20}/);
+  const left = body.match(/.{0,40}(\{\{(cfg|cp|about|rates):[^}]*\}\}|<!--(cp:[\w:]+|notice-contact|college:\w+|home:\w+)-->).{0,20}/);
   if (left) fail(`${page.src} (${lang}): unfilled placeholder: ${left[0]}`);
   const ids = [...body.matchAll(/<section[^>]*\sid="([^"]+)"/g)].map((m) => m[1]).join();
   const url = (l) => `${SITE}${page[l]}`;
@@ -1067,9 +1130,10 @@ function collegePage(page, lang) {
     .replace(/href="\/" hreflang="en"/, `href="${page.en}" hreflang="en"`)
     .replace(/href="\/es\/" hreflang="es"/, `href="${page.es}" hreflang="es"`);
 
-  // structured data: BreadcrumbList only (the schools run the courses, so no Course schema)
+  // structured data: BreadcrumbList, and FAQPage from the visible FAQ when the page has one (the schools run the courses,
+  // so no Course schema)
   const crumbs = [...(body.match(/<nav class="crumbs"[\s\S]*?<\/nav>/) || fail(`${page.src}: no breadcrumb`))[0].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)];
-  const ld = {
+  const crumbLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: crumbs.map((m, i) => {
@@ -1077,12 +1141,15 @@ function collegePage(page, lang) {
       return { "@type": "ListItem", position: i + 1, name: text(m[1]), item: href ? SITE + href : url(lang) };
     }),
   };
+  const faq = faqLd(body, url(lang), lang);
+  if (faq && faq.mainEntity.length !== (body.match(/<details\b/g) || []).length) fail(`${page.src} (${lang}): every <details> must be a FAQ entry (summary + one <p>)`);
+  const ld = [crumbLd, ...(faq ? [faq] : [])];
   const noscript = page.data
     ? `\n<noscript><style>.cp-controls,.step .go,#empty,#none,#showall,.legend{display:none !important}.results .card{display:block !important}.school-h{display:block !important}</style></noscript>`
     : "";
 
   const html = `<!DOCTYPE html>
-<!-- Generated by scripts/build.js from ${page.src}${lang === "es" ? " + i18n/es.js" : ""}${page.data ? `, ${page.data}, ${page.js}` : ""}, pages/college.css and the shared parts of www/index.html. Edit those, then run \`npm run build\`. -->
+<!-- Generated by scripts/build.js from ${page.src}${lang === "es" ? " + i18n/es.js" : ""}${page.data ? `, ${page.data}, ${FINDER_JS}` : ""}${page.parts ? `, ${COLLEGE_PARTS}` : ""}, pages/college.css and the shared parts of www/index.html. Edit those, then run \`npm run build\`. -->
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
@@ -1116,7 +1183,7 @@ ${P.gtmHead}
   ${P.css}
 ${fs.readFileSync(path.join(ROOT, "pages/college.css"), "utf8").trim()}
 </style>${noscript}
-${ldScript(ld)}
+${ld.map(ldScript).join("\n")}
 </head>
 <body>
 ${P.gtmBody}
@@ -1130,7 +1197,7 @@ ${body}
 ${P.wa.replace(" is-hidden", "")}
 </main>
 
-${staticFooter(P.footer)}
+${staticFooter(P.footer, P.footer.includes(`<a href="${page[lang]}"`) ? page[lang] : null)}
 
 <script>
 const LANG = "${lang}";
@@ -1144,6 +1211,7 @@ ${P.langSwitch}
 `;
   if (/\$\s?\d/.test(visibleText(body))) fail(`${page.src} (${lang}): no prices on the college pages`);
   if ((body.match(/<h1\b/g) || []).length !== 1) fail(`${page.src} (${lang}): exactly one <h1>`);
+  if ((body.match(/<mark\b/g) || []).length > 1) fail(`${page.src} (${lang}): at most one <mark> (one highlighter per screen)`);
   return { html, ids };
 }
 for (const page of COLLEGE) {
@@ -1162,6 +1230,7 @@ function footer404() {
   f = replaceOne(f, /(<span data-i18n="footFine">[\s\S]*?<\/span>)/, `$1 <span lang="es">${ES.footFine}</span>`, "404 fine print");
   f = replaceOne(f, /(<a href="\/exams\/" data-i18n="footExams">[^<]*<\/a>)/, `$1 · <a href="/es/examenes/" lang="es">${ES.footExams}</a>`, "404 exam calendar link");
   f = replaceOne(f, /(<a href="\/resources\/" data-i18n="footResources">[^<]*<\/a>)/, `$1 · <a href="/es/recursos/" lang="es">${ES.footResources}</a>`, "404 resources link");
+  f = replaceOne(f, /(<a href="\/college\/" data-i18n="footCollege">[^<]*<\/a>)/, `$1 · <a href="/es/universidad/" lang="es">${ES.footCollege}</a>`, "404 college link");
   return f;
 }
 let page404 = fs.readFileSync(PAGE404, "utf8");

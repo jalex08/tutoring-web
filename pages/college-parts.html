@@ -1,0 +1,32 @@
+<!--
+  Sections the college subject pages share (/college/calculus/ now, /college/physics/ later). English source; Spanish
+  in i18n/es.js (keys cl*, plus the home page's own keys for the parts copied from it). A page puts one in with
+  <!--college:NAME--> (NAME = about, rates) and sets its per-page text with a <meta> in its own source:
+    about   "Who you'll work with": the home page's portrait (same image, same frame), the paragraph, the motto
+            (two-line form, signed). {{about:last}} = the page's <meta name="about-last">, the paragraph's last sentence.
+    rates   "Rates": no prices (the college pages stay price-free). {{rates:lede}} = the page's <meta name="rates-lede">.
+            Then the home page's guarantee note (its line is that screen's one highlighter) and a link to the home rates.
+  <!--home:portrait-->, <!--home:motto-->, <!--home:guarantee--> are filled by scripts/build.js from the built home page
+  in the page's language, so there is one copy of each.
+-->
+<!--part:about-->
+  <section class="cp-sec cl-about" id="about" aria-labelledby="about-h">
+    <div class="about-grid">
+      <!--home:portrait-->
+      <div class="about-body">
+        <h2 id="about-h" data-i18n="clAboutH">Who you'll work with</h2>
+        <p data-i18n="clAbout">I'm Jose Diaz, an engineer. I studied engineering at CUJAE (Technological University of Havana) and graduated 5th in a class that started with 150 students. I was a student teaching assistant in math and physics from my second year, and I've been tutoring in the U.S. since 2016. {{about:last}}</p>
+        <!--home:motto-->
+      </div>
+    </div>
+  </section>
+<!--/part:about-->
+
+<!--part:rates-->
+  <section class="cp-sec cl-rates" id="rates" aria-labelledby="rates-h">
+    <h2 id="rates-h" data-i18n="clRatesH">Rates</h2>
+    <p class="sec-lede">{{rates:lede}}</p>
+    <!--home:guarantee-->
+    <p class="sec-more"><a href="/#rates" data-i18n="clRatesLink">See rates and plans <span aria-hidden="true">→</span></a></p>
+  </section>
+<!--/part:rates-->

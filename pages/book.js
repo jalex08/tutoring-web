@@ -7,9 +7,9 @@
    - Language: each page embeds its own event. /book/ -> josediaztutoring/20min (English);
      /es/reservar/ -> josediaztutoring/20min-es, which is set to Spanish in Cal.com (its own title,
      description and booking questions). Cal.com has no documented language option for embeds.
-   - ?course=<id> (the "Get help with PHY 2048" buttons on /college/physics/): when the id is a course in the
-     bundled data (data/courses/physics.json, COURSES below, filled in by scripts/build.js), the booking question
-     "Class and school" is prefilled with "PHY 2048 (FIU)" (Cal.com prefills a booking question from the config key
+   - ?course=<id> (the "Get help with PHY 2048" / "MAC 2311" buttons on /college/physics/ and /college/calculus/): when
+     the id is a course in the bundled data (every data/courses/*.json the college pages use, merged; COURSES below,
+     filled in by scripts/build.js), the booking question "Class and school" is prefilled with "PHY 2048 (FIU)" or "MAC 2311 (FIU)" (Cal.com prefills a booking question from the config key
      named after its identifier, https://cal.com/help/embedding/prefill-booking-form-embed). Skipped while
      CAL_CLASS_FIELD is still the placeholder. topic and course are never sent to analytics.
    LANG and track() come from the page's analytics block (scripts/build.js). */

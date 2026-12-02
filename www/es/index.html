@@ -353,6 +353,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .level ul{margin:22px 0 0;padding:0;list-style:none}
   .level li{padding:11px 0;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px}
   .level li:last-child{border-bottom:1px solid var(--rule)}
+  .level p.level-more{margin-top:14px;font-size:.95rem;font-weight:700}
   .level li span{color:var(--muted);font-size:.92rem;text-align:right}
   .level-eng{grid-column:1/-1;border-top:1px solid var(--line);background:var(--pad);display:grid;grid-template-columns:1fr 1.25fr;gap:8px 40px;align-items:start}
   .level + .level.level-eng{border-left:0}
@@ -1223,13 +1224,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h3 data-i18n="uTitle">Universidad</h3>
           <p data-i18n="uLede">Matemáticas y física para carreras STEM, pre-medicina e ingeniería.</p>
           <ul>
-            <li><b data-i18n="u1">Álgebra universitaria y precálculo</b></li>
-            <li><b data-i18n="u2">Cálculo I, II y III</b></li>
+            <li><b data-i18n="u1"><a href="/es/universidad/calculo/">Álgebra universitaria y precálculo</a></b></li>
+            <li><b data-i18n="u2"><a href="/es/universidad/calculo/">Cálculo I, II y III</a></b></li>
             <li><b data-i18n="u3">Ecuaciones diferenciales</b></li>
-            <li><b data-i18n="u4">Física I y II</b><span data-i18n="u4n">con álgebra o con cálculo</span></li>
+            <li><b data-i18n="u4"><a href="/es/universidad/fisica/">Física I y II</a></b><span data-i18n="u4n">con álgebra o con cálculo</span></li>
             <li><b data-i18n="u5"><a href="/es/examenes/?for=college">Repasos para parciales y finales</a></b><span data-i18n="u5n">individuales o en grupo</span></li>
             <li><b data-i18n="u6"><a href="/es/examenes/?for=college">Física y matemáticas del MCAT</a></b><span data-i18n="u6n">sección Chem/Phys, para quienes van a medicina</span></li>
           </ul>
+          <p class="level-more"><a href="/es/universidad/" data-i18n="uAll">Todos los cursos universitarios <span aria-hidden="true">→</span></a></p>
         </div>
         <div class="level level-eng on-pad">
           <div>
@@ -1503,6 +1505,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </ul>
       <p class="foot-exams"><a href="/es/examenes/" data-i18n="footExams">Calendario de exámenes</a></p>
       <p class="foot-exams"><a href="/es/recursos/" data-i18n="footResources">Recursos</a></p>
+      <p class="foot-exams"><a href="/es/universidad/" data-i18n="footCollege">Cursos universitarios</a></p>
     </div>
     <div>
       <h2 class="foot-h" data-i18n="footContact">Contacto</h2>

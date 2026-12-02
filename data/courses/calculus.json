@@ -1,0 +1,434 @@
+{
+  "version": 1,
+  "subject": "calculus",
+  "checked": "2026-12-02",
+  "notes": "Course data for /college/calculus/ and /es/universidad/calculo/ (Precalculus, Calculus I, Calculus II; Calculus III and Differential Equations left out on purpose, Jalex 2026-12-02). Same format as claude/college-data/courses.json (physics) plus two optional fields: 'variant' on a course (key into 'variants') and 'related' on a group (link to the physics page). topicsFrom = 'catalog' when the topics come from the school's own course description or competencies, 'syllabus' when they come from a school syllabus. Topics in topicsSome are shown with 'some sections'. lab is always null for math. Re-check every summer before fall registration.",
+
+  "schools": {
+    "fiu": { "short": "FIU", "name": "Florida International University", "numbering": "SCNS" },
+    "fau": { "short": "FAU", "name": "Florida Atlantic University", "numbering": "SCNS" },
+    "mdc": { "short": "MDC", "name": "Miami Dade College", "numbering": "SCNS" },
+    "bc":  { "short": "Broward College", "name": "Broward College", "numbering": "SCNS" },
+    "um":  { "short": "UM", "name": "University of Miami", "numbering": "own" },
+    "nsu": { "short": "NSU", "name": "Nova Southeastern University", "numbering": "own" }
+  },
+
+  "groups": {
+    "prealg":  { "track": "split",    "order": 1, "en": "Precalculus algebra", "es": "Precálculo: álgebra" },
+    "trig":    { "track": "split",    "order": 2, "en": "Trigonometry", "es": "Trigonometría" },
+    "precomb": { "track": "combined", "order": 3, "en": "Precalculus: algebra & trigonometry in one course", "es": "Precálculo: álgebra y trigonometría en un solo curso" },
+    "calc1":   { "track": "calc",     "order": 4, "en": "Calculus I", "es": "Cálculo I",
+                 "related": { "page": "physics", "group": "calc1", "en": "Physics I with calculus needs Calculus I, before or at the same time", "es": "Física I con cálculo pide Cálculo I, antes o al mismo tiempo" } },
+    "calc2":   { "track": "calc",     "order": 5, "en": "Calculus II", "es": "Cálculo II",
+                 "related": { "page": "physics", "group": "calc2", "en": "Physics II with calculus needs Calculus II, before or at the same time", "es": "Física II con cálculo pide Cálculo II, antes o al mismo tiempo" } }
+  },
+
+  "tracks": {
+    "split":    { "en": "Two courses: algebra, then trigonometry", "es": "Dos cursos: álgebra y luego trigonometría", "who": { "en": "Students who want a full semester for each part", "es": "Estudiantes que prefieren un semestre completo para cada parte" } },
+    "combined": { "en": "One faster course", "es": "Un solo curso, más rápido", "who": { "en": "Students with strong high school algebra (and some trig)", "es": "Estudiantes con buena base de álgebra (y algo de trigonometría) de high school" } },
+    "calc":     { "en": "Calculus", "es": "Cálculo", "who": { "en": "Engineering, science, math and computer science majors", "es": "Estudiantes de ingeniería, ciencias, matemáticas y computación" } }
+  },
+
+  "variants": {
+    "engineering": { "en": "Engineering version", "es": "Versión para ingeniería" },
+    "stretched":   { "en": "Calculus I over two semesters", "es": "Cálculo I en dos semestres" },
+    "conceptual":  { "en": "More conceptual version", "es": "Versión más conceptual" }
+  },
+
+  "resources": {
+    "trig": { "en": "/resources/trigonometry-playground/", "es": "/es/recursos/laboratorio-de-trigonometria/" }
+  },
+
+  "topics": {
+    "funcs":      { "en": "Functions & graphs", "es": "Funciones y gráficas" },
+    "poly":       { "en": "Polynomial & rational functions", "es": "Funciones polinómicas y racionales" },
+    "explog":     { "en": "Exponential & logarithmic functions", "es": "Funciones exponenciales y logarítmicas" },
+    "systems":    { "en": "Systems of equations & matrices", "es": "Sistemas de ecuaciones y matrices" },
+    "conics":     { "en": "Conic sections", "es": "Secciones cónicas" },
+    "seq":        { "en": "Sequences, series & binomial theorem", "es": "Sucesiones, series y teorema del binomio" },
+    "trigfn":     { "en": "Trig functions & their graphs", "es": "Funciones trigonométricas y sus gráficas", "resource": "trig" },
+    "invtrig":    { "en": "Inverse trig functions", "es": "Funciones trigonométricas inversas", "resource": "trig" },
+    "identities": { "en": "Trig identities & equations", "es": "Identidades y ecuaciones trigonométricas", "resource": "trig" },
+    "triangles":  { "en": "Solving triangles (laws of sines & cosines)", "es": "Resolución de triángulos (leyes de senos y cosenos)", "resource": "trig" },
+    "vectors":    { "en": "Vectors", "es": "Vectores" },
+    "polar":      { "en": "Polar & parametric equations", "es": "Ecuaciones polares y paramétricas" },
+    "complex":    { "en": "Complex numbers in trig form", "es": "Números complejos en forma trigonométrica" },
+    "limits":     { "en": "Limits & continuity", "es": "Límites y continuidad" },
+    "deriv":      { "en": "Derivatives & differentiation rules", "es": "Derivadas y reglas de derivación" },
+    "rates":      { "en": "Rates of change & related rates", "es": "Razones de cambio y razones relacionadas" },
+    "optim":      { "en": "Optimization", "es": "Optimización" },
+    "sketch":     { "en": "Curve sketching", "es": "Trazado de curvas" },
+    "integ":      { "en": "Antiderivatives & intro to integrals (area)", "es": "Antiderivadas e introducción a la integral (área)" },
+    "ftc":        { "en": "Riemann sums, definite integral & Fundamental Theorem", "es": "Sumas de Riemann, integral definida y teorema fundamental" },
+    "transc":     { "en": "Inverse trig, exponential, log & hyperbolic functions in calculus", "es": "Funciones trigonométricas inversas, exponenciales, logarítmicas e hiperbólicas en cálculo" },
+    "techniques": { "en": "Integration techniques", "es": "Técnicas de integración" },
+    "numint":     { "en": "Numerical integration (trapezoid & Simpson's rules)", "es": "Integración numérica (reglas del trapecio y de Simpson)" },
+    "intapps":    { "en": "Applications: area, volume, arc length, work", "es": "Aplicaciones: área, volumen, longitud de arco, trabajo" },
+    "lhop":       { "en": "L'Hôpital's rule & indeterminate forms", "es": "Regla de L'Hôpital y formas indeterminadas" },
+    "improper":   { "en": "Improper integrals", "es": "Integrales impropias" },
+    "series":     { "en": "Sequences & infinite series", "es": "Sucesiones y series infinitas" },
+    "taylor":     { "en": "Power & Taylor series", "es": "Series de potencias y de Taylor" },
+    "polarCalc":  { "en": "Parametric & polar curves (calculus)", "es": "Curvas paramétricas y polares (cálculo)" },
+    "diffeq":     { "en": "Intro to differential equations", "es": "Introducción a las ecuaciones diferenciales" }
+  },
+
+  "years": {
+    "pre":      { "en": "Year 1", "es": "1.er año" },
+    "calc1":    { "en": "Year 1 (first term if you place into calculus)", "es": "1.er año (primer semestre si entras directo a cálculo)" },
+    "calc2":    { "en": "Year 1, second term (Year 2 if you started in precalculus)", "es": "1.er año, segundo semestre (2.º año si empezaste en precálculo)" },
+    "bcCalc1":  { "en": "Year 1–2 (Year 2, fall, if you start at College Algebra)", "es": "1.er–2.º año (otoño del 2.º si empiezas en College Algebra)" },
+    "bcCalc2":  { "en": "Year 1–2 (Year 2, spring, if you start at College Algebra)", "es": "1.er–2.º año (primavera del 2.º si empiezas en College Algebra)" },
+    "um151":    { "en": "Year 1, fall (EE plan)", "es": "1.er año, otoño (plan de Ing. Eléctrica)" },
+    "um162":    { "en": "Year 1, spring (EE plan)", "es": "1.er año, primavera (plan de Ing. Eléctrica)" },
+    "nsuCalc1": { "en": "Year 1, fall (engineering plan)", "es": "1.er año, otoño (plan de ingeniería)" },
+    "nsuCalc2": { "en": "Year 1, winter (engineering plan)", "es": "1.er año, invierno (plan de ingeniería)" }
+  },
+
+  "sources": {
+    "fiu-1140":    { "url": "https://catalog.fiu.edu/courses/0350751", "label": "FIU catalog: MAC 1140" },
+    "fiu-1114":    { "url": "https://catalog.fiu.edu/courses/0223181", "label": "FIU catalog: MAC 1114" },
+    "fiu-1147":    { "url": "https://catalog.fiu.edu/courses/0223271", "label": "FIU catalog: MAC 1147" },
+    "fiu-2311":    { "url": "https://catalog.fiu.edu/courses/0316641", "label": "FIU catalog: MAC 2311" },
+    "fiu-2312":    { "url": "https://catalog.fiu.edu/courses/0316671", "label": "FIU catalog: MAC 2312" },
+    "fiu-2281":    { "url": "https://catalog.fiu.edu/courses/0368371", "label": "FIU catalog: MAC 2281 (prerequisites)" },
+    "fiu-2282":    { "url": "https://catalog.fiu.edu/courses/0368031", "label": "FIU catalog: MAC 2282 (prerequisites)" },
+    "fiu-1114syl": { "url": "https://faculty.fiu.edu/~rosentha/MAC1114/1114sylSpring15.html", "label": "FIU MAC 1114 syllabus, 2015 (prerequisite, topics; older)" },
+    "fiu-2311syl": { "url": "https://case.fiu.edu/about/directory/people/_assets/files/cal_i_section_b51.pdf", "label": "FIU MAC 2311 syllabus, 2018 (prerequisites; older)" },
+    "fiu-2312syl": { "url": "https://faculty.fiu.edu/~draghici/Fall-Term-2023-MAC-2312-U02-Calculus-II.pdf", "label": "FIU MAC 2312 syllabus, fall 2023 (prerequisite)" },
+    "fiu-cyflow":  { "url": "https://www.cis.fiu.edu/wp-content/uploads/undergrad-flowcharts/CY/CY-BS.pdf", "label": "FIU Cybersecurity BS flowchart (MAC 1147 after MAC 1105)" },
+    "fiu-place":   { "url": "https://cec.fiu.edu/admissions/undergraduate-calculus-requirements/", "label": "FIU College of Engineering & Computing: calculus requirements" },
+    "fiu-eel3110": { "url": "https://catalog.fiu.edu/courses/0154881", "label": "FIU catalog: EEL 3110C prerequisites" },
+    "fau-math":    { "url": "https://www.fau.edu/resources/academic-success/documents/mathematics.pdf", "label": "FAU Mathematics sheet 2026–27 (MAC 1140/1114 not offered at FAU)" },
+    "fau-desc":    { "url": "https://www.fau.edu/ugstudies/documents/mathematics-course-descriptions-2025.docx", "label": "FAU math course descriptions, 2025 (MAC 1147, MAC 2311)" },
+    "fau-place":   { "url": "https://www.fau.edu/uas/mpf-scores/index.php", "label": "FAU math placement criteria" },
+    "fau-2311syl": { "url": "https://home.fau.edu/wmcgove1/web/Courses/MAC2311/MAC2311HS14.html", "label": "FAU MAC 2311 honors syllabus, 2014 (prerequisite; older)" },
+    "fau-2312syl": { "url": "https://home.fau.edu/wmcgove1/web/Courses/MAC2312/MAC2312_F22_McGovern.pdf", "label": "FAU MAC 2312 honors syllabus, fall 2022 (catalog description)" },
+    "fau-2312pre": { "url": "https://shi-bai.github.io/teaching/2019/mac2312/syllabus.pdf", "label": "FAU MAC 2312 syllabus, spring 2019 (prerequisite with C; older)" },
+    "fau-peng":    { "url": "https://www.fau.edu/resources/academic-success/documents/peng-electrical.pdf", "label": "FAU pre-engineering (Electrical) sheet 2026–27" },
+    "fau-2044":    { "url": "https://www.fau.edu/uupc/documents/materials/uupcnov6-15/phy2044form.doc", "label": "FAU PHY 2044 course form (prerequisites; 2015)" },
+    "mdc-1140":    { "url": "https://mdc.edu/asa/documents/competencies/pdf/MAC1140%20Pre-Calculus%20Algebra.pdf", "label": "MDC competencies: MAC 1140 (fall 2025)" },
+    "mdc-1114":    { "url": "https://mdc.edu/asa/documents/competencies/pdf/MAC1114%20Trigonometry.pdf", "label": "MDC competencies: MAC 1114 (fall 2025)" },
+    "mdc-1147":    { "url": "https://www.mdc.edu/asa/documents/competencies/pdf/MAC1147%20Pre%20Calculus%20Algebra%20&%20Trigonometry%20.pdf", "label": "MDC competencies: MAC 1147 (fall 2025)" },
+    "mdc-2311":    { "url": "https://www.mdc.edu/asa/documents/competencies/pdf/MAC2311%20Calculus%20and%20Analytical%20Geometry%201.pdf", "label": "MDC competencies: MAC 2311 (fall 2025)" },
+    "mdc-2312":    { "url": "https://mdc.edu/asa/documents/competencies/pdf/MAC2312%20Calculus%20&%20Analytical%20Geometry%202.pdf", "label": "MDC competencies: MAC 2312 (fall 2025)" },
+    "mdc-north":   { "url": "https://www.mdc.edu/north/math/courses.asp", "label": "MDC North math course descriptions (prerequisites; undated, older)" },
+    "bc-mac":      { "url": "https://catalog.broward.edu/course-descriptions/mac/", "label": "Broward College catalog: MAC courses" },
+    "bc-flight":   { "url": "https://www.fau.edu/engineering/eecs/research/hsi/pdf/bc-flightplan-ee.pdf", "label": "Broward → FAU EE flight plan" },
+    "um-mth":      { "url": "https://bulletin.miami.edu/courses-az/mth/", "label": "UM bulletin: MTH courses" },
+    "um-bsee":     { "url": "https://bulletin.miami.edu/undergraduate-academic-programs/engineering/electrical-computer-engineering/electrical-engineering-bsee-electrical-engineering-option/", "label": "UM BSEE suggested plan of study" },
+    "nsu-cat":     { "url": "https://nova.edu/_resources/binaries/catalogs/2025-26-undergraduate-catalog.pdf", "label": "NSU undergraduate catalog 2025–26 (MATH 1200, 2100, 2200 in program requirements)" },
+    "nsu-calc":    { "url": "https://libguides.nova.edu/cnso-calculus", "label": "NSU library guide: Calculus I–II descriptions (fall 2026)" },
+    "nsu-guide":   { "url": "https://libguides.nova.edu/cnso-physics", "label": "NSU library guide: PHYS 2350/2360 (names MATH 1250 as a prerequisite)" },
+    "nsu-1415m":   { "url": "https://www.nova.edu/publications/undergrad-catalog-2014-2015/401", "label": "NSU catalog 2014–15: MATH 1200/1250 (older)" },
+    "nsu-1415c":   { "url": "https://www.nova.edu/publications/undergrad-catalog-2014-2015/402", "label": "NSU catalog 2014–15: MATH 2100/2200 prerequisites (older)" },
+    "nsu-plan":    { "url": "https://cec.nova.edu/undergraduate/documents/bs-engineering-4yearplan.pdf", "label": "NSU BS Engineering four-year plan" },
+    "nsu-1415p":   { "url": "https://www.nova.edu/publications/undergrad-catalog-2014-2015/429", "label": "NSU catalog 2014–15: PHYS 2400 prerequisite (older)" },
+    "um-phy":      { "url": "https://bulletin.miami.edu/courses-az/phy/", "label": "UM bulletin: PHY courses (calculus prerequisites)" },
+    "course-map":  { "url": "claude/college-course-map.md", "label": "Project doc: college course map (syllabus research, Nov 2026)", "internal": true }
+  },
+
+  "courses": [
+    {
+      "id": "fiu-mac1140", "school": "fiu", "code": "MAC 1140", "title": "PreCalculus Algebra", "group": "prealg",
+      "credits": 3, "lab": null,
+      "prereq": { "en": "College Algebra (MAC 1105) with a C or better, or a placement score", "es": "College Algebra (MAC 1105) con C o más, o una nota de ubicación" },
+      "topics": ["funcs","poly","explog","conics","systems","seq"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "pre",
+      "notes": [ { "en": "You can't get credit for both this course and MAC 1147.", "es": "No puedes recibir créditos por este curso y por MAC 1147.", "source": "fiu-1140" } ],
+      "sources": ["fiu-1140","fiu-1114syl"], "status": "verified"
+    },
+    {
+      "id": "fiu-mac1114", "school": "fiu", "code": "MAC 1114", "title": "Trigonometry", "group": "trig",
+      "credits": 3, "lab": null,
+      "prereq": { "en": "College Algebra (MAC 1105) with a C or better, or a placement score", "es": "College Algebra (MAC 1105) con C o más, o una nota de ubicación" },
+      "topics": ["trigfn","identities","polar","vectors","complex"], "topicsSome": [], "topicsFrom": "syllabus",
+      "year": "pre",
+      "notes": [ { "en": "You can't get credit for both this course and MAC 1147.", "es": "No puedes recibir créditos por este curso y por MAC 1147.", "source": "fiu-1114" } ],
+      "sources": ["fiu-1114","fiu-1114syl"], "status": "verified"
+    },
+    {
+      "id": "fiu-mac1147", "school": "fiu", "code": "MAC 1147", "title": "Pre-Calculus Algebra and Trigonometry", "group": "precomb",
+      "credits": 4, "lab": null,
+      "prereq": { "en": "College Algebra (MAC 1105)", "es": "College Algebra (MAC 1105)" },
+      "topics": ["funcs","poly","explog","trigfn","conics","systems","seq"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "pre",
+      "notes": [ { "en": "Covers MAC 1140 and MAC 1114 in one course; you can't get credit for both.", "es": "Cubre MAC 1140 y MAC 1114 en un solo curso; no puedes recibir créditos por ambos.", "source": "fiu-1147" } ],
+      "sources": ["fiu-1147","fiu-cyflow"], "status": "verified"
+    },
+    {
+      "id": "fiu-mac2311", "school": "fiu", "code": "MAC 2311", "title": "Calculus I", "group": "calc1",
+      "credits": 4, "lab": null,
+      "prereq": { "en": "C or better in MAC 1147, or in both MAC 1140 and MAC 1114, or a placement score", "es": "C o más en MAC 1147, o en MAC 1140 y MAC 1114, o una nota de ubicación" },
+      "topics": ["limits","deriv","rates","optim","sketch","integ"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "calc1",
+      "notes": [ { "en": "Engineering or computer science and you didn't place into Calculus I? You start in FIU's STEP pathway and declare the major after passing it; electrical and computer engineering need a C or higher.", "es": "¿Ingeniería o computación y no entraste directo a Cálculo I? Empiezas en el programa STEP de FIU y declaras la carrera después de aprobarlo; Ingeniería Eléctrica y de Computadoras piden C o más.", "source": "fiu-place" } ],
+      "sources": ["fiu-2311","fiu-2281","fiu-2311syl","fiu-place"], "status": "verified"
+    },
+    {
+      "id": "fiu-mac2281", "school": "fiu", "code": "MAC 2281", "title": "Calculus I for Engineering", "group": "calc1", "variant": "engineering",
+      "credits": 4, "lab": null,
+      "prereq": { "en": "C or better in MAC 1147, or in both MAC 1140 and MAC 1114, or a placement score", "es": "C o más en MAC 1147, o en MAC 1140 y MAC 1114, o una nota de ubicación" },
+      "topics": ["limits","deriv","sketch","optim"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "calc1",
+      "notes": [ { "en": "The engineering version of Calculus I, with engineering applications. MAC 2282 (Calculus II for Engineering) starts with the Fundamental Theorem and integration.", "es": "La versión de Cálculo I para ingeniería, con aplicaciones de ingeniería. MAC 2282 (Cálculo II para ingeniería) empieza con el teorema fundamental y la integración.", "source": "fiu-2282" } ],
+      "sources": ["fiu-2281","fiu-2282"], "status": "verified"
+    },
+    {
+      "id": "fiu-mac2312", "school": "fiu", "code": "MAC 2312", "title": "Calculus II", "group": "calc2",
+      "credits": 4, "lab": null,
+      "prereq": { "en": "C or better in Calculus I (MAC 2311 or MAC 2281), or AP Calculus credit", "es": "C o más en Cálculo I (MAC 2311 o MAC 2281), o crédito de AP Calculus" },
+      "topics": ["ftc","techniques","intapps","improper","series","taylor","polarCalc"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "calc2",
+      "notes": [
+        { "en": "At FIU, Calculus II starts with Riemann sums, the definite integral and the Fundamental Theorem, which many schools teach in Calculus I.", "es": "En FIU, Cálculo II empieza con sumas de Riemann, la integral definida y el teorema fundamental, que muchas escuelas dan en Cálculo I.", "source": "fiu-2312" },
+        { "en": "Required (or MAC 2282) before Circuit Analysis (EEL 3110C).", "es": "Es requisito (o MAC 2282) para Circuit Analysis (EEL 3110C).", "source": "fiu-eel3110" }
+      ],
+      "sources": ["fiu-2312","fiu-2312syl","fiu-2282","fiu-eel3110"], "status": "verified"
+    },
+    {
+      "id": "fiu-mac2282", "school": "fiu", "code": "MAC 2282", "title": "Calculus II for Engineering", "group": "calc2", "variant": "engineering",
+      "credits": 4, "lab": null,
+      "prereq": { "en": "C or better in Calculus I (MAC 2281 or MAC 2311)", "es": "C o más en Cálculo I (MAC 2281 o MAC 2311)" },
+      "topics": ["ftc","techniques","intapps","series","taylor","polarCalc"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "calc2",
+      "notes": [ { "en": "The engineering version of Calculus II, with engineering applications (volumes, surface area).", "es": "La versión de Cálculo II para ingeniería, con aplicaciones de ingeniería (volúmenes, área de superficie).", "source": "fiu-2282" } ],
+      "sources": ["fiu-2282"], "status": "verified"
+    },
+
+    {
+      "id": "fau-mac1147", "school": "fau", "code": "MAC 1147", "title": "Precalculus Algebra and Trigonometry", "group": "precomb",
+      "credits": 4, "lab": null,
+      "prereq": { "en": "College Algebra (MAC 1105) or a placement score", "es": "College Algebra (MAC 1105) o una nota de ubicación" },
+      "topics": ["funcs","poly","explog","trigfn","invtrig","identities","triangles","vectors","polar","conics","systems","seq"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "pre",
+      "notes": [ { "en": "FAU's only precalculus course: it doesn't offer MAC 1140 or MAC 1114, though transferred credit for them still counts.", "es": "Es el único precálculo de FAU: no ofrece MAC 1140 ni MAC 1114, aunque si los traes de otra escuela sí cuentan.", "source": "fau-math" } ],
+      "sources": ["fau-desc","fau-math"], "status": "verified"
+    },
+    {
+      "id": "fau-mac2311", "school": "fau", "code": "MAC 2311", "title": "Calculus with Analytic Geometry 1", "group": "calc1",
+      "credits": 4, "lab": null,
+      "prereq": { "en": "MAC 1147 or a placement score", "es": "MAC 1147 o una nota de ubicación" },
+      "topics": ["limits","deriv","rates","optim","sketch","integ"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "calc1",
+      "notes": [ { "en": "For new engineering students it's a gate course: you need a C or better within two attempts. Fail or withdraw the first time and you must complete Math Boot Camp before the second.", "es": "En ingeniería es un curso filtro: necesitas C o más en dos intentos como máximo. Si repruebas o te retiras la primera vez, tienes que hacer el Math Boot Camp antes del segundo intento.", "source": "fau-peng" } ],
+      "sources": ["fau-desc","fau-2311syl","fau-place","fau-peng"], "status": "verified"
+    },
+    {
+      "id": "fau-mac2312", "school": "fau", "code": "MAC 2312", "title": "Calculus with Analytic Geometry 2", "group": "calc2",
+      "credits": 4, "lab": null,
+      "prereq": { "en": "MAC 2311 (or MAC 2281) with a C or better", "es": "MAC 2311 (o MAC 2281) con C o más" },
+      "topics": ["transc","techniques","numint","intapps","taylor","series"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "calc2",
+      "notes": [ { "en": "Needed before Physics for Engineers 2 (PHY 2044) and General Physics 2 (PHY 2049).", "es": "Es requisito para Physics for Engineers 2 (PHY 2044) y General Physics 2 (PHY 2049).", "source": "fau-2044" } ],
+      "sources": ["fau-2312syl","fau-2312pre","fau-peng","fau-2044"], "status": "verified"
+    },
+
+    {
+      "id": "mdc-mac1140", "school": "mdc", "code": "MAC 1140", "title": "Pre-Calculus Algebra", "group": "prealg",
+      "credits": 3, "lab": null,
+      "prereq": { "en": "College Algebra (MAC 1105) or a placement score", "es": "College Algebra (MAC 1105) o una nota de ubicación" },
+      "topics": ["funcs","poly","explog","conics","systems","seq"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "pre", "notes": [],
+      "sources": ["mdc-1140","mdc-north"], "status": "verified"
+    },
+    {
+      "id": "mdc-mac1114", "school": "mdc", "code": "MAC 1114", "title": "Trigonometry", "group": "trig",
+      "credits": 3, "lab": null,
+      "prereq": { "en": "MAC 1140 or MAC 1105 with a C or better", "es": "MAC 1140 o MAC 1105 con C o más" },
+      "topics": ["trigfn","invtrig","identities","triangles","complex","vectors","polar"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "pre", "notes": [],
+      "sources": ["mdc-1114","mdc-north"], "status": "verified"
+    },
+    {
+      "id": "mdc-mac1147", "school": "mdc", "code": "MAC 1147", "title": "Pre-Calculus Algebra and Trigonometry", "group": "precomb",
+      "credits": 5, "lab": null,
+      "prereq": { "en": "College Algebra (MAC 1105) with a C or better, or department permission", "es": "College Algebra (MAC 1105) con C o más, o permiso del departamento" },
+      "topics": ["funcs","poly","explog","conics","systems","seq","trigfn","invtrig","identities","triangles","complex","vectors","polar"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "pre",
+      "notes": [ { "en": "All of MAC 1140 and MAC 1114 in one 5-credit course, meant for students with strong high school algebra and trig or a very good College Algebra grade.", "es": "Todo MAC 1140 y MAC 1114 en un curso de 5 créditos, pensado para quien trae buena base de álgebra y trigonometría de high school o sacó muy buena nota en College Algebra.", "source": "mdc-north" } ],
+      "sources": ["mdc-1147","mdc-north"], "status": "verified"
+    },
+    {
+      "id": "mdc-mac2311", "school": "mdc", "code": "MAC 2311", "title": "Calculus and Analytical Geometry 1", "group": "calc1",
+      "credits": 5, "lab": null,
+      "prereq": { "en": "MAC 1140 and MAC 1114, or MAC 1147, with a C or better", "es": "MAC 1140 y MAC 1114, o MAC 1147, con C o más" },
+      "topics": ["limits","deriv","rates","optim","sketch","integ"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "calc1", "notes": [],
+      "sources": ["mdc-2311","mdc-north"], "status": "verified"
+    },
+    {
+      "id": "mdc-mac2312", "school": "mdc", "code": "MAC 2312", "title": "Calculus & Analytical Geometry II", "group": "calc2",
+      "credits": 4, "lab": null,
+      "prereq": { "en": "MAC 2311 with a C or better", "es": "MAC 2311 con C o más" },
+      "topics": ["techniques","numint","improper","intapps","diffeq","polarCalc","series","taylor"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "calc2", "notes": [],
+      "sources": ["mdc-2312","mdc-north"], "status": "verified"
+    },
+
+    {
+      "id": "bc-mac1140", "school": "bc", "code": "MAC 1140", "title": "Pre Calculus Algebra", "group": "prealg",
+      "credits": 3, "lab": null,
+      "prereq": { "en": "College Algebra (MAC 1105) with a C or better", "es": "College Algebra (MAC 1105) con C o más" },
+      "topics": ["funcs","poly","explog","conics","systems","seq"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "pre", "notes": [],
+      "sources": ["bc-mac"], "status": "verified"
+    },
+    {
+      "id": "bc-mac1114", "school": "bc", "code": "MAC 1114", "title": "Trigonometry", "group": "trig",
+      "credits": 3, "lab": null,
+      "prereq": { "en": "College Algebra (MAC 1105) with a C or better", "es": "College Algebra (MAC 1105) con C o más" },
+      "topics": ["trigfn","identities","triangles","vectors","polar"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "pre", "notes": [],
+      "sources": ["bc-mac"], "status": "verified"
+    },
+    {
+      "id": "bc-mac1147", "school": "bc", "code": "MAC 1147", "title": "Precalculus Algebra and Trigonometry", "group": "precomb",
+      "credits": 5, "lab": null,
+      "prereq": { "en": "College Algebra (MAC 1105) with a B or better", "es": "College Algebra (MAC 1105) con B o más" },
+      "topics": ["funcs","poly","explog","trigfn","systems","seq","polar"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "pre",
+      "notes": [ { "en": "Replaces MAC 1140 + MAC 1114, and asks for a B (not a C) in College Algebra.", "es": "Reemplaza MAC 1140 + MAC 1114 y pide B (no C) en College Algebra.", "source": "bc-mac" } ],
+      "sources": ["bc-mac"], "status": "verified"
+    },
+    {
+      "id": "bc-mac2311", "school": "bc", "code": "MAC 2311", "title": "Calculus and Analytical Geometry I", "group": "calc1",
+      "credits": 5, "lab": null,
+      "prereq": { "en": "MAC 1140 and MAC 1114, or MAC 1147, with a C or better", "es": "MAC 1140 y MAC 1114, o MAC 1147, con C o más" },
+      "topics": ["limits","deriv","optim","sketch","integ"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "bcCalc1", "notes": [],
+      "sources": ["bc-mac","bc-flight"], "status": "verified"
+    },
+    {
+      "id": "bc-mac2312", "school": "bc", "code": "MAC 2312", "title": "Calculus and Analytical Geometry II", "group": "calc2",
+      "credits": 5, "lab": null,
+      "prereq": { "en": "MAC 2311 with a C or better", "es": "MAC 2311 con C o más" },
+      "topics": ["techniques","intapps","lhop","improper","series","polarCalc"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "bcCalc2",
+      "notes": [ { "en": "Starting at College Algebra? On the Broward → FAU electrical engineering plan, Calculus II comes in Year 2, spring, together with PHY 2048.", "es": "¿Empiezas en College Algebra? En el plan de Broward → FAU para Ingeniería Eléctrica, Cálculo II llega en la primavera del 2.º año, junto con PHY 2048.", "source": "bc-flight" } ],
+      "sources": ["bc-mac","bc-flight"], "status": "verified"
+    },
+
+    {
+      "id": "um-mth105", "school": "um", "code": "MTH 105", "title": "Algebra and Trigonometry", "group": "precomb",
+      "credits": 5, "lab": null,
+      "prereq": { "en": "SAT Math 620+, ACT Math 27+, ALEKS 61+, or MTH 101", "es": "SAT Math 620+, ACT Math 27+, ALEKS 61+, o MTH 101" },
+      "topics": ["funcs","poly","explog","systems","trigfn","identities","vectors"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "pre",
+      "notes": [ { "en": "An intensive version of MTH 107 + MTH 108 in one semester, without the analytic geometry.", "es": "Una versión intensiva de MTH 107 + MTH 108 en un semestre, sin la geometría analítica.", "source": "um-mth" } ],
+      "sources": ["um-mth"], "status": "verified"
+    },
+    {
+      "id": "um-mth107", "school": "um", "code": "MTH 107", "title": "Precalculus Mathematics I", "group": "prealg",
+      "credits": 4, "lab": null,
+      "prereq": { "en": "SAT Math 620+, ACT Math 27+, ALEKS 61+, AP Precalculus 4, or MTH 101", "es": "SAT Math 620+, ACT Math 27+, ALEKS 61+, AP Precalculus 4, o MTH 101" },
+      "topics": ["funcs","poly","explog","systems"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "pre", "notes": [],
+      "sources": ["um-mth"], "status": "verified"
+    },
+    {
+      "id": "um-mth108", "school": "um", "code": "MTH 108", "title": "Precalculus Mathematics II", "group": "trig",
+      "credits": 3, "lab": null,
+      "prereq": { "en": "MTH 107, or SAT Math 670+, ACT Math 29+, ALEKS 70+, AP Calculus AB 3", "es": "MTH 107, o SAT Math 670+, ACT Math 29+, ALEKS 70+, AP Calculus AB 3" },
+      "topics": ["trigfn","identities","vectors","systems","conics"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "pre", "notes": [],
+      "sources": ["um-mth"], "status": "verified"
+    },
+    {
+      "id": "um-mth140", "school": "um", "code": "MTH 140", "title": "Calculus Concepts with Foundations A", "group": "calc1", "variant": "stretched",
+      "credits": 4, "lab": null,
+      "prereq": { "en": "SAT Math 670+, ACT Math 29+, ALEKS 70+, or AP Calculus AB 3", "es": "SAT Math 670+, ACT Math 29+, ALEKS 70+, o AP Calculus AB 3" },
+      "topics": ["limits","deriv"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "calc1",
+      "notes": [ { "en": "First half of Calculus I spread over two semesters, with the algebra and trig you need built in. Continue with MTH 141 (C- or better).", "es": "Primera mitad de Cálculo I repartido en dos semestres, con el álgebra y la trigonometría que necesitas incluidas. Sigue con MTH 141 (C- o más).", "source": "um-mth" } ],
+      "sources": ["um-mth"], "status": "verified"
+    },
+    {
+      "id": "um-mth141", "school": "um", "code": "MTH 141", "title": "Calculus Concepts with Foundations B", "group": "calc1", "variant": "stretched",
+      "credits": 4, "lab": null,
+      "prereq": { "en": "MTH 140 with a C- or better", "es": "MTH 140 con C- o más" },
+      "topics": ["deriv","integ"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "calc1",
+      "notes": [ { "en": "Second half of the two-semester Calculus I. It counts as Calculus I for MTH 162 and for PHY 221.", "es": "Segunda mitad del Cálculo I en dos semestres. Cuenta como Cálculo I para MTH 162 y para PHY 221.", "source": "um-phy" } ],
+      "sources": ["um-mth","um-phy"], "status": "verified"
+    },
+    {
+      "id": "um-mth151", "school": "um", "code": "MTH 151", "title": "Calculus I for Engineers", "group": "calc1", "variant": "engineering",
+      "credits": 5, "lab": null,
+      "prereq": { "en": "C- or better in MTH 105 or MTH 108, or SAT Math 730+, ACT Math 31+, ALEKS 78+, AP Calculus AB 4 or BC 3", "es": "C- o más en MTH 105 o MTH 108, o SAT Math 730+, ACT Math 31+, ALEKS 78+, AP Calculus AB 4 o BC 3" },
+      "topics": ["limits","deriv","integ"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "um151",
+      "notes": [ { "en": "Five credits, with engineering applications, and meant to be taken with PHY 221.", "es": "Cinco créditos, con aplicaciones de ingeniería, y pensado para tomarse junto con PHY 221.", "source": "um-mth" } ],
+      "sources": ["um-mth","um-bsee"], "status": "verified"
+    },
+    {
+      "id": "um-mth161", "school": "um", "code": "MTH 161", "title": "Calculus I", "group": "calc1",
+      "credits": 4, "lab": null,
+      "prereq": { "en": "C- or better in MTH 108, or SAT Math 730+, ACT Math 31+, ALEKS 78+, AP Calculus AB 4 or BC 3", "es": "C- o más en MTH 108, o SAT Math 730+, ACT Math 31+, ALEKS 78+, AP Calculus AB 4 o BC 3" },
+      "topics": ["limits","deriv","integ"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "calc1",
+      "notes": [ { "en": "Placing in needs SAT Math 730 or ALEKS 78, so many students take MTH 107 and MTH 108 first.", "es": "Para entrar directo hace falta SAT Math 730 o ALEKS 78, así que muchos toman antes MTH 107 y MTH 108.", "source": "um-mth" } ],
+      "sources": ["um-mth"], "status": "verified"
+    },
+    {
+      "id": "um-mth171", "school": "um", "code": "MTH 171", "title": "Calculus I", "group": "calc1", "variant": "conceptual",
+      "credits": 4, "lab": null,
+      "prereq": { "en": "SAT Math 730+, ACT Math 31+, ALEKS 78+, AP Calculus AB 4 or BC 3 (Prism program)", "es": "SAT Math 730+, ACT Math 31+, ALEKS 78+, AP Calculus AB 4 o BC 3 (programa Prism)" },
+      "topics": ["limits","deriv","integ"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "calc1",
+      "notes": [ { "en": "More theory than MTH 161; continues with MTH 172.", "es": "Más teoría que MTH 161; sigue con MTH 172.", "source": "um-mth" } ],
+      "sources": ["um-mth"], "status": "verified"
+    },
+    {
+      "id": "um-mth162", "school": "um", "code": "MTH 162", "title": "Calculus II", "group": "calc2",
+      "credits": 4, "lab": null,
+      "prereq": { "en": "Calculus I: MTH 141, 151, 161 or 171", "es": "Cálculo I: MTH 141, 151, 161 o 171" },
+      "topics": ["transc","techniques","improper","series","polarCalc","diffeq"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "um162",
+      "notes": [ { "en": "PHY 222 and PHY 223 need MTH 162 (or 172) before or at the same time.", "es": "PHY 222 y PHY 223 piden MTH 162 (o 172) antes o al mismo tiempo.", "source": "um-phy" } ],
+      "sources": ["um-mth","um-bsee","um-phy"], "status": "verified"
+    },
+    {
+      "id": "um-mth172", "school": "um", "code": "MTH 172", "title": "Calculus II", "group": "calc2", "variant": "conceptual",
+      "credits": 4, "lab": null,
+      "prereq": { "en": "MTH 171", "es": "MTH 171" },
+      "topics": ["improper","series","diffeq"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "calc2", "notes": [],
+      "sources": ["um-mth"], "status": "verified"
+    },
+
+    {
+      "id": "nsu-math1200", "school": "nsu", "code": "MATH 1200", "title": "Precalculus Algebra", "group": "prealg",
+      "credits": 3, "lab": null,
+      "prereq": { "en": "MATH 1040 or a challenge exam", "es": "MATH 1040 o un examen de suficiencia" },
+      "topics": ["funcs","poly","explog"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "pre", "notes": [],
+      "sources": ["nsu-cat","nsu-1415m"], "status": "older-description"
+    },
+    {
+      "id": "nsu-math1250", "school": "nsu", "code": "MATH 1250", "title": "Trigonometry", "group": "trig",
+      "credits": 3, "lab": null,
+      "prereq": { "en": "MATH 1200 or a challenge exam", "es": "MATH 1200 o un examen de suficiencia" },
+      "topics": ["trigfn","identities"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "pre",
+      "notes": [ { "en": "Also opens General Physics I (PHYS 2350), the algebra-based physics pre-health students take.", "es": "También abre General Physics I (PHYS 2350), la física con álgebra que toman los de carreras de salud.", "source": "nsu-guide" } ],
+      "sources": ["nsu-guide","nsu-1415m"], "status": "older-description"
+    },
+    {
+      "id": "nsu-math2100", "school": "nsu", "code": "MATH 2100", "title": "Calculus I", "group": "calc1",
+      "credits": 4, "lab": null,
+      "prereq": { "en": "MATH 1250 or a challenge exam", "es": "MATH 1250 o un examen de suficiencia" },
+      "topics": ["limits","deriv","rates","optim","integ"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "nsuCalc1", "notes": [],
+      "sources": ["nsu-calc","nsu-cat","nsu-1415c","nsu-plan"], "status": "verified"
+    },
+    {
+      "id": "nsu-math2200", "school": "nsu", "code": "MATH 2200", "title": "Calculus II", "group": "calc2",
+      "credits": 4, "lab": null,
+      "prereq": { "en": "MATH 2100", "es": "MATH 2100" },
+      "topics": ["ftc","techniques","transc","lhop","improper"], "topicsSome": [], "topicsFrom": "catalog",
+      "year": "nsuCalc2",
+      "notes": [ { "en": "Needed before Physics I/Lab (PHYS 2400) for engineering.", "es": "Es requisito para Physics I/Lab (PHYS 2400) en ingeniería.", "source": "nsu-1415p" } ],
+      "sources": ["nsu-calc","nsu-cat","nsu-1415c","nsu-plan","nsu-1415p"], "status": "verified"
+    }
+  ]
+}
