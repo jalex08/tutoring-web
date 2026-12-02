@@ -1,7 +1,7 @@
 <!--
   College physics (/college/physics/): English source. Spanish text is in i18n/es.js (keys cp*; the card and finder
   labels are in cpUi). `npm run build` turns this into www/college/physics.html and www/es/universidad/fisica.html,
-  with the site's header, footer, CSS, analytics, pages/college.css and pages/college-physics.js.
+  with the site's header, footer, CSS, analytics, pages/college.css and pages/college-finder.js.
   The course data comes from data/courses/physics.json (checked by scripts/check-courses.js) and is rendered
   into placeholder comments at build time, so every code and card is in the HTML (no JavaScript needed to read it):
     cp:codes:GROUP   the codes on a two-track step        cp:chips    the school chips
@@ -81,6 +81,7 @@
 
     <p class="note-hand"><mark data-i18n="cpHand">Physics I is the harder half</mark> <span aria-hidden="true">←</span> <span data-i18n="cpHand2">plan your help here</span></p>
     <p class="src-line" data-i18n="cpHandSrc">FIU public grade data, 2022–2025: Physics I averages a 2.39 GPA (calculus) and 2.50 (algebra); Physics II averages 3.09 and 3.10.</p>
+    <p class="src-line cross-link"><span data-i18n="cpCalcQ">Need help with Calculus I or II too?</span> <a href="/college/calculus/" data-i18n="cpCalcLink">Find your calculus course <span aria-hidden="true">→</span></a></p>
   </section>
 
   <section class="cp-sec" id="find" aria-labelledby="find-h">

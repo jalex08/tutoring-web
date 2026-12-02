@@ -353,6 +353,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .level ul{margin:22px 0 0;padding:0;list-style:none}
   .level li{padding:11px 0;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px}
   .level li:last-child{border-bottom:1px solid var(--rule)}
+  .level p.level-more{margin-top:14px;font-size:.95rem;font-weight:700}
   .level li span{color:var(--muted);font-size:.92rem;text-align:right}
   .level-eng{grid-column:1/-1;border-top:1px solid var(--line);background:var(--pad);display:grid;grid-template-columns:1fr 1.25fr;gap:8px 40px;align-items:start}
   .level + .level.level-eng{border-left:0}
@@ -1223,13 +1224,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h3 data-i18n="uTitle">College</h3>
           <p data-i18n="uLede">Math and physics for STEM, pre-med and engineering majors.</p>
           <ul>
-            <li><b data-i18n="u1">College algebra &amp; precalculus</b></li>
-            <li><b data-i18n="u2">Calculus I, II &amp; III</b></li>
+            <li><b data-i18n="u1"><a href="/college/calculus/">College algebra &amp; precalculus</a></b></li>
+            <li><b data-i18n="u2"><a href="/college/calculus/">Calculus I, II &amp; III</a></b></li>
             <li><b data-i18n="u3">Differential equations</b></li>
-            <li><b data-i18n="u4">Physics I &amp; II</b><span data-i18n="u4n">algebra- or calculus-based</span></li>
+            <li><b data-i18n="u4"><a href="/college/physics/">Physics I &amp; II</a></b><span data-i18n="u4n">algebra- or calculus-based</span></li>
             <li><b data-i18n="u5"><a href="/exams/?for=college">Midterm &amp; final exam reviews</a></b><span data-i18n="u5n">one-on-one or in groups</span></li>
             <li><b data-i18n="u6"><a href="/exams/?for=college">MCAT physics &amp; math</a></b><span data-i18n="u6n">Chem/Phys section, for pre-med students</span></li>
           </ul>
+          <p class="level-more"><a href="/college/" data-i18n="uAll">All college courses <span aria-hidden="true">→</span></a></p>
         </div>
         <div class="level level-eng on-pad">
           <div>
@@ -1503,6 +1505,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </ul>
       <p class="foot-exams"><a href="/exams/" data-i18n="footExams">Exam calendar</a></p>
       <p class="foot-exams"><a href="/resources/" data-i18n="footResources">Resources</a></p>
+      <p class="foot-exams"><a href="/college/" data-i18n="footCollege">College courses</a></p>
     </div>
     <div>
       <h2 class="foot-h" data-i18n="footContact">Contact</h2>

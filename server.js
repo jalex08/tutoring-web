@@ -19,7 +19,7 @@
  *
  * /admin and /admin/: 302 to the admin service (env ADMIN_URL), which asks for Google sign-in.
  *
- * Language preference: /, /exams/, /resources/, /book/, /college/ and /college/physics/ send a visitor with the cookie lang=es (saved by the EN/ES
+ * Language preference: /, /exams/, /resources/, /book/, /college/, /college/physics/ and /college/calculus/ send a visitor with the cookie lang=es (saved by the EN/ES
  * toggle) to their Spanish twins (302). See LANG_ENTRY below.
  *
  * Exam calendar: /exams/, /exams/algebra-1-eoc/, /es/examenes/, /es/examenes/eoc-algebra-1/ are
@@ -601,7 +601,7 @@ for (const p of ["/resources", "/es/recursos"]) REDIRECTS[p] = REDIRECTS[`${p}.h
 // booking page: /book, /book.html, /book/index.html -> /book/ (and /es/reservar)
 for (const p of ["/book", "/es/reservar"]) REDIRECTS[p] = REDIRECTS[`${p}.html`] = REDIRECTS[`${p}/index.html`] = `${p}/`;
 // college pages: /college, /college.html, /college/index.html -> /college/ (and the other three)
-const COLLEGE_PAGES = ["college", "college/physics", "es/universidad", "es/universidad/fisica"];
+const COLLEGE_PAGES = ["college", "college/physics", "college/calculus", "es/universidad", "es/universidad/fisica", "es/universidad/calculo"];
 for (const p of COLLEGE_PAGES.map((x) => `/${x}`)) REDIRECTS[p] = REDIRECTS[`${p}.html`] = REDIRECTS[`${p}/index.html`] = `${p}/`;
 let page404 = null;
 
@@ -623,7 +623,7 @@ function legalPage(req, res, pathname) {
 // may keep them (private + Vary: Cookie), and the redirect itself is never stored.
 const LANG_ENTRY = {
   "/": "/es/", "/exams/": "/es/examenes/", "/resources/": "/es/recursos/", "/book/": "/es/reservar/",
-  "/college/": "/es/universidad/", "/college/physics/": "/es/universidad/fisica/",
+  "/college/": "/es/universidad/", "/college/physics/": "/es/universidad/fisica/", "/college/calculus/": "/es/universidad/calculo/",
 };
 const LANG_ENTRY_CACHE = { "Cache-Control": "private, no-cache", Vary: "Cookie" };
 // Every HTML page re-sends a valid lang cookie from the server (Safari deletes cookies set by

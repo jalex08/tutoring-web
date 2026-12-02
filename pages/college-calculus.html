@@ -1,0 +1,282 @@
+<!--
+  College calculus (/college/calculus/): English source. Spanish text is in i18n/es.js (keys cx*; the card and finder
+  labels are the physics page's cpUi, and a few cp* keys are shared with it). `npm run build` turns this into
+  www/college/calculus.html and www/es/universidad/calculo.html, with the site's header, footer, CSS, analytics,
+  pages/college.css and pages/college-finder.js. Built the same way as pages/college-physics.html:
+    cp:codes:GROUP   the codes on a track step            cp:who:TRACK  a track's "who takes it" pill
+    cp:chips         the school chips                     cp:results    every course card, by school
+    cp:browse        "Browse by school"                   notice-contact, {{cp:checked}} / {{cp:checkedIso}}
+  and the shared college sections from pages/college-parts.html:
+    college:about    "Who you'll work with" (its last sentence is <meta name="about-last">)
+    college:rates    "Rates" (its text is <meta name="rates-lede">), with the home page's guarantee note
+  The FAQ's FAQPage JSON-LD is generated from the visible <details> below, word for word, in each language.
+  The worked problem (#example) is a static SVG: <text data-wrap="N" data-lines="L"> is wrapped by the build into
+  lines of at most N characters (at most L lines), in the page's language. No animation.
+  Section ids are the same in both languages, so the EN/ES switch keeps your place.
+  One highlighter per screen: the tracks note, the worked problem's answer, the guarantee line.
+-->
+<meta name="title" content="College Calculus &amp; Precalculus Tutor | MAC 2311, MAC 2312" data-i18n-attr="content:cxTitle">
+<meta name="description" content="Find your precalculus or calculus course at FIU, FAU, MDC, Broward College, UM or NSU: what it covers, prerequisites, and how to get help." data-i18n-attr="content:cxDesc">
+<meta name="about-last" content="I've spent 15+ years in electronics and firmware, in medical devices and aerospace, so the math in your course is math I've used on the job." data-i18n-attr="content:cxAboutLast">
+<meta name="rates-lede" content="College math is billed at the college rate. Before exams, a group review for your section (3 to 5 students, 2 hours) costs less per student, and a semester plan costs less per hour than single sessions." data-i18n-attr="content:cxRatesLede">
+
+<div class="pad band cp-band">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb" data-i18n-attr="aria-label:crumbLabel">
+      <ol><li><a href="/" data-i18n="crumbHome">Home</a></li><li><a href="/college/" data-i18n="chCrumb">College</a></li><li aria-current="page" data-i18n="cxCrumb">Calculus</li></ol>
+    </nav>
+    <h1 data-i18n="cxH1">Find your calculus course</h1>
+    <p class="lede" data-i18n="cxLede">Precalculus, Calculus I and Calculus II at six South Florida schools. Pick your school or type your code to see what your course covers and what it leads to.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="sheet lift" id="tracks" aria-labelledby="tracks-h">
+    <h2 id="tracks-h" data-i18n="cxTracksH">Two ways into calculus</h2>
+    <p class="which" data-i18n="cxWhich">Not in Calculus I yet? You take precalculus one of two ways: two courses (algebra, then trig) or one faster course. Both lead to the same Calculus I.</p>
+
+    <div class="tracks">
+      <div class="track">
+        <div class="track-title">
+          <h3 data-i18n="cxSplitH">Precalculus in two courses</h3>
+          <span class="pill"><!--cp:who:split--></span>
+        </div>
+        <div class="steps">
+          <button class="step" type="button" data-group="prealg" aria-pressed="false">
+            <span class="n" data-i18n="cxStepPrealg">Precalculus algebra</span>
+            <!--cp:codes:prealg-->
+            <span class="go" data-i18n="cpSee">See your course <span aria-hidden="true">↓</span></span>
+          </button>
+          <span class="arrow" aria-hidden="true">→</span>
+          <button class="step" type="button" data-group="trig" aria-pressed="false">
+            <span class="n" data-i18n="cxStepTrig">Trigonometry</span>
+            <!--cp:codes:trig-->
+            <span class="go" data-i18n="cpSee">See your course <span aria-hidden="true">↓</span></span>
+          </button>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="dest dest-fit">
+            <span class="n" data-i18n="cxThenCalc">Then Calculus I <span aria-hidden="true">↓</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="track">
+        <div class="track-title">
+          <h3 data-i18n="cxCombH">Precalculus in one course</h3>
+          <span class="pill"><!--cp:who:combined--></span>
+        </div>
+        <div class="steps">
+          <button class="step" type="button" data-group="precomb" aria-pressed="false">
+            <span class="n" data-i18n="cxStepComb">Algebra + trig</span>
+            <!--cp:codes:precomb-->
+            <span class="go" data-i18n="cpSee">See your course <span aria-hidden="true">↓</span></span>
+          </button>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="dest dest-fit">
+            <span class="n" data-i18n="cxThenCalc">Then Calculus I <span aria-hidden="true">↓</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="track">
+        <div class="track-title">
+          <h3 data-i18n="cxCalcH">Calculus</h3>
+          <span class="pill calc"><!--cp:who:calc--></span>
+        </div>
+        <div class="steps">
+          <button class="step" type="button" data-group="calc1" aria-pressed="false">
+            <span class="n" data-i18n="cxStepC1">Calculus I</span>
+            <!--cp:codes:calc1-->
+            <span class="go" data-i18n="cpSee">See your course <span aria-hidden="true">↓</span></span>
+          </button>
+          <span class="arrow" aria-hidden="true">→</span>
+          <button class="step" type="button" data-group="calc2" aria-pressed="false">
+            <span class="n" data-i18n="cxStepC2">Calculus II</span>
+            <!--cp:codes:calc2-->
+            <span class="go" data-i18n="cpSee">See your course <span aria-hidden="true">↓</span></span>
+          </button>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="dest">
+            <span class="n" data-i18n="cxCalcNextH">Next: Calculus III, Differential Equations and physics with calculus</span>
+            <a href="/college/physics/" data-i18n="cxPhysLink">Find your physics course <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="note-hand"><mark data-i18n="cxHand">Calculus I is the engineering gate</mark> <span aria-hidden="true">←</span> <span data-i18n="cxHand2">at FIU and FAU</span></p>
+    <p class="src-line" data-i18n="cxHandSrc">FIU: engineering and computer science students who don't place into Calculus I declare their major after passing it. FAU: a C or better within two attempts. FIU grade data, 2022–2025: Calculus I averages a 2.61 GPA, Calculus II 2.68.</p>
+  </section>
+
+  <section class="cp-sec" id="find" aria-labelledby="find-h">
+    <h2 id="find-h" data-i18n="cpFindH">Find your course</h2>
+    <div class="cp-controls">
+      <p class="picker-label" id="school-label" data-i18n="cpPick">Pick your school:</p>
+      <div class="chips" role="group" aria-labelledby="school-label" id="schools"><!--cp:chips--></div>
+      <div class="search">
+        <label for="q" data-i18n="cpOrType">Or type your course code:</label>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="MAC 2311">
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
+    <div class="results" id="results">
+      <p class="empty" id="empty" data-i18n="cxEmpty">Pick your school above, or type a code like MAC 2311 or MTH 161.</p>
+      <p class="empty" id="none" hidden></p>
+<!--cp:results-->
+      <button type="button" class="btn btn-ghost showall" id="showall" hidden></button>
+    </div>
+    <p class="legend" data-i18n="cpLegend">Topics in blue open a free tool for that unit.</p>
+  </section>
+
+  <section class="cp-sec" id="browse" aria-labelledby="browse-h">
+    <h2 id="browse-h" data-i18n="cpBrowseH">Browse by school</h2>
+<!--cp:browse-->
+  </section>
+
+  <section class="cp-sec" id="notice">
+    <aside class="sheet notice" aria-labelledby="notice-h"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="#1C4C9E" stroke-width="1.6"/><path d="M9 8v5" stroke="#1C4C9E" stroke-linecap="round" stroke-width="1.8"/><circle cx="9" cy="5.3" r="1.1" fill="#1C4C9E"/></svg><div>
+      <h2 id="notice-h" data-i18n="cpNoticeH">Check with your syllabus</h2>
+      <p data-i18n="cpNotice">Course codes and content checked <time class="cp-checked" datetime="{{cp:checkedIso}}">{{cp:checked}}</time> from each school's catalog. Schools update them, so confirm with your syllabus.</p>
+      <p class="notice-report"><span data-i18n="cpReport">Spotted a change? Tell me and I'll fix it:</span> <!--notice-contact--></p>
+      <p data-i18n="cpIndep">Independent tutoring service. Not affiliated with any school named on this site.</p>
+    </div></aside>
+  </section>
+
+  <section class="cp-sec" id="lose-points" aria-labelledby="lose-h">
+    <h2 id="lose-h" data-i18n="cxLoseH">Where students lose points in calculus</h2>
+    <p class="sec-lede" data-i18n="cxLoseLede">In FIU's public grade data (2022–2025), Calculus I (MAC 2311) averages a 2.61 GPA, and 40% of graded students get a C or lower. Calculus II (MAC 2312) averages 2.68, with 38%, and Calculus II for Engineering (MAC 2282) 2.56, with 47%. Withdrawals aren't counted, so the real share is higher.</p>
+    <p class="src-line" data-i18n="cxLoseSrc">Source: <a href="https://www.statsforgood.com/" target="_blank" rel="noopener">Stats For Good</a>, built from FIU's public Course Performance Dashboard.</p>
+    <p class="bridge" data-i18n="cxBridge">Most of those points go to a few ideas that feel right and aren't. Math education research has documented them for decades:</p>
+    <ol class="traps">
+      <li class="trap-card">
+        <p class="trap">“<span data-i18n="cxT1">The limit is the value the function can never reach.</span>”</p>
+        <p data-i18n="cxTrue1">A limit is about what f(x) gets close to as x approaches a. The function may equal that value, skip it, or not be defined at a: f(a) and the limit are separate questions.</p>
+        <p class="cost"><b data-i18n="cxCostLbl">Where it costs points:</b> <span data-i18n="cxCost1">Limits and continuity, the first Calculus I exam.</span></p>
+        <p class="src-line"><span data-i18n="cxSrcLbl">Source:</span> <span lang="en">Tall &amp; Vinner, “<a href="https://doi.org/10.1007/BF00305619" target="_blank" rel="noopener">Concept image and concept definition in mathematics with particular reference to limits and continuity</a>,” <i>Educational Studies in Mathematics</i> 12, 151 (1981)</span></p>
+      </li>
+      <li class="trap-card">
+        <p class="trap">“<span data-i18n="cxT2">The derivative's graph looks like the function's graph.</span>”</p>
+        <p data-i18n="cxTrue2">f′ graphs the slope of f, not its height. Where f peaks, f′ is zero; where f is rising, f′ is positive, even if f itself is negative.</p>
+        <p class="cost"><b data-i18n="cxCostLbl">Where it costs points:</b> <span data-i18n="cxCost2">Curve sketching and every graph-matching question.</span></p>
+        <p class="trap-link"><a href="/resources/motion-graphs-lab/" data-i18n-attr="href:cxL2Href"><span data-i18n="cxL2">Same idea: position → velocity</span></a></p>
+        <p class="src-line"><span data-i18n="cxSrcLbl">Source:</span> <span lang="en">Asiala, Cottrill, Dubinsky &amp; Schwingendorf, “<a href="https://doi.org/10.1016/S0732-3123(97)90015-8" target="_blank" rel="noopener">The development of students’ graphical understanding of the derivative</a>,” <i>Journal of Mathematical Behavior</i> 16, 399 (1997)</span></p>
+      </li>
+      <li class="trap-card">
+        <p class="trap">“<span data-i18n="cxT3">The derivative of sin(3x) is cos(3x).</span>”</p>
+        <p data-i18n="cxTrue3">Chain rule: the derivative of the outside times the derivative of the inside, so it's 3 cos(3x). It's also hiding inside implicit differentiation, related rates and u-substitution.</p>
+        <p class="cost"><b data-i18n="cxCostLbl">Where it costs points:</b> <span data-i18n="cxCost3">Every derivative after the first few weeks, and u-substitution in Calculus II.</span></p>
+        <p class="src-line"><span data-i18n="cxSrcLbl">Source:</span> <span lang="en">Clark et al., “<a href="https://doi.org/10.1016/S0732-3123(97)90012-2" target="_blank" rel="noopener">Constructing a schema: The case of the chain rule?</a>,” <i>Journal of Mathematical Behavior</i> 16, 345 (1997)</span></p>
+      </li>
+      <li class="trap-card">
+        <p class="trap">“<span data-i18n="cxT4">Plug in the numbers, then take the derivative.</span>”</p>
+        <p data-i18n="cxTrue4">Differentiate the relationship with respect to time first, then plug in the values for that moment. Plug in first and the quantities that change become constants, with zero rates.</p>
+        <p class="cost"><b data-i18n="cxCostLbl">Where it costs points:</b> <span data-i18n="cxCost4">Related-rates problems on Calculus I exams.</span></p>
+        <p class="trap-link"><a href="#example"><span data-i18n="cxL4">Worked below</span> <span aria-hidden="true">↓</span></a></p>
+        <p class="src-line"><span data-i18n="cxSrcLbl">Source:</span> <span lang="en">Martin, “<a href="https://doi.org/10.1007/BF03217077" target="_blank" rel="noopener">Calculus students’ ability to solve geometric related-rates problems</a>,” <i>Mathematics Education Research Journal</i> 12, 74 (2000)</span></p>
+      </li>
+      <li class="trap-card">
+        <p class="trap">“<span data-i18n="cxT5">If the terms go to zero, the series adds up to a number.</span>”</p>
+        <p data-i18n="cxTrue5">Terms going to zero is necessary, not enough: 1 + 1/2 + 1/3 + 1/4 + … grows without bound. A series converges when its partial sums settle on a value.</p>
+        <p class="cost"><b data-i18n="cxCostLbl">Where it costs points:</b> <span data-i18n="cxCost5">The series unit of Calculus II.</span></p>
+        <p class="src-line"><span data-i18n="cxSrcLbl">Source:</span> <span lang="en">Martínez-Planell, Gonzalez, DiCristina &amp; Acevedo, “<a href="https://doi.org/10.1007/s10649-012-9401-2" target="_blank" rel="noopener">Students’ conception of infinite series</a>,” <i>Educational Studies in Mathematics</i> 81, 235 (2012)</span></p>
+      </li>
+    </ol>
+    <p class="sec-close" data-i18n="cxLoseEnd">None of this means you're bad at math. These ideas are common, and they get fixed by naming them and testing them on problems, not by rereading the chapter. That's how I work.</p>
+  </section>
+
+  <section class="cp-sec" id="example" aria-labelledby="example-h">
+    <h2 id="example-h" data-i18n="cxExH">A Calculus I problem, worked the way I teach it</h2>
+    <p class="ws-problem" data-i18n="cxExProblem">A 10 ft ladder leans against a wall. The bottom slides away from the wall at 2 ft/s. How fast is the top sliding down when the bottom is 6 ft from the wall?</p>
+    <figure class="ws-fig">
+      <div class="ws">
+        <svg viewBox="0 0 320 404" aria-hidden="true" focusable="false">
+          <!-- the ladder: wall, ground, ladder, x and y -->
+          <g class="ws-sketch">
+            <line x1="302" y1="8" x2="302" y2="100" class="wall"/>
+            <line x1="206" y1="100" x2="306" y2="100" class="ground"/>
+            <line x1="236" y1="100" x2="302" y2="22" class="ladder"/>
+            <path d="M292 100 V90 H302" fill="none" stroke="#232A2A" stroke-width="1.2"/>
+            <text class="hand" x="262" y="117" font-size="15">x</text>
+            <text class="hand" x="307" y="66" font-size="15">y</text>
+            <text class="hand" x="246" y="56" font-size="15">10</text>
+          </g>
+          <text class="hand-g" x="40" y="30" font-size="18">x<tspan font-size="11" dy="-7">2</tspan><tspan dy="7"> + y</tspan><tspan font-size="11" dy="-7">2</tspan><tspan dy="7"> = 10</tspan><tspan font-size="11" dy="-7">2</tspan></text>
+          <text class="hand" x="40" y="54" font-size="14" data-wrap="24" data-lines="3" data-i18n="cxN1">← true at every moment, so this is what we differentiate</text>
+          <text class="hand-g" x="40" y="138" font-size="18">2x·(dx/dt) + 2y·(dy/dt) = 0</text>
+          <text class="hand" x="40" y="160" font-size="14" data-wrap="43" data-lines="2" data-i18n="cxN2">← chain rule: x and y both depend on t</text>
+          <text class="hand-g" x="40" y="206" font-size="17" data-wrap="35" data-lines="2" data-i18n="cxS3">Now the moment: x = 6, so y = √(100 − 36) = 8, and dx/dt = 2</text>
+          <text class="hand" x="40" y="256" font-size="14" data-wrap="43" data-lines="1" data-i18n="cxN3">← plug in only now</text>
+          <text class="hand-g" x="40" y="284" font-size="18">2(6)(2) + 2(8)(dy/dt) = 0</text>
+          <text class="hand-g" x="40" y="310" font-size="18">24 + 16·(dy/dt) = 0</text>
+          <rect class="answer-hi" x="34" y="324" width="154" height="32" rx="3" data-i18n-attr="width:cxAnsW"/>
+          <text class="hand-g" x="40" y="347" font-size="19" font-weight="700" data-i18n="cxAns">dy/dt = −1.5 ft/s</text>
+          <text class="hand" x="40" y="376" font-size="14" data-wrap="43" data-lines="2" data-i18n="cxN5">← the minus sign means y is shrinking: the top slides down at 1.5 ft/s</text>
+        </svg>
+      </div>
+      <figcaption class="sr-only">
+        <ol>
+          <li>x<sup>2</sup> + y<sup>2</sup> = 10<sup>2</sup>. <span data-i18n="cxN1">← true at every moment, so this is what we differentiate</span></li>
+          <li>2x·(dx/dt) + 2y·(dy/dt) = 0. <span data-i18n="cxN2">← chain rule: x and y both depend on t</span></li>
+          <li><span data-i18n="cxS3">Now the moment: x = 6, so y = √(100 − 36) = 8, and dx/dt = 2</span>. <span data-i18n="cxN3">← plug in only now</span></li>
+          <li>2(6)(2) + 2(8)(dy/dt) = 0, 24 + 16·(dy/dt) = 0.</li>
+          <li><span data-i18n="cxAns">dy/dt = −1.5 ft/s</span>. <span data-i18n="cxN5">← the minus sign means y is shrinking: the top slides down at 1.5 ft/s</span></li>
+        </ol>
+      </figcaption>
+    </figure>
+    <p class="ws-course" data-i18n="cxExCourse">Related rates: a standard Calculus I topic</p>
+    <p class="ws-after" data-i18n="cxExAfter">In a session we'd stop at step 1 and ask what stays fixed (the ladder) and what changes (x and y), and sketch it before writing anything. Setting up the right equation is the hard part; the calculus after it is short.</p>
+  </section>
+
+  <section class="cp-sec" id="tools" aria-labelledby="tools-h">
+    <h2 id="tools-h" data-i18n="cxToolsH">Free tools for precalculus and calculus</h2>
+    <p class="sec-lede" data-i18n="cxToolsLede">Free, no sign-up, in English and Spanish.</p>
+    <ul class="tool-cards cl-tools">
+      <li class="tool-card"><a href="/resources/trigonometry-playground/" data-i18n-attr="href:cxTool1Href"><span class="tool-card-body">
+        <span class="tool-card-sub" data-i18n="cxTool1C">Precalculus &amp; trigonometry</span>
+        <h3 class="tool-card-title" data-i18n="cxTool1T">Trigonometry playground</h3>
+        <span class="tool-card-desc" data-i18n="cxTool1D">Move the angle around the unit circle and watch sine, cosine and tangent change, reference angles included, with practice problems.</span>
+      </span></a></li>
+      <li class="tool-card"><a href="/resources/motion-graphs-lab/" data-i18n-attr="href:cxL2Href"><span class="tool-card-body">
+        <span class="tool-card-sub" data-i18n="cxTool2C">Calculus I</span>
+        <h3 class="tool-card-title" data-i18n="cxTool2T">Motion graphs lab</h3>
+        <span class="tool-card-desc" data-i18n="cxTool2D">The derivative and the integral, seen on motion: the slope of position is velocity, and the area under velocity is displacement.</span>
+      </span></a></li>
+    </ul>
+    <p class="sec-more"><a href="/resources/" data-i18n="cxToolsAll">All resources <span aria-hidden="true">→</span></a></p>
+  </section>
+
+<!--college:about-->
+
+<!--college:rates-->
+
+  <section class="cp-sec" id="ap" aria-labelledby="ap-h">
+    <h2 id="ap-h" data-i18n="cxApH">Taking AP Calculus or AP Precalculus?</h2>
+    <p class="sec-lede" data-i18n="cxAp">AP Calculus AB covers about the same material as Calculus I, and AP Calculus BC covers Calculus I and II. In 2026, 35% of AP Calculus AB students, 18% in Calculus BC and 18% in AP Precalculus scored below a 3. How your score counts toward college credit depends on the school, so check its AP credit chart.</p>
+    <p class="src-line" data-i18n="cxApSrc">Source: <a href="https://apstudents.collegeboard.org/about-ap-scores/score-distributions" target="_blank" rel="noopener">College Board, 2026 AP score distributions</a></p>
+    <p class="sec-more"><a href="/exams/" data-i18n="cxApLink">See the AP exam dates <span aria-hidden="true">→</span></a></p>
+  </section>
+
+  <section class="cp-sec" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h" data-i18n="faqTitle">Questions</h2>
+    <div class="faq">
+      <details><summary data-i18n="cxQ1">MAC 1147, or MAC 1140 and MAC 1114?</summary><p data-i18n="cxA1">Same material. MAC 1147 covers it in one semester (4 or 5 credits, depending on the school); the two-course route gives algebra and trig a full semester each. Choose MAC 1147 if your algebra is solid and you've seen trig. At FAU, MAC 1147 is the only option; at Broward College it needs a B in College Algebra.</p></details>
+      <details><summary data-i18n="cxQ2">I'm in engineering. Is my calculus different?</summary><p data-i18n="cxA2">It can be. At FIU you may be in Calculus I and II for Engineering (MAC 2281 and MAC 2282), and at UM in MTH 151, Calculus I for Engineers. It's the same calculus with engineering applications; the course finder above shows what each one covers.</p></details>
+      <details><summary data-i18n="cxQ3">Can you help with my online homework?</summary><p data-i18n="cxA3">I'll help you learn to solve problems like the ones you're assigned, step by step, so you can do them yourself. I don't do graded work for students: homework, quizzes or exams.</p></details>
+      <details><summary data-i18n="cxQ4">Can we work in Spanish?</summary><p data-i18n="cxA4">Yes. We can work in Spanish, English or both. I explain in the language that works best for you and practice the exact English wording your exam uses.</p></details>
+      <details><summary data-i18n="cxQ5">Online or in person?</summary><p data-i18n="cxA5">Online from anywhere, or in person in Broward and Miami-Dade.</p></details>
+      <details><summary data-i18n="cxQ6">When should I start?</summary><p data-i18n="cxA6">Before the first exam, ideally in the first weeks of the semester; in Calculus II, before the series unit. If an exam is close, a focused session or a group review for your section still helps.</p></details>
+      <details><summary data-i18n="cxQ7">What about AI?</summary><p data-i18n="cxA7">AI can explain any topic at 2 a.m. It can't take your exam for you. I'll show you how to use it well: to check your reasoning, not replace it.</p></details>
+      <details><summary data-i18n="cxQ8">Is the first session risk-free?</summary><p data-i18n="cxA8">The 20-minute intro call is free. And if your first session isn't worth it, you don't pay (new students, one per family; tell me within 24 hours).</p></details>
+    </div>
+  </section>
+</div>
+
+<section class="pad cp-cta" id="help" aria-labelledby="help-h">
+  <div class="wrap">
+    <h2 id="help-h" data-i18n="cxCtaH">Want help with your calculus course?</h2>
+    <div class="acts">
+      <a class="btn btn-primary" href="/book/" data-i18n="cpCtaBook">Book a free 20-minute intro</a>
+      <a class="wa-link" href="{{cfg:wa}}" target="_blank" rel="noopener" data-loc="college_calculus" data-i18n="cpCtaWa">Or message me on WhatsApp</a>
+    </div>
+  </div>
+</section>
