@@ -1,5 +1,5 @@
 {
-  "revision": 6,
+  "revision": 7,
   "schoolYear": "2026-27",
   "range": {
     "start": "2026-08-01",
@@ -171,85 +171,6 @@
         "eoc-winter",
         "eoc-spring",
         "eoc-summer"
-      ],
-      "breaks": [
-        {
-          "en": [
-            "Fractions inside equations",
-            "Students clear one side and forget the other."
-          ],
-          "es": [
-            "Fracciones dentro de ecuaciones",
-            "Se limpia un lado y se olvida el otro."
-          ],
-          "ex": "½x − 3 = ⅔x + 1"
-        },
-        {
-          "en": [
-            "Slope as a rate of change",
-            "Reading slope from a table or a word problem, not just a formula."
-          ],
-          "es": [
-            "La pendiente como razón de cambio",
-            "Leer la pendiente en una tabla o un problema, no solo con fórmula."
-          ],
-          "ex": "m = Δy / Δx"
-        },
-        {
-          "en": [
-            "Function notation",
-            "f(3) means \"put 3 in,\" not \"f times 3.\""
-          ],
-          "es": [
-            "Notación de funciones",
-            "f(3) significa \"sustituye el 3\", no \"f por 3\"."
-          ],
-          "ex": "f(x) = 2x² − 5,  f(3) = ?"
-        },
-        {
-          "en": [
-            "Factoring quadratics",
-            "Finding the two numbers fast, then using the factors."
-          ],
-          "es": [
-            "Factorizar cuadráticas",
-            "Encontrar los dos números rápido y luego usar los factores."
-          ],
-          "ex": "x² + 5x + 6 = (x + 2)(x + 3)"
-        },
-        {
-          "en": [
-            "Exponent rules",
-            "Multiplying exponents when they should be added, and the reverse."
-          ],
-          "es": [
-            "Leyes de los exponentes",
-            "Multiplicar exponentes cuando se suman, y al revés."
-          ],
-          "ex": "(x³)² = x⁶ ,  x³·x² = x⁵"
-        },
-        {
-          "en": [
-            "Systems of equations",
-            "Choosing substitution or elimination, then finishing the second variable."
-          ],
-          "es": [
-            "Sistemas de ecuaciones",
-            "Elegir sustitución o eliminación y terminar la segunda variable."
-          ],
-          "ex": "y = 2x + 1 ,  3x + y = 11"
-        },
-        {
-          "en": [
-            "Word problems to equations",
-            "Turning the sentence into math is the real skill being tested."
-          ],
-          "es": [
-            "De problemas a ecuaciones",
-            "Pasar la frase a matemáticas es la destreza que de verdad se evalúa."
-          ],
-          "ex": "“…” → 2x + 4"
-        }
       ]
     },
     {
@@ -273,7 +194,7 @@
         "fast",
         "eocpage"
       ],
-      "pageLive": false
+      "pageLive": true
     },
     {
       "id": "fact",
@@ -319,7 +240,7 @@
         "khan",
         "bf"
       ],
-      "pageLive": false
+      "pageLive": true
     },
     {
       "id": "act",
@@ -342,7 +263,7 @@
         "actprep",
         "bf"
       ],
-      "pageLive": false
+      "pageLive": true
     },
     {
       "id": "apmath",
@@ -2025,6 +1946,11 @@
       "revision": 6,
       "date": "2026-12-02",
       "summary": "Data for the Geometry EOC, SAT Math and ACT Math guides (pages not live yet): score targets (Bright Futures classes of 2027 and 2028, Algebra 1 alternative scores), 2026 Geometry EOC results, and College Board/ACT format sources. Includes revision 5 (MDC finals). No other dates changed."
+    },
+    {
+      "revision": 7,
+      "date": "2026-12-03",
+      "summary": "Geometry EOC, SAT Math and ACT Math guides go live (pageLive). Removed the Algebra 1 \"breaks\" list from the data: the guide pages read it from data/exams/guides/alg1.json since the guide template. No dates changed."
     }
   ],
   "notice": {
