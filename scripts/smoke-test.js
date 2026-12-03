@@ -886,8 +886,10 @@ srv.listen(0, async () => {
         assert.ok(!m[1].includes("</"), "</ not escaped");
         assert.deepEqual(JSON.parse(m[1]), bundled);
         const t = visible(h);
-        if (lang === "en") assert.ok(t.includes("Dates checked Nov 19, 2026") || t.includes("Sources, checked Nov 19, 2026"), "checked date");
-        else assert.ok(t.includes("19 de noviembre de 2026"), "checked date");
+        const [ckY, ckM, ckD] = bundled.checked.split("-").map(Number); // the data's "checked" date
+        const ckText = `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][ckM - 1]} ${ckD}, ${ckY}`;
+        if (lang === "en") assert.ok(t.includes(`Dates checked ${ckText}`) || t.includes(`Sources, checked ${ckText}`), "checked date");
+        else assert.ok(t.includes(`${+bundled.checked.slice(8)} de ${["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"][+bundled.checked.slice(5, 7) - 1]} de ${bundled.checked.slice(0, 4)}`), "checked date");
         if (!page.guide) {
           // every date of the year, grouped by month, with type and source link
           const ledger = h.slice(h.indexOf('id="ledger"'), h.indexOf("</section>", h.indexOf('id="ledger"')));
@@ -964,7 +966,61 @@ srv.listen(0, async () => {
       assert.equal(r.headers.get("location"), to);
     });
   }
-  for (const p of ["/exams/foo", "/exams/algebra-1-eoc/foo", "/exams/geometry-eoc/", "/es/examenes/foo", "/examenes/", "/es/exams/"]) {
+  // guides built from data/exams/guides/*.json other than Algebra 1: served, but noindex and out of the sitemap until
+  // their exam has "pageLive": true in the data (no deploy needed to go live)
+  const NEW_GUIDES = JSON.parse(fsx.readFileSync("www/exam-pages.json", "utf8")).filter((g) => g.exam && g.exam !== "alg1");
+  assert.deepEqual(NEW_GUIDES.map((g) => g.exam).sort(), ["act", "geo", "sat"]);
+  app._setExamsToday(() => "2026-12-02");
+  for (const g of NEW_GUIDES) {
+    const G = JSON.parse(fsx.readFileSync(`data/exams/guides/${g.exam}.json`, "utf8"));
+    const live = bundled.exams.find((e) => e.id === g.exam).pageLive;
+    for (const lang of ["en", "es"]) {
+      const p = g[lang];
+      await check(`${p}: guide page (${g.exam}), ${live ? "indexable" : "noindex until pageLive"}, one H1, FAQPage word for word`, async () => {
+        const r = await get(p);
+        const h = await r.text();
+        all[p] = h;
+        assert.equal(r.status, 200);
+        assert.equal(r.headers.get("cache-control"), "private, max-age=600");
+        assert.equal(r.headers.get("x-robots-tag"), live ? null : "noindex");
+        assert.equal(h.includes('<meta name="robots" content="noindex">'), !live);
+        assert.match(h, new RegExp(`<html lang="${lang}">`));
+        assert.match(h, new RegExp(`<body data-exam="${g.exam}">`));
+        assert.ok(!/\{\{[gx]:[\w.-]+\}\}/.test(h), "unfilled token");
+        assert.equal((h.match(/<h1\b/g) || []).length, 1);
+        assert.ok(G.head.title[lang].includes("{{") || decode(h.match(/<title>([^<]*)<\/title>/)[1]) === G.head.title[lang], "title");
+        for (const [hl, u] of [["en", g.en], ["es", g.es], ["x-default", g.en]])
+          assert.ok(h.includes(`<link rel="alternate" hreflang="${hl}" href="https://josediaztutoring.com${u}">`), hl);
+        const blocks = [...h.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+        assert.deepEqual(blocks.map((b) => b["@type"]), ["BreadcrumbList", "FAQPage"]);
+        assert.equal(blocks[0].itemListElement.at(-1).item, `https://josediaztutoring.com${p}`);
+        const faq = blocks[1].mainEntity, text = visible(h);
+        assert.equal(faq.length, G.faq.items[lang].length);
+        assert.equal((h.match(/<details><summary>/g) || []).length, faq.length);
+        for (const q of faq) assert.ok(text.includes(q.name) && text.includes(q.acceptedAnswer.text), q.name);
+        assert.ok(h.includes('<script id="guide-config" type="application/json">'), "guide config");
+      });
+    }
+    for (const p of [g.en.slice(0, -1), g.es.slice(0, -1)]) {
+      await check(`${p} -> 301 ${p}/`, async () => {
+        const r = await get(p);
+        assert.equal(r.status, 301);
+        assert.equal(r.headers.get("location"), `${p}/`);
+      });
+    }
+  }
+  await check("hub: no guide link for guides that aren't live; sitemap leaves them out", async () => {
+    const xml = await (await get("/sitemap.xml")).text();
+    for (const g of NEW_GUIDES) {
+      const live = bundled.exams.find((e) => e.id === g.exam).pageLive;
+      for (const lang of ["en", "es"]) {
+        assert.equal(examHtml[lang === "es" ? "/es/examenes/" : "/exams/"].includes(`href="${g[lang]}"`), live, g[lang]);
+        assert.equal(xml.includes(`<loc>https://josediaztutoring.com${g[lang]}</loc>`), live, g[lang]);
+      }
+    }
+  });
+  app._setExamsToday(() => "2026-11-19");
+  for (const p of ["/exams/foo", "/exams/algebra-1-eoc/foo", "/exams/geometry-eoc/foo", "/exams/algebra-2-eoc/", "/es/examenes/foo", "/examenes/", "/es/exams/"]) {
     await check(`${p} -> 404 html, noindex`, async () => {
       const r = await get(p);
       assert.equal(r.status, 404);
@@ -1022,7 +1078,8 @@ srv.listen(0, async () => {
     }
   });
   await check("exam data: fill works for every day of the school year (EN + ES)", () => {
-    const tpl = ["www/exams.html", "www/es/examenes.html", "www/exams/algebra-1-eoc.html", "www/es/examenes/eoc-algebra-1.html"].map((f) => fsx.readFileSync(f, "utf8"));
+    const tpl = JSON.parse(fsx.readFileSync("www/exam-pages.json", "utf8")).flatMap((g) => [g.files.en, g.files.es]).map((f) => fsx.readFileSync(f, "utf8"));
+    assert.equal(tpl.length, 10);
     const D = examCal.parse(JSON.stringify(bundled));
     for (let d = new Date(Date.UTC(2026, 6, 1)); d <= new Date(Date.UTC(2027, 8, 30)); d.setUTCDate(d.getUTCDate() + 1)) {
       const day = d.toISOString().slice(0, 10);

@@ -1,0 +1,151 @@
+{
+  "$note": "SAT Math guide. Stable page text (EN/ES) for pages/exams/guide.html. Bright Futures scores, class years, the Algebra 1 alternative score and test dates come from the exam data (targets, algebra1Requirement, events) at request time.",
+  "id": "sat",
+  "path": { "en": "/exams/sat/", "es": "/es/examenes/sat/" },
+  "head": {
+    "title": {
+      "en": "SAT Math in Florida: Bright Futures scores, dates and free practice | Jose Diaz Tutoring",
+      "es": "SAT Math en Florida: notas de Bright Futures, fechas y práctica gratis | Jose Diaz Tutoring"
+    },
+    "description": {
+      "en": "SAT Math in Florida: Bright Futures scores ({{x:goal.sat.fas}} and {{x:goal.sat.fms}}), {{x:year}} test dates and registration deadlines, and free official practice.",
+      "es": "SAT Math en Florida: notas de Bright Futures ({{x:goal.sat.fas}} y {{x:goal.sat.fms}}), fechas y plazos de inscripción {{x:year}} y práctica oficial gratis."
+    }
+  },
+  "crumb": { "en": "SAT Math", "es": "SAT Math" },
+  "h1": { "en": "SAT Math", "es": "SAT Math" },
+  "lede": {
+    "en": "The math half of the SAT. In Florida the total score decides Bright Futures, and Math is the half I help with.",
+    "es": "La mitad de matemáticas del SAT. En Florida, la nota total decide Bright Futures, y Math es la mitad con la que yo ayudo."
+  },
+  "hero": {
+    "scale": { "target": "sat", "goal": "fas" },
+    "cap": {
+      "en": "total SAT score for 100% Bright Futures, class of {{x:goalClass.sat.fas}}",
+      "es": "nota total del SAT para el 100% de Bright Futures, clase de {{x:goalClass.sat.fas}}"
+    },
+    "scaleH": { "en": "Where {{x:goal.sat.fas}} sits on the scale", "es": "Dónde queda el {{x:goal.sat.fas}} en la escala" },
+    "foot": {
+      "en": "Total = Reading and Writing + Math. The 75% award needs {{x:goal.sat.fms}}. Both also need a weighted GPA, service hours and core courses.",
+      "es": "Total = Reading and Writing + Math. La beca del 75% pide {{x:goal.sat.fms}}. Las dos piden además promedio ponderado, horas de servicio y cursos básicos."
+    },
+    "note": { "en": "← 100% award", "es": "← beca del 100%" }
+  },
+  "short": {
+    "items": {
+      "en": [
+        "Bright Futures, class of {{x:goalClass.sat.fas}}: <b>{{x:goal.sat.fas}}</b> total for 100% of tuition, {{x:goal.sat.fms}} for 75%. Class of {{x:goalClass.sat.fas-next}}: {{x:goal.sat.fas-next}} and {{x:goal.sat.fms-next}}.",
+        "Next SAT: <b data-nexttest=\"en\">{{x:nexttest}}</b>.",
+        "Bright Futures combines the best Math and the best Reading and Writing from different dates, so a retake can only help the total.",
+        "SAT Math {{x:cut.sat}} also meets the Algebra 1 graduation requirement.",
+        "Math is 44 questions in 70 minutes, in two adaptive modules, with the Desmos calculator built in for every question."
+      ],
+      "es": [
+        "Bright Futures, clase de {{x:goalClass.sat.fas}}: <b>{{x:goal.sat.fas}}</b> en total para el 100% de la matrícula, {{x:goal.sat.fms}} para el 75%. Clase de {{x:goalClass.sat.fas-next}}: {{x:goal.sat.fas-next}} y {{x:goal.sat.fms-next}}.",
+        "Próximo SAT: <b data-nexttest=\"es\">{{x:nexttest}}</b>.",
+        "Bright Futures combina el mejor Math y el mejor Reading and Writing de distintas fechas, así que repetir el examen solo puede subir el total.",
+        "Un {{x:cut.sat}} en SAT Math también cumple el requisito de graduación de Álgebra 1.",
+        "Math son 44 preguntas en 70 minutos, en dos módulos adaptativos, con la calculadora Desmos incluida en todas las preguntas."
+      ]
+    }
+  },
+  "glance": {
+    "rows": {
+      "en": [
+        ["Who takes it", "Mostly juniors and seniors. Each Florida district gives 11th graders one free School Day test (SAT, ACT or CLT)."],
+        ["Math section", "44 questions in 70 minutes: two 35-minute modules"],
+        ["Format", "Digital, in the Bluebook app. The second module is harder or easier depending on how the first one went."],
+        ["Questions", "Mostly multiple choice; some ask you to type the answer"],
+        ["Tools", "Desmos graphing and scientific calculator and a reference sheet built in, or your own approved calculator"],
+        ["What's tested", "Algebra (13–15 questions), Advanced Math (13–15), Problem-Solving and Data Analysis (5–7), Geometry and Trigonometry (5–7)"],
+        ["Score", "Math 200–800. Total 400–1600."]
+      ],
+      "es": [
+        ["Quién lo toma", "Sobre todo estudiantes de 11.º y 12.º. Cada distrito de Florida le da a 11.º grado un examen gratis en horario escolar (SAT, ACT o CLT)."],
+        ["Sección de Math", "44 preguntas en 70 minutos: dos módulos de 35 minutos"],
+        ["Formato", "Digital, en la aplicación Bluebook. El segundo módulo es más difícil o más fácil según cómo salió el primero."],
+        ["Preguntas", "Casi todas de opción múltiple; algunas piden escribir la respuesta"],
+        ["Herramientas", "Calculadora Desmos (gráfica y científica) y hoja de fórmulas en pantalla, o una calculadora propia aprobada"],
+        ["Qué evalúa", "Álgebra (13–15 preguntas), Matemáticas avanzadas (13–15), Resolución de problemas y análisis de datos (5–7), Geometría y trigonometría (5–7)"],
+        ["Nota", "Math de 200 a 800. Total de 400 a 1600."]
+      ]
+    }
+  },
+  "dates": {
+    "mode": "tests",
+    "h": { "en": "{{x:year}} test dates and deadlines", "es": "Fechas y plazos {{x:year}}" },
+    "note": {
+      "en": "Register before the deadline; late registration costs extra. The School Day date is set by your district.",
+      "es": "Inscríbete antes de la fecha límite; la inscripción tardía cuesta más. La fecha del examen en horario escolar la fija el distrito."
+    }
+  },
+  "checker": {
+    "type": "targets",
+    "scales": ["sat", "satmath"],
+    "h": { "en": "Check a score against Florida's targets", "es": "Compara una nota con las metas de Florida" },
+    "p": {
+      "en": "Pick the total or the Math section score. Nothing you type leaves this page.",
+      "es": "Elige la nota total o la de la sección de Math. Nada de lo que escribas sale de esta página."
+    }
+  },
+  "stat": null,
+  "breaks": {
+    "p": {
+      "en": "Common sticking points in the skills this test covers. I check these in the first session.",
+      "es": "Puntos donde los estudiantes suelen trabarse en lo que evalúa este examen. Los reviso en la primera sesión."
+    },
+    "items": [
+      { "en": ["Word problems to linear equations", "Most Algebra questions are short stories. Writing the equation is the real skill."],
+        "es": ["De problemas a ecuaciones lineales", "Casi todas las preguntas de Álgebra son historias cortas. Escribir la ecuación es la destreza de verdad."],
+        "ex": "C = 25 + 0.15m" },
+      { "en": ["Systems with no or infinite solutions", "Spotting parallel or identical lines from the coefficients, without solving."],
+        "es": ["Sistemas sin solución o con infinitas", "Ver por los coeficientes si las rectas son paralelas o la misma, sin resolver."],
+        "ex": "2x + 3y = 6,  4x + 6y = k" },
+      { "en": ["Quadratics in three forms", "Reading the vertex, the zeros or the y-intercept straight from the form it's written in."],
+        "es": ["Cuadráticas en tres formas", "Leer el vértice, los ceros o el corte con el eje y directamente de la forma en que está escrita."],
+        "ex": "y = (x − 3)² − 4" },
+      { "en": ["Exponential or linear?", "A constant percent change is exponential; a constant amount is linear."],
+        "es": ["¿Exponencial o lineal?", "Un cambio de porcentaje constante es exponencial; una cantidad constante es lineal."],
+        "ex": "P = 500(1.04)ᵗ" },
+      { "en": ["Percent change", "The base changes after each step, so percents don't simply add."],
+        "es": ["Cambio porcentual", "La base cambia después de cada paso, así que los porcentajes no se suman sin más."],
+        "ex": "0.8 × 0.9 = 0.72" },
+      { "en": ["Circle equations", "Completing the square to find the center and the radius."],
+        "es": ["Ecuación de la circunferencia", "Completar el cuadrado para hallar el centro y el radio."],
+        "ex": "x² + y² − 6x + 4y = 12 → r = 5" },
+      { "en": ["Using Desmos well", "Graphing to find intersections or check an answer, instead of grinding through algebra every time."],
+        "es": ["Usar bien Desmos", "Graficar para hallar intersecciones o comprobar una respuesta, en vez de hacer todo el álgebra a mano."],
+        "ex": "y = x² − 5x + 6 → x = 2, 3" }
+    ]
+  },
+  "faq": {
+    "h": { "en": "Common questions", "es": "Preguntas frecuentes" },
+    "items": {
+      "en": [
+        ["Which SAT score counts for Bright Futures?", "The total (Reading and Writing + Math). Class of {{x:goalClass.sat.fas}}: {{x:goal.sat.fas}} for Academic Scholars (100% of tuition) and {{x:goal.sat.fms}} for Medallion Scholars (75%). Class of {{x:goalClass.sat.fas-next}}: {{x:goal.sat.fas-next}} and {{x:goal.sat.fms-next}}. Both awards also need a minimum weighted GPA, service hours and the required courses."],
+        ["Can scores from different test dates be combined?", "Yes. Bright Futures uses the best Reading and Writing score and the best Math score, even if they come from different dates. Tests taken through August 31 after graduation count."],
+        ["Does the SAT count for the Algebra 1 requirement?", "Yes. SAT Math {{x:cut.sat}} meets it, and so does PSAT/NMSQT or PSAT 10 Math {{x:cut.psat}}."],
+        ["Is a calculator allowed?", "Yes, on every Math question. Desmos is built into the Bluebook app, and an approved handheld calculator is allowed too. Practice with the one you'll use on test day."],
+        ["SAT or ACT?", "Bright Futures accepts either, but the two can't be mixed. A practice test of each usually shows which one fits better. Then stick with that one."]
+      ],
+      "es": [
+        ["¿Qué nota del SAT cuenta para Bright Futures?", "La total (Reading and Writing + Math). Clase de {{x:goalClass.sat.fas}}: {{x:goal.sat.fas}} para Academic Scholars (100% de la matrícula) y {{x:goal.sat.fms}} para Medallion Scholars (75%). Clase de {{x:goalClass.sat.fas-next}}: {{x:goal.sat.fas-next}} y {{x:goal.sat.fms-next}}. Las dos becas piden además un promedio ponderado mínimo, horas de servicio y los cursos requeridos."],
+        ["¿Se pueden combinar notas de distintas fechas?", "Sí. Bright Futures usa la mejor nota de Reading and Writing y la mejor de Math, aunque sean de fechas distintas. Cuentan los exámenes tomados hasta el 31 de agosto después de graduarse."],
+        ["¿El SAT cuenta para el requisito de Álgebra 1?", "Sí. Un {{x:cut.sat}} en SAT Math lo cumple, y también un {{x:cut.psat}} en PSAT/NMSQT o PSAT 10 Math."],
+        ["¿Se puede usar calculadora?", "Sí, en todas las preguntas de Math. Desmos viene incluida en la aplicación Bluebook, y también se permite una calculadora propia aprobada. Practica con la que vas a usar el día del examen."],
+        ["¿SAT o ACT?", "Bright Futures acepta cualquiera de los dos, pero no se pueden mezclar. Un examen de práctica de cada uno suele mostrar cuál conviene más. Después, quédate con ese."]
+      ]
+    }
+  },
+  "help": {
+    "group": {
+      "en": "<h3>Small-group SAT Math review</h3><p>3 to 5 students, 2 hours, scheduled before a test date. We work the skills above on official-style questions.</p><div class=\"acts\"><a class=\"btn btn-primary\" href=\"/#contact\">Ask about the next group</a></div>",
+      "es": "<h3>Repaso de SAT Math en grupo pequeño</h3><p>De 3 a 5 estudiantes, 2 horas, antes de una fecha de examen. Trabajamos las destrezas de arriba con preguntas al estilo oficial.</p><div class=\"acts\"><a class=\"btn btn-primary\" href=\"/es/#contact\">Pregunta por el próximo grupo</a></div>"
+    },
+    "one": {
+      "en": "<h3>One-on-one</h3><p>A first session to find the skills that cost the most points, then a plan up to test day. Online or in person in Broward and Miami-Dade.</p><div class=\"acts\"><a class=\"btn btn-ghost\" href=\"/book/\">Book a free 20-minute intro</a></div>",
+      "es": "<h3>Clases individuales</h3><p>Una primera sesión para encontrar las destrezas que más puntos cuestan y luego un plan hasta el día del examen. En línea o en persona en Broward y Miami-Dade.</p><div class=\"acts\"><a class=\"btn btn-ghost\" href=\"/es/reservar/\">Agenda una llamada gratis de 20 minutos</a></div>"
+    }
+  },
+  "sources": ["sat-structure", "sat-math", "sat-calc", "sat", "bf", "fdoe-grad", "fdoe-schedule"]
+}

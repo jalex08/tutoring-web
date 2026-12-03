@@ -1,0 +1,149 @@
+{
+  "$note": "Geometry EOC guide. Stable page text (EN/ES) for the generic guide template pages/exams/guide.html; built into the page at build time. Dates, cut scores and pass rates come from the exam data at request time through x-tokens. Changing this file needs a build + deploy.",
+  "id": "geo",
+  "path": { "en": "/exams/geometry-eoc/", "es": "/es/examenes/eoc-geometria/" },
+  "head": {
+    "title": {
+      "en": "Geometry EOC: Level 3 score, dates and how to prepare | Jose Diaz Tutoring",
+      "es": "EOC de Geometría: nota del Nivel 3, fechas y cómo prepararse | Jose Diaz Tutoring"
+    },
+    "description": {
+      "en": "Florida Geometry EOC: Level 3 starts at {{x:cut.geo}}, {{x:year}} testing windows, how it counts toward the grade and Algebra 1, and free official practice.",
+      "es": "EOC de Geometría en Florida: el Nivel 3 empieza en {{x:cut.geo}}, períodos {{x:year}}, cuánto cuenta en la nota y para Álgebra 1, y práctica oficial gratis."
+    }
+  },
+  "crumb": { "en": "Geometry EOC", "es": "EOC de Geometría" },
+  "h1": { "en": "Geometry EOC", "es": "EOC de Geometría" },
+  "lede": {
+    "en": "Florida's end-of-course exam for Geometry. It usually counts for 30% of the course grade, and a Level 3 score also meets the Algebra 1 graduation requirement.",
+    "es": "El examen de fin de curso de Geometría en Florida. Casi siempre vale el 30% de la nota del curso, y un Nivel 3 también cumple el requisito de graduación de Álgebra 1."
+  },
+  "hero": {
+    "scale": { "test": "geo" },
+    "cap": { "en": "the score for Level 3", "es": "la nota del Nivel 3" },
+    "scaleH": { "en": "Where {{x:cut.geo}} sits on the scale", "es": "Dónde queda el {{x:cut.geo}} en la escala" },
+    "foot": {
+      "en": "Levels from FDOE's {{x:year}} EOC fact sheet. Level 3 means on grade level. Algebra 1 passes at {{x:cut.alg1}}.",
+      "es": "Niveles según la hoja informativa del FDOE {{x:year}}. El Nivel 3 significa nivel de grado. Álgebra 1 se aprueba con {{x:cut.alg1}}."
+    },
+    "note": { "en": "← Level 3 starts here", "es": "← aquí empieza el Nivel 3" }
+  },
+  "short": {
+    "items": {
+      "en": [
+        "Level 3 starts at <b>{{x:cut.geo}}</b>. The score usually counts for 30% of the Geometry grade.",
+        "Next chance: <b data-nextwin=\"en\">{{x:nextwin}}</b>. Your school picks the exact day.",
+        "Level 3 or higher also meets the Algebra 1 graduation requirement, and it's needed for the Scholar designation on the diploma.",
+        "It's on the computer and adapts to each answer: 160 minutes, with a built-in scientific calculator and reference sheet. Do the official practice test first."
+      ],
+      "es": [
+        "El Nivel 3 empieza en <b>{{x:cut.geo}}</b>. La nota casi siempre vale el 30% de la nota de Geometría.",
+        "Próxima oportunidad: <b data-nextwin=\"es\">{{x:nextwin}}</b>. La escuela elige el día exacto.",
+        "Un Nivel 3 o más también cumple el requisito de graduación de Álgebra 1, y hace falta para la designación Scholar del diploma.",
+        "Se hace en computadora y se adapta a cada respuesta: 160 minutos, con calculadora científica y hoja de fórmulas incluidas. Haz primero el examen de práctica oficial."
+      ]
+    }
+  },
+  "glance": {
+    "rows": {
+      "en": [
+        ["Who takes it", "Everyone enrolled in Geometry or Geometry Honors, middle schoolers included"],
+        ["Format", "On the computer, computer-adaptive: questions get harder or easier based on answers"],
+        ["Length", "One 160-minute session, break after 80 minutes. Students can keep working up to a normal school day."],
+        ["Tools", "Online scientific calculator and reference sheet built in"],
+        ["Results", "Reported to the school within 24 hours"],
+        ["What it counts for", "Usually 30% of the course grade. Level 3 also meets the Algebra 1 requirement and is needed for the Scholar designation."]
+      ],
+      "es": [
+        ["Quién lo toma", "Todo el que cursa Geometría o Geometría Honors, incluso en middle school"],
+        ["Formato", "En computadora y adaptativo: las preguntas suben o bajan de dificultad según las respuestas"],
+        ["Duración", "Una sesión de 160 minutos con descanso a los 80. Se puede seguir trabajando hasta completar un día escolar normal."],
+        ["Herramientas", "Calculadora científica y hoja de fórmulas en pantalla"],
+        ["Resultados", "Llegan a la escuela en 24 horas"],
+        ["Para qué cuenta", "Casi siempre el 30% de la nota del curso. Un Nivel 3 también cumple el requisito de Álgebra 1 y hace falta para la designación Scholar."]
+      ]
+    }
+  },
+  "dates": {
+    "mode": "windows",
+    "h": { "en": "{{x:year}} testing windows", "es": "Períodos de examen {{x:year}}" },
+    "note": {
+      "en": "Your school picks the day inside each window. Ask the teacher or counselor.",
+      "es": "La escuela elige el día dentro de cada período. Pregúntale al maestro o al consejero."
+    }
+  },
+  "checker": {
+    "type": "levels",
+    "test": "geo",
+    "h": { "en": "Check a Geometry EOC score", "es": "Revisa una nota del EOC de Geometría" },
+    "p": {
+      "en": "See which level a score lands in, and whether it also covers Algebra 1. Nothing you type leaves this page.",
+      "es": "Mira en qué nivel queda una nota y si también cubre Álgebra 1. Nada de lo que escribas sale de esta página."
+    }
+  },
+  "stat": {
+    "key": "geoPassRate2026",
+    "html": {
+      "en": "<div class=\"num\">{{x:stat.geoPassRate2026.grades9to12}}%</div><p>of high schoolers (grades 9–12) who took the Geometry EOC in spring 2026 reached Level 3 or higher. Students who took it in 8th grade or earlier reached it at {{x:stat.geoPassRate2026.grade8AndLower}}%.</p><p class=\"fine-note\">Source: FDOE, 2026 FAST and B.E.S.T. EOC results.</p>",
+      "es": "<div class=\"num\">{{x:stat.geoPassRate2026.grades9to12}}%</div><p>de los estudiantes de high school (9.º a 12.º) que tomaron el EOC de Geometría en la primavera de 2026 llegó al Nivel 3 o más. Los que lo tomaron en 8.º grado o antes llegaron en un {{x:stat.geoPassRate2026.grade8AndLower}}%.</p><p class=\"fine-note\">Fuente: FDOE, resultados 2026 de FAST y EOC B.E.S.T.</p>"
+    }
+  },
+  "breaks": {
+    "p": {
+      "en": "Common sticking points in the skills this test covers. I check these in the first session.",
+      "es": "Puntos donde los estudiantes suelen trabarse en lo que evalúa este examen. Los reviso en la primera sesión."
+    },
+    "items": [
+      { "en": ["Proofs and justifications", "Every step needs a reason: a definition, postulate or theorem, not \"it looks equal.\""],
+        "es": ["Demostraciones y justificaciones", "Cada paso necesita una razón: una definición, un postulado o un teorema, no \"se ve igual\"."],
+        "ex": "∠1 ≅ ∠2 (vert.)" },
+      { "en": ["Rigid motions and congruence", "Naming the translation, reflection or rotation that maps one figure onto the other."],
+        "es": ["Movimientos rígidos y congruencia", "Decir qué traslación, reflexión o rotación lleva una figura sobre la otra."],
+        "ex": "(x, y) → (−y, x)" },
+      { "en": ["Similar triangles", "Matching the corresponding sides before writing the proportion."],
+        "es": ["Triángulos semejantes", "Emparejar los lados correspondientes antes de escribir la proporción."],
+        "ex": "AB / DE = BC / EF" },
+      { "en": ["Right-triangle trigonometry", "Choosing sine, cosine or tangent from the angle you're working from."],
+        "es": ["Trigonometría del triángulo rectángulo", "Elegir seno, coseno o tangente según el ángulo desde el que se trabaja."],
+        "ex": "tan 35° = x / 12" },
+      { "en": ["Angles and arcs in circles", "An inscribed angle is half its arc; a central angle equals its arc."],
+        "es": ["Ángulos y arcos en el círculo", "Un ángulo inscrito mide la mitad de su arco; un ángulo central mide lo mismo que su arco."],
+        "ex": "m∠ABC = ½ · m⌒AC" },
+      { "en": ["Coordinate geometry", "Using slope, distance and midpoint to prove what a shape is, not just to compute."],
+        "es": ["Geometría con coordenadas", "Usar pendiente, distancia y punto medio para probar qué figura es, no solo para calcular."],
+        "ex": "d = √((x₂ − x₁)² + (y₂ − y₁)²)" },
+      { "en": ["Volume of cones and pyramids", "They're one third of the matching cylinder or prism, and the height must be perpendicular."],
+        "es": ["Volumen de conos y pirámides", "Son un tercio del cilindro o prisma correspondiente, y la altura tiene que ser perpendicular."],
+        "ex": "V = ⅓ · πr²h" }
+    ]
+  },
+  "faq": {
+    "items": {
+      "en": [
+        ["Does my child have to pass the Geometry EOC to graduate?", "Not for a standard diploma. The score usually counts for 30% of the Geometry grade, Level 3 is needed for the Scholar designation, and Level 3 also meets the Algebra 1 requirement."],
+        ["My child hasn't passed Algebra 1 yet. Can Geometry help?", "Yes. Level 3 on the Geometry EOC ({{x:cut.geo}} or higher) meets the Algebra 1 graduation requirement. So does SAT Math {{x:cut.sat}} or ACT Math {{x:cut.act}}."],
+        ["Can they retake it?", "Students who need it for graduation purposes, and students in a grade forgiveness program who want to raise the course grade, can retake it. It's offered in the fall, winter, spring and summer windows. Ask the counselor which case applies."],
+        ["Is there a formula sheet?", "Yes. A reference sheet and a scientific calculator are built into the test. Practice with the official reference sheet so test day isn't the first time your child sees it."],
+        ["When will we see the score?", "Results reach the school within 24 hours of finishing the test."]
+      ],
+      "es": [
+        ["¿Hay que aprobar el EOC de Geometría para graduarse?", "No para el diploma estándar. La nota casi siempre vale el 30% de la nota de Geometría, el Nivel 3 hace falta para la designación Scholar, y un Nivel 3 también cumple el requisito de Álgebra 1."],
+        ["¿Y si todavía no aprueba Álgebra 1? ¿Le sirve Geometría?", "Sí. Un Nivel 3 en el EOC de Geometría ({{x:cut.geo}} o más) cumple el requisito de graduación de Álgebra 1. También lo cumplen un {{x:cut.sat}} en SAT Math o un {{x:cut.act}} en ACT Math."],
+        ["¿Puede repetirlo?", "Pueden repetirlo quienes lo necesitan para graduarse y quienes están en un programa de grade forgiveness y quieren subir la nota del curso. Se ofrece en otoño, invierno, primavera y verano. Pregúntale al consejero cuál es su caso."],
+        ["¿Hay hoja de fórmulas?", "Sí. El examen trae una hoja de fórmulas y una calculadora científica en pantalla. Practiquen con la hoja oficial para que no la vea por primera vez el día del examen."],
+        ["¿Cuándo sabremos la nota?", "Los resultados llegan a la escuela en 24 horas."]
+      ]
+    }
+  },
+  "help": {
+    "group": {
+      "en": "<h3>Small-group EOC review</h3><p>3 to 5 students, 2 hours, scheduled right before each testing window. We work the skills above on official-style questions.</p><div class=\"acts\"><a class=\"btn btn-primary\" href=\"/#contact\">Ask about the next group</a></div>",
+      "es": "<h3>Repaso del EOC en grupo pequeño</h3><p>De 3 a 5 estudiantes, 2 horas, justo antes de cada período de examen. Trabajamos las destrezas de arriba con preguntas al estilo oficial.</p><div class=\"acts\"><a class=\"btn btn-primary\" href=\"/es/#contact\">Pregunta por el próximo grupo</a></div>"
+    },
+    "one": {
+      "en": "<h3>One-on-one</h3><p>A first session to find the missing skills, then a plan up to test day. Online or in person in Broward and Miami-Dade.</p><div class=\"acts\"><a class=\"btn btn-ghost\" href=\"/book/\">Book a free 20-minute intro</a></div>",
+      "es": "<h3>Clases individuales</h3><p>Una primera sesión para encontrar lo que falta y luego un plan hasta el día del examen. En línea o en persona en Broward y Miami-Dade.</p><div class=\"acts\"><a class=\"btn btn-ghost\" href=\"/es/reservar/\">Agenda una llamada gratis de 20 minutos</a></div>"
+    }
+  },
+  "sources": ["fdoe-eoc", "fdoe-schedule", "fdoe-grad", "fdoe-results", "flfast"]
+}

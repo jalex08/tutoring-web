@@ -6,11 +6,16 @@
  *   node scripts/check-exams.js data/exams/2026-27.json --links    # also checks every URL (Node 18+)
  *   node scripts/check-exams.js data/exams/2026-27.json --today=2027-06-01
  *
- * Exit code 1 on errors (bad structure, missing translations, unknown ids, broken links).
- * Warnings (dates to confirm, stale checks, year almost over) never fail the build.
+ * Exit code 1 on errors (bad structure, missing translations, unknown ids, broken links, a guide file in
+ * data/exams/guides/ that this data can't fill). Warnings (dates to confirm, stale checks, year almost over) never
+ * fail the build. scripts/set-exams.sh runs it first, so a data change can never break a built guide.
  */
 "use strict";
 const fs = require("fs");
+const path = require("path");
+const examCal = require("../exam-calendar.js");
+const GUIDE_DIR = path.join(__dirname, "../data/exams/guides");
+const GUIDE_TPL = path.join(__dirname, "../pages/exams/guide.html");
 
 const args = process.argv.slice(2);
 const file = args.find((a) => !a.startsWith("--"));
@@ -83,6 +88,21 @@ else warn("no \"notice\" block: the date disclaimer will fall back to the templa
 Object.entries(D.resources || {}).forEach(([k, r]) => { bi(r.label, `resource ${k}`); if (!/^https:\/\//.test(r.url)) err(`resource ${k}: URL must be https`); });
 Object.entries(D.sources || {}).forEach(([k, s]) => { if (!/^https:\/\//.test(s.url)) err(`source ${k}: URL must be https`); });
 
+// score targets and pass rates (same rules as the server: exam-calendar.js)
+examCal.targetsProblems(D).forEach(err);
+examCal.statsProblems(D).forEach(err);
+
+// every guide file, against this data: paths, ids, EN/ES lists, and every {{x:…}} token fillable
+const guideFiles = fs.existsSync(GUIDE_DIR) ? fs.readdirSync(GUIDE_DIR).filter((f) => f.endsWith(".json")).sort() : [];
+const template = fs.existsSync(GUIDE_TPL) ? fs.readFileSync(GUIDE_TPL, "utf8") : null;
+for (const f of guideFiles) {
+  let G;
+  try { G = JSON.parse(fs.readFileSync(path.join(GUIDE_DIR, f), "utf8")); } catch (e) { err(`guides/${f}: not valid JSON (${e.message})`); continue; }
+  if (G.id !== f.replace(/\.json$/, "")) err(`guides/${f}: id "${G.id}" must match the file name`);
+  if (errors.length) continue; // the token check needs a structurally sound data file
+  try { examCal.guideProblems(G, D, template, `guides/${f}`).forEach(err); } catch (e) { err(`guides/${f}: ${e.message}`); }
+}
+
 const bytes = Buffer.byteLength(JSON.stringify(D));
 if (bytes > 60000) err(`minified size ${bytes} bytes: over the 60 KB limit for the site-exams secret`);
 else if (bytes > 50000) warn(`minified size ${bytes} bytes: getting close to the 60 KB limit`);
@@ -115,6 +135,7 @@ async function checkLinks() {
 (async () => {
   if (LINKS) await checkLinks();
   console.log(`\n${file} · school year ${D.schoolYear} · revision ${D.revision} · ${(D.events || []).length} dates · ${(D.exams || []).length} exams · checked ${D.checked}`);
+  console.log(`  minified ${bytes} bytes (${(bytes / 1000).toFixed(1)} KB; warning over 50 KB, error over 60 KB) · ${guideFiles.length} guide file(s) checked`);
   warnings.forEach((w) => console.log("  warning  " + w));
   errors.forEach((e) => console.log("  ERROR    " + e));
   console.log(errors.length ? `\n${errors.length} error(s).` : `\nOK${warnings.length ? ` with ${warnings.length} warning(s)` : ""}.`);

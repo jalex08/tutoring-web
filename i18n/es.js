@@ -504,64 +504,16 @@ module.exports = {
         <p class="promo-cta"><a class="btn btn-primary" href="/es/examenes/eoc-algebra-1/#checker">Revisar una nota</a></p>
       `,
 
-  // Algebra 1 EOC guide: /es/examenes/eoc-algebra-1/
-  egTitle: "EOC de Álgebra 1: nota para aprobar, fechas y cómo prepararse | Jose Diaz Tutoring",
-  egDesc: "EOC de Álgebra 1 en Florida: se aprueba con {{x:cut.alg1}}, períodos {{x:year}}, otras notas que cumplen el requisito y práctica oficial gratis.",
-  egCrumb: "EOC de Álgebra 1",
-  egH1: "EOC de Álgebra 1",
-  egLede: "El examen de fin de curso de Álgebra 1 en Florida. Aprobarlo, o una alternativa aprobada, es parte de obtener el diploma estándar de high school.",
-  egBigCap: "la nota para aprobar",
-  egScaleH: "Dónde queda el {{x:cut.alg1}} en la escala",
-  egScaleFoot: "Niveles según la hoja informativa del FDOE {{x:year}}. El Nivel 3 significa nivel de grado. Geometría se aprueba con {{x:cut.geo}}.",
+  // Exam guides (pages/exams/guide.html): interface text and default headings. The guides' own text (EN + ES) is
+  // in data/exams/guides/<id>.json; a guide file may override the headings.
   egShortH: "En resumen",
-  egShort: `
-      <li>Para aprobar hace falta <b>{{x:cut.alg1}}</b> (Nivel 3). Es requisito de graduación y casi siempre vale el 30% de la nota de Álgebra 1.</li>
-      <li>Próxima oportunidad: <b data-nextwin="es">{{x:nextwin}}</b>. La escuela elige el día exacto.</li>
-      <li>¿Todavía no lo aprueba? Un {{x:cut.sat}} en SAT Math, {{x:cut.act}} en ACT Math, {{x:cut.psat}} en PSAT Math o Nivel 3 en el EOC de Geometría también cumplen el requisito.</li>
-      <li>Se hace en computadora y se adapta a cada respuesta: 160 minutos, con calculadora científica y hoja de fórmulas incluidas. Haz primero el examen de práctica oficial.</li>
-    `,
   egClaudeBtn: "Resumir con Claude",
   egClaudeP: "Abre Claude en otra pestaña con los datos clave de esta página para que preguntes por tu caso. Puede que tengas que iniciar sesión.",
   egGlanceH: "Lo básico",
-  egGlance: `
-        <dt>Quién lo toma</dt><dd>Todo el que cursa Álgebra 1, incluso en middle school</dd>
-        <dt>Formato</dt><dd>En computadora y adaptativo: las preguntas suben o bajan de dificultad según las respuestas</dd>
-        <dt>Duración</dt><dd>Una sesión de 160 minutos con descanso a los 80. Se puede seguir trabajando hasta completar un día escolar normal.</dd>
-        <dt>Herramientas</dt><dd>Calculadora científica y hoja de fórmulas en pantalla</dd>
-        <dt>Resultados</dt><dd>Llegan a la escuela en 24 horas</dd>
-        <dt>Repetirlo</dt><dd>En cada período, hasta aprobarlo</dd>
-      `,
-  egWinH: "Períodos de examen {{x:year}}",
-  egWinNote: "La escuela elige el día dentro de cada período. Pregúntale al maestro o al consejero.",
-  egChkH: "Revisa una nota contra el requisito",
-  egChkP: "Cualquiera de estas notas cumple el requisito de graduación de Álgebra 1. Nada de lo que escribas sale de esta página.",
   egChkTest: "Examen", egChkScore: "Nota", egChkBtn: "Revisar nota",
-  egStat: `
-        <div class="num">{{x:stat.grades9to12}}%</div>
-        <p>de los estudiantes de high school (9.º a 12.º) que tomaron el EOC de Álgebra 1 en la primavera de 2026 lo aprobaron. Los que lo tomaron en 8.º grado o antes lo aprobaron en un {{x:stat.grade8AndLower}}%.</p>
-        <p>En mi experiencia, a quien no aprueba casi siempre le faltan unas pocas destrezas, no el curso entero. Cuando se encuentran, la nota sube.</p>
-        <p class="fine-note">Fuente: FDOE, resultados 2026 de FAST y EOC B.E.S.T.</p>
-      `,
   egBrkH: "Dónde se pierden puntos",
-  egBrkP: "De mis sesiones con estudiantes, no son datos oficiales. Los reviso en la primera sesión.",
   egLinksH: "Práctica oficial gratis",
   egFaqH: "Preguntas de los padres",
-  egFaq: `
-        <details><summary>¿Se puede graduar sin aprobar el EOC?</summary><p>Sí, con una nota aprobada en otro examen: {{x:cut.sat}} en SAT Math, {{x:cut.psat}} en PSAT/NMSQT o PSAT 10 Math, {{x:cut.act}} en ACT Math o PreACT Secure Math, {{x:cut.clt}} en CLT o CLT10 Quantitative Reasoning, o Nivel 3 en el EOC de Geometría.</p></details>
-        <details><summary>¿Cuántas veces puede repetirlo?</summary><p>Las que haga falta. Se ofrece en otoño, invierno, primavera y verano.</p></details>
-        <details><summary>¿Todavía cuenta el PERT?</summary><p>No. No aparece en la lista actual de notas alternativas del FDOE.</p></details>
-        <details><summary>¿Cuándo sabremos la nota?</summary><p>Los resultados llegan a la escuela en 24 horas.</p></details>
-      `,
-  egHelpGroup: `
-        <h3>Repaso del EOC en grupo pequeño</h3>
-        <p>De 3 a 5 estudiantes, 2 horas, justo antes de cada período de examen. Trabajamos las destrezas de arriba con preguntas al estilo oficial.</p>
-        <div class="acts"><a class="btn btn-primary" href="/es/#contact">Pregunta por el próximo grupo</a></div>
-      `,
-  egHelpOne: `
-        <h3>Clases individuales</h3>
-        <p>Una primera sesión para encontrar lo que falta y luego un plan hasta el día del examen. En línea o en persona en Broward y Miami-Dade.</p>
-        <div class="acts"><a class="btn btn-ghost" href="/es/reservar/">Agenda una llamada gratis de 20 minutos</a></div>
-      `,
   egSrcH: "Fuentes, revisadas el",
 
   // --- booking page (/es/reservar/, from pages/book.html) ---

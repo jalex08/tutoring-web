@@ -7,13 +7,13 @@
  * visitors; this script replaces the contents of the containers it finds:
  *   Calendar page:   #audChips #audPanel (grade picker) · #yearsvg (year graph)
  *                    #chips #audNote #ledger (coming up)
- *   Exam guide page: <body data-exam="alg1"> · #examStatus · [data-nextwin]
+ *   Exam guide page: <body data-exam="…"> + <script id="guide-config"> · #examStatus · [data-nextwin] · [data-nexttest]
  *                    #winList · #heroRuler · #chkForm/#chkTest/#chkScore/#chkResult/#chkNote
- *                    #waffle · #brkList · #examLinks · #srcList · #claudeBtn
+ *                    #waffle · #examLinks · #claudeBtn
  *   Both:            [data-checked] · [data-notice=short|title|body|report|checker|claude] (text from D.notice)
  *
  * The server (exam-calendar.js) renders the same containers first, so the page works without
- * JavaScript; #srcList is server-only.
+ * JavaScript; #srcList and #brkList (built from the guide file) are server-only.
  * Language comes from <html lang>. Test a different "today" with ?debug=1&today=YYYY-MM-DD.
  * Analytics: one dataLayer event, select_content, with these content_type values:
  *   exam_grade · exam_filter · exam_calendar_add · exam_resource · score_check · summarize_claude
@@ -317,50 +317,105 @@
   });
 
   /* ---------- exam guide page ---------- */
+  // <script id="guide-config">: the guide's runtime settings (written by build.js from data/exams/guides/<id>.json; the
+  // server's exam-calendar.js reads the same block): hero.scale/note, dates.mode, checker, stat.key, sources.
   var EXAM = document.body.getAttribute("data-exam");
-  function examWins() { var x = examOf(EXAM); return (x && x.windows || []).map(evById).filter(Boolean); }
+  var GC = (function () { var g = document.getElementById("guide-config"); return g ? JSON.parse(g.textContent) : null; })();
+  function examWins() {
+    var x = examOf(EXAM); if (!x) return [];
+    if (x.windows) return x.windows.map(evById).filter(Boolean);
+    return D.events.filter(function (e) { return e.type === "window" && (e.exam === EXAM || (e.also || []).indexOf(EXAM) > -1); }).sort(byDate);
+  }
+  function byDate(x, y) { return P(x.start) - P(y.start) || P(x.end || x.start) - P(y.end || y.start); }
   function nextWin() { return examWins().filter(function (e) { return status(e).state !== "past"; })[0]; }
+  function testById(id) { return D.algebra1Requirement.tests.filter(function (T) { return T.id === id; })[0]; }
+  function scaleById(id) { return ((D.targets || {}).scales || []).filter(function (S) { return S.id === id; })[0]; }
+  function goalScore(g) { return g.req !== undefined ? testById(g.req).cut : g.score; }
+  function goalsOf(S) { return S.goals.map(function (g) { return { g: g, score: goalScore(g) }; }).sort(function (a, b) { return a.score - b.score; }); }
+  function heroScale() {
+    var sc = GC.hero.scale, R;
+    if (sc.test) { var T = testById(sc.test); R = { min: T.min, max: T.max, step: T.step, cut: T.cut, levels: T.levels }; }
+    else { var S = scaleById(sc.target), g = S.goals.filter(function (x) { return x.id === sc.goal; })[0]; R = { min: S.min, max: S.max, step: S.step, cut: goalScore(g), wide: true }; }
+    R.note = GC.hero.note ? nm(GC.hero.note) : t("passHere");
+    return R;
+  }
+  // tests ("dates.mode": "tests"): registration deadlines, and the next test you can still register for
+  function deadlines(te) {
+    return { reg: D.events.filter(function (e) { return e.for === te.id && e.type === "reg"; })[0], late: D.events.filter(function (e) { return e.for === te.id && e.type === "late"; })[0] };
+  }
+  function openDeadline(te) {
+    var d = deadlines(te);
+    if (d.reg && status(d.reg).state !== "past") return { ev: d.reg, key: "regBy" };
+    if (d.late && status(d.late).state !== "past") return { ev: d.late, key: "lateBy" };
+    return null;
+  }
+  function nextTest(id) {
+    var tests = upcoming().filter(function (e) { return (e.exam === id || (e.also || []).indexOf(id) > -1) && e.type === "test"; });
+    for (var i = 0; i < tests.length; i++) { var dl = openDeadline(tests[i]), d = deadlines(tests[i]); if (dl || (!d.reg && !d.late)) return { te: tests[i], dl: dl }; }
+    return null;
+  }
+  function nextTestItem(id, label) {
+    var n = nextTest(id); if (!n) return "";
+    return "<li><b>" + esc(label(n.te)) + "</b>" + (n.dl ? "<span>" + esc(t(n.dl.key, { d: md(P(n.dl.ev.start)) })) + "</span>" : "") + '<span class="hand">' + esc(status(n.te).text) + "</span></li>";
+  }
+  function liClass(s) { return s.state === "past" ? "past" : (s.state === "open" ? "now" : ""); }
   function renderExam() {
-    if (!EXAM) return;
-    var w = nextWin(), st = $("examStatus");
+    if (!EXAM || !GC) return;
+    var tests = GC.dates.mode === "tests", st = $("examStatus");
+    var w = tests ? null : nextWin();
     if (st) {
-      if (!w) st.innerHTML = esc(t("stNone", { y: nextYear() }));
+      if (tests) {
+        var n = nextTest(EXAM);
+        st.innerHTML = n ? esc(t("stNextTest", { e: nm(examOf(EXAM).name), d: md(P(n.te.start)) + (n.dl ? " · " + t(n.dl.key, { d: md(P(n.dl.ev.start)) }) : "") })) + ' <span class="hand">' + esc(status(n.te).text) + "</span>" : esc(t("noNext"));
+      } else if (!w) st.innerHTML = esc(t("stNone", { y: nextYear() }));
       else {
         var s = status(w);
         st.innerHTML = (s.state === "open" ? esc(nm(w.short) + " · " + range(w)) : esc(t("stNext", { r: nm(w.short) + ", " + range(w) }))) + ' <span class="hand">' + esc(s.text) + "</span>";
       }
     }
     var nw = document.querySelector("[data-nextwin]");
-    if (nw) nw.textContent = w ? t("nextWinText", { w: nm(w.short).toLowerCase(), r: LANG === "es" ? delAl(w) : range(w) }) : t("nextWinNone", { y: nextYear() });
+    if (nw) { var w2 = nextWin(); nw.textContent = w2 ? t("nextWinText", { w: nm(w2.short).toLowerCase(), r: LANG === "es" ? delAl(w2) : range(w2) }) : t("nextWinNone", { y: nextYear() }); }
+    [].forEach.call(document.querySelectorAll("[data-nexttest]"), function (b) {
+      var n = nextTest(EXAM), day = function (e) { return LANG === "es" ? dm(P(e.start)) : md(P(e.start)); };
+      b.textContent = !n ? t("noNext") : (n.dl ? t("nextTest", { d: day(n.te), r: t(n.dl.key, { d: day(n.dl.ev) }) }) : day(n.te));
+    });
     var ol = $("winList");
     if (ol) {
       ol.innerHTML = "";
-      examWins().forEach(function (e) {
-        var s = status(e), li = document.createElement("li");
-        li.className = s.state === "past" ? "past" : (s.state === "open" ? "now" : "");
-        li.innerHTML = '<div class="w-name">' + esc(nm(e.short)) + '<span class="hand">' + esc(s.state === "past" ? t("done") : s.text) + '</span></div><div class="w-when">' + esc(range(e)) + ", " + P(e.start).getFullYear() + "</div>" + (e.verify ? '<p class="verify">' + ICON_WARN + esc(t("verify")) + "</p>" : "");
-        ol.appendChild(li);
-      });
+      if (tests) {
+        D.events.filter(function (e) { return (e.exam === EXAM || (e.also || []).indexOf(EXAM) > -1) && e.type !== "reg" && e.type !== "late"; }).sort(byDate).forEach(function (e) {
+          var s = status(e), li = document.createElement("li"), dl = "";
+          li.className = liClass(s);
+          if (s.state !== "past") {
+            var d = deadlines(e), open = [[d.reg, "regByCap"], [d.late, "lateByCap"]].filter(function (p) { return p[0] && status(p[0]).state !== "past"; });
+            if (open.length) dl = open.map(function (p) { return '<div class="w-when">' + esc(t(p[1], { d: md(P(p[0].start)) })) + "</div>"; }).join("");
+            else if (d.reg || d.late) dl = '<div class="w-when">' + esc(t("regClosed")) + "</div>";
+          }
+          li.innerHTML = '<div class="w-name">' + esc(range(e)) + ", " + P(e.start).getFullYear() + '<span class="hand">' + esc(s.state === "past" ? t("done") : s.text) + "</span></div>" +
+            '<div class="w-when">' + esc(nm(e.label)) + "</div>" + dl + (e.note && s.state !== "past" ? '<div class="w-when">' + esc(nm(e.note)) + "</div>" : "") +
+            (e.verify ? '<p class="verify">' + ICON_WARN + esc(t("verify")) + "</p>" : "");
+          ol.appendChild(li);
+        });
+      } else {
+        examWins().forEach(function (e) {
+          var s = status(e), li = document.createElement("li");
+          li.className = liClass(s);
+          li.innerHTML = '<div class="w-name">' + esc(nm(e.short)) + '<span class="hand">' + esc(s.state === "past" ? t("done") : s.text) + '</span></div><div class="w-when">' + esc(range(e)) + ", " + P(e.start).getFullYear() + "</div>" + (e.verify ? '<p class="verify">' + ICON_WARN + esc(t("verify")) + "</p>" : "");
+          ol.appendChild(li);
+        });
+      }
     }
-    var hr = $("heroRuler"); if (hr) drawRuler(hr, testById(EXAM) || D.algebra1Requirement.tests[0], null, true);
+    var hr = $("heroRuler"); if (hr) drawRuler(hr, heroScale(), null, true);
     renderChecker();
-    var bl = $("brkList"), x = examOf(EXAM);
-    if (bl && x.breaks) {
-      bl.innerHTML = "";
-      x.breaks.forEach(function (b, i) {
-        var r = document.createElement("div"); r.className = "brk";
-        r.innerHTML = '<span class="n">' + (i + 1) + '</span><div><p class="skill">' + esc(b[LANG][0]) + '</p><p class="why">' + esc(b[LANG][1]) + '</p></div><span class="ex">' + esc(b.ex) + "</span>";
-        bl.appendChild(r);
-      });
-    }
+    var x = examOf(EXAM);
     var wf = $("waffle");
-    if (wf && !wf.childNodes.length) { var pr = D.stats.alg1PassRate2026.grades9to12; for (var i = 0; i < 100; i++) { var c = document.createElement("i"); if (i < pr) c.className = "on"; wf.appendChild(c); } wf.setAttribute("aria-label", t("waffle", { n: pr })); }
+    if (wf && GC.stat && !wf.childNodes.length) { var pr = D.stats[GC.stat.key].grades9to12; for (var i = 0; i < 100; i++) { var c = document.createElement("i"); if (i < pr) c.className = "on"; wf.appendChild(c); } wf.setAttribute("aria-label", t("waffle", { n: pr })); }
     var ll = $("examLinks");
     if (ll && x.resources) ll.innerHTML = x.resources.map(function (k) { var r = D.resources[k]; return '<a href="' + esc(r.url) + '" target="_blank" rel="noopener" data-res="' + k + '"><span>' + esc(nm(r.label)) + "<br><small>" + esc(r.by) + '</small></span><span aria-hidden="true">↗</span></a>'; }).join("");
     claudeLink();
   }
-  function testById(id) { return D.algebra1Requirement.tests.filter(function (T) { return T.id === id; })[0]; }
-  function drawRuler(svg, T, score, hero) {
+  /** T = { min, max, step, cut, levels?, note? }; `label`: the text under the line in the checker (default "{c} passes"). */
+  function drawRuler(svg, T, score, hero, label) {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     var compact = svg.getBoundingClientRect().width < 470;
     var W = compact ? 320 : 640, x0 = compact ? 12 : 24, x1 = W - (compact ? 12 : 24), y = hero ? 58 : 52, h = compact ? 30 : 26, fs = compact ? 13.5 : 12.5;
@@ -380,20 +435,28 @@
     }
     for (var v = Math.ceil(T.min / step) * step; v <= T.max; v += step) {
       var xx = X(v); g.appendChild(el("line", { x1: xx, y1: y + h, x2: xx, y2: y + h + 7, stroke: "#55605E" }));
-      if (Math.abs(v - T.cut) > (T.max - T.min) * 0.04) g.appendChild(el("text", { x: xx, y: y + h + 22, "text-anchor": "middle", "font-size": fs, fill: "#55605E" }, v));
+      // no tick label under the cut's box (target scales: a wider gap, their ticks are sparse and the numbers long)
+      var ends = T.wide && [T.min, T.max].some(function (e) { return e % step && v !== e && Math.abs(v - e) < (T.max - T.min) * 0.06; }); // the end labels (1, 36) win
+      if (!ends && Math.abs(v - T.cut) > (T.max - T.min) * (T.wide ? (compact ? 0.135 : 0.07) : 0.04)) g.appendChild(el("text", { x: xx, y: y + h + 22, "text-anchor": v === T.min ? "start" : v === T.max ? "end" : "middle", "font-size": fs, fill: "#55605E" }, v)); // end labels stay inside
     }
     [T.min, T.max].forEach(function (v) { if (v % step) g.appendChild(el("text", { x: X(v), y: y + h + 22, "text-anchor": v === T.min ? "start" : "end", "font-size": fs, fill: "#55605E" }, v)); });
     var cx = X(T.cut);
     if (hero) {
+      var note = T.note || t("passHere");
       g.appendChild(el("rect", { x: cx - 24, y: y + h + 8, width: 48, height: 22, rx: 4, fill: "#232A2A" }));
       g.appendChild(el("line", { x1: cx, y1: y - 16, x2: cx, y2: y + h + 8, stroke: "#232A2A", "stroke-width": 2.5 }));
       g.appendChild(el("text", { x: cx, y: y + h + 24, "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: "#fff" }, T.cut));
       // the note starts at the line and must end inside the card: shrink it on narrow cards
-      var nfs = Math.min(compact ? 17 : 18, (W - cx - 14) / (t("passHere").length * 0.52));
-      g.appendChild(el("text", { x: cx + 8, y: y - 22, "font-family": "Kalam, cursive", "font-size": Math.round(nfs * 10) / 10, "font-weight": 700, fill: "#1C4C9E" }, t("passHere")));
+      var nfs = Math.min(compact ? 17 : 18, (W - cx - 14) / (note.length * 0.52));
+      // target scales: a line near the right end gets its note on the left ("← 100% award" -> "100% award →")
+      if (T.wide && nfs < 14 && /^← /.test(note)) {
+        note = note.slice(2) + " →";
+        nfs = Math.min(compact ? 17 : 18, (cx - 14) / (note.length * 0.52));
+        g.appendChild(el("text", { x: cx - 8, y: y - 22, "text-anchor": "end", "font-family": "Kalam, cursive", "font-size": Math.round(nfs * 10) / 10, "font-weight": 700, fill: "#1C4C9E" }, note));
+      } else g.appendChild(el("text", { x: cx + 8, y: y - 22, "font-family": "Kalam, cursive", "font-size": Math.round(nfs * 10) / 10, "font-weight": 700, fill: "#1C4C9E" }, note));
     } else {
       g.appendChild(el("line", { x1: cx, y1: y - 12, x2: cx, y2: y + h + 8, stroke: "#1C4C9E", "stroke-width": 2.5, "stroke-dasharray": "5 3" }));
-      g.appendChild(el("text", { x: cx, y: y + h + 24, "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: "#1C4C9E" }, t("passes", { c: T.cut })));
+      g.appendChild(el("text", { x: cx, y: y + h + 24, "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: "#1C4C9E" }, label != null ? label : t("passes", { c: T.cut })));
     }
     if (score != null) {
       var sx = X(Math.max(T.min, Math.min(T.max, score)));
@@ -402,47 +465,73 @@
       g.appendChild(el("text", { x: sx, y: y - 20, "text-anchor": "middle", "font-family": "Kalam, cursive", "font-size": 17, "font-weight": 700, fill: "#232A2A" }, t("yourScore") + ": " + score));
     }
   }
-  function renderChecker() {
-    var sel = $("chkTest"); if (!sel) return;
-    var cur = sel.value; sel.innerHTML = "";
-    D.algebra1Requirement.tests.forEach(function (T) { var o = document.createElement("option"); o.value = T.id; o.textContent = nm(T) + " (" + T.min + "–" + T.max + ")"; sel.appendChild(o); });
-    if (cur) sel.value = cur;
-    var T = testById(sel.value), i = $("chkScore"); i.min = T.min; i.max = T.max; i.placeholder = T.min + "–" + T.max;
-    var note = $("chkNote"); if (note) note.textContent = nm(D.algebra1Requirement.note);
+  /** The checker's scale for the current choice: { id, min, max, step, name, T? (a test), S? (a targets scale) }. */
+  function chkScale() {
+    var type = GC.checker.type, sel = $("chkTest");
+    if (type === "levels") { var L = testById(GC.checker.test); return { id: L.id, min: L.min, max: L.max, T: L, name: nm(L) }; }
+    if (type === "targets") { var S = scaleById(sel.value); return { id: S.id, min: S.min, max: S.max, S: S, name: nm(S) }; }
+    var T = testById(sel.value); return { id: T.id, min: T.min, max: T.max, T: T, name: nm(T) };
   }
+  function setRange() { var c = chkScale(), i = $("chkScore"); i.min = c.min; i.max = c.max; i.placeholder = c.min + "–" + c.max; }
+  function renderChecker() {
+    if (!$("chkForm") || !GC) return;
+    var sel = $("chkTest"), type = GC.checker.type;
+    if (sel) {
+      var cur = sel.value; sel.innerHTML = "";
+      if (type === "targets") GC.checker.scales.forEach(function (id) { var S = scaleById(id), o = document.createElement("option"); o.value = S.id; o.textContent = nm(S) + " (" + S.min + "–" + S.max + ")"; sel.appendChild(o); });
+      else D.algebra1Requirement.tests.forEach(function (T) { var o = document.createElement("option"); o.value = T.id; o.textContent = nm(T) + " (" + T.min + "–" + T.max + ")"; sel.appendChild(o); });
+      if (cur) sel.value = cur;
+    }
+    setRange();
+    var note = $("chkNote"); if (note) note.textContent = nm(type === "targets" && D.targets && D.targets.note ? D.targets.note : D.algebra1Requirement.note);
+  }
+  var ICON_OK = '<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#1C4C9E"/><path d="M7.5 13.4l3.6 3.6 7.6-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ICON_NO = '<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="#1C4C9E" stroke-width="2"/><path d="M8 13h10" stroke="#1C4C9E" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  function verdict(ok, text) { return '<p class="verdict' + (ok ? "" : " no") + '">' + (ok ? ICON_OK : ICON_NO) + "<span>" + esc(text) + "</span></p>"; }
+  function nextsHTML(items) { return items.length ? '<h3 class="nexts-h">' + esc(t("nextTitle")) + '</h3><ul class="nexts">' + items.join("") + "</ul>" : ""; }
+  function winItem(label) { var w = nextWin(); return w ? "<li><b>" + esc(label) + "</b><span>" + esc(nm(w.short) + ", " + range(w)) + '</span><span class="hand">' + esc(status(w).text) + "</span></li>" : ""; }
   function runCheck(silent) {
-    var T = testById($("chkTest").value), raw = $("chkScore").value, box = $("chkResult"), sc = parseFloat(raw);
-    if (raw === "" || isNaN(sc) || sc < T.min || sc > T.max) { box.className = "result on"; box.innerHTML = '<p class="verdict no">' + esc(t("outRange", { a: T.min, b: T.max })) + "</p>"; return; }
-    var ok = sc >= T.cut, gap = T.cut - sc;
-    var html = '<p class="verdict' + (ok ? "" : " no") + '">' + (ok
-      ? '<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#1C4C9E"/><path d="M7.5 13.4l3.6 3.6 7.6-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-      : '<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="#1C4C9E" stroke-width="2"/><path d="M8 13h10" stroke="#1C4C9E" stroke-width="2.4" stroke-linecap="round"/></svg>') +
-      "<span>" + esc(ok ? t("met") : t("notMet", { n: gap, u: gap === 1 ? t("point") : t("points"), c: T.cut })) + "</span></p>" +
-      '<svg class="ruler2" id="chkRuler" role="img" aria-label="' + esc(nm(T)) + '"></svg>';
-    if (ok) html += '<p class="fine-note">' + esc(t("metFine")) + "</p>";
-    else {
-      var items = [], w = nextWin();
-      if (w) items.push("<li><b>" + esc(t("nEoc")) + "</b><span>" + esc(nm(w.short) + ", " + range(w)) + '</span><span class="hand">' + esc(status(w).text) + "</span></li>");
-      ["sat", "act"].forEach(function (k) {
-        var tests = upcoming().filter(function (e) { return e.exam === k && e.type === "test"; });
-        for (var i = 0; i < tests.length; i++) {
-          var te = tests[i];
-          var reg = D.events.filter(function (e) { return e.for === te.id && e.type === "reg"; })[0];
-          var late = D.events.filter(function (e) { return e.for === te.id && e.type === "late"; })[0];
-          var dl = reg && status(reg).state !== "past" ? t("regBy", { d: md(P(reg.start)) }) : (late && status(late).state !== "past" ? t("lateBy", { d: md(P(late.start)) }) : null);
-          if (dl || (!reg && !late)) { items.push("<li><b>" + esc(t(k === "sat" ? "nSat" : "nAct", { d: md(P(te.start)) })) + "</b>" + (dl ? "<span>" + esc(dl) + "</span>" : "") + '<span class="hand">' + esc(status(te).text) + "</span></li>"); break; }
-        }
-      });
-      if (items.length) html += '<h3 class="nexts-h">' + esc(t("nextTitle")) + '</h3><ul class="nexts">' + items.join("") + "</ul>";
+    var C = chkScale(), raw = $("chkScore").value, box = $("chkResult"), sc = parseFloat(raw), type = GC.checker.type, html, ruler;
+    if (raw === "" || isNaN(sc) || sc < C.min || sc > C.max) { box.className = "result on"; box.innerHTML = '<p class="verdict no">' + esc(t("outRange", { a: C.min, b: C.max })) + "</p>"; return; }
+    var rulerSvg = '<svg class="ruler2" id="chkRuler" role="img" aria-label="' + esc(C.name) + '"></svg>';
+    if (type === "targets") {
+      // one line per goal, lowest first; the ruler marks the lowest goal not met (or the highest, when all are)
+      var gs = goalsOf(C.S), unmet = gs.filter(function (x) { return sc < x.score; });
+      html = gs.map(function (x) {
+        var gap = x.score - sc;
+        return verdict(gap <= 0, gap <= 0 ? t("goalMet", { g: nm(x.g) }) : t(gap === 1 ? "goalShort1" : "goalShort", { n: gap, g: nm(x.g), c: x.score }));
+      }).join("") + rulerSvg;
+      var mark = unmet.length ? unmet[0] : gs[gs.length - 1];
+      ruler = { T: { min: C.S.min, max: C.S.max, step: C.S.step, cut: mark.score, wide: true }, label: String(mark.score) };
+      if (unmet.length) html += nextsHTML([nextTestItem(EXAM, function (te) { return t("nTest", { e: nm(examOf(EXAM).name), d: md(P(te.start)) }); })].filter(Boolean));
+      else html += '<p class="fine-note">' + esc(t("metFine")) + "</p>";
+    } else if (type === "levels") {
+      var T = C.T, lv = 0;
+      T.levels.forEach(function (l, i) { if (sc >= l[0]) lv = i + 1; });
+      var ok = sc >= T.cut, gap = T.cut - sc;
+      html = verdict(ok, t("lvlIs", { n: lv }) + " " + (ok ? t("lvlMet") : t(gap === 1 ? "lvlShort1" : "lvlShort", { n: gap, c: T.cut }))) + rulerSvg;
+      ruler = { T: T, label: String(T.cut) };
+      html += ok ? '<p class="fine-note">' + esc(t("metFine")) + "</p>" : nextsHTML([winItem(nm(examOf(EXAM).name))].filter(Boolean));
+    } else {
+      var T2 = C.T, ok2 = sc >= T2.cut, gap2 = T2.cut - sc;
+      html = verdict(ok2, ok2 ? t("met") : t("notMet", { n: gap2, u: gap2 === 1 ? t("point") : t("points"), c: T2.cut })) + rulerSvg;
+      ruler = { T: T2 };
+      if (ok2) html += '<p class="fine-note">' + esc(t("metFine")) + "</p>";
+      else {
+        var items = [winItem(t("nEoc"))].filter(Boolean);
+        items = items.concat([nextTestItem("sat", function (te) { return t("nSat", { d: md(P(te.start)) }); }), nextTestItem("act", function (te) { return t("nAct", { d: md(P(te.start)) }); })].filter(Boolean));
+        html += nextsHTML(items);
+      }
     }
     box.className = "result on"; box.innerHTML = html;
-    drawRuler($("chkRuler"), T, sc, false);
-    if (!silent) track("score_check", T.id);
+    drawRuler($("chkRuler"), ruler.T, sc, false, ruler.label);
+    if (!silent) track("score_check", C.id);
   }
   var form = $("chkForm");
-  if (form) {
+  if (form && GC) {
     form.addEventListener("submit", function (e) { e.preventDefault(); runCheck(); });
-    $("chkTest").addEventListener("change", function () { var T = testById(this.value), i = $("chkScore"); i.min = T.min; i.max = T.max; i.placeholder = T.min + "–" + T.max; if ($("chkResult").classList.contains("on")) runCheck(true); }); // only an explicit check is counted
+    var selT = $("chkTest");
+    if (selT) selT.addEventListener("change", function () { setRange(); if ($("chkResult").classList.contains("on")) runCheck(true); }); // only an explicit check is counted
   }
 
   /* ---------- Summarize with Claude (prefilled claude.ai link; nothing is sent from this site) ---------- */
@@ -462,6 +551,6 @@
   var rz;
   window.addEventListener("resize", function () {
     clearTimeout(rz);
-    rz = setTimeout(function () { drawYear(false); var hr = $("heroRuler"); if (hr) drawRuler(hr, testById(EXAM) || D.algebra1Requirement.tests[0], null, true); if ($("chkRuler")) runCheck(true); }, 150);
+    rz = setTimeout(function () { drawYear(false); var hr = $("heroRuler"); if (hr && GC) drawRuler(hr, heroScale(), null, true); if ($("chkRuler")) runCheck(true); }, 150);
   });
 })();

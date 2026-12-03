@@ -1,11 +1,11 @@
 {
-  "revision": 4,
+  "revision": 6,
   "schoolYear": "2026-27",
   "range": {
     "start": "2026-08-01",
     "end": "2027-07-31"
   },
-  "checked": "2026-11-19",
+  "checked": "2026-12-01",
   "nextYear": {
     "label": "2027-28",
     "note": {
@@ -93,6 +93,26 @@
     "aamc-cp": {
       "label": "AAMC: Chemical and Physical Foundations of Biological Systems section overview",
       "url": "https://students-residents.aamc.org/whats-mcat-exam/chemical-and-physical-foundations-biological-systems-section-overview"
+    },
+    "sat-structure": {
+      "label": "College Board: SAT structure (Math section: 44 questions, two 35-minute modules)",
+      "url": "https://satsuite.collegeboard.org/sat/whats-on-the-test/structure"
+    },
+    "sat-math": {
+      "label": "College Board: The SAT Math section, overview and question counts by domain",
+      "url": "https://satsuite.collegeboard.org/digital/whats-on-the-test/math/overview"
+    },
+    "sat-calc": {
+      "label": "College Board: SAT calculator policy (Desmos in Bluebook or an approved handheld)",
+      "url": "https://satsuite.collegeboard.org/digital/whats-on-the-test/math/calculator-use"
+    },
+    "act-enhanced": {
+      "label": "ACT: information for examinees, enhanced ACT (sections, questions and minutes)",
+      "url": "https://www.act.org/content/act/en/products-and-services/state-and-district-solutions/act-info-for-examinees.html"
+    },
+    "act-faq": {
+      "label": "ACT: enhanced ACT K-12 FAQs (composite, optional science, math reporting categories)",
+      "url": "https://www.act.org/content/act/en/products-and-services/the-act-educator/the-act-test/enhancements-k12/faqs/"
     }
   },
   "lanes": [
@@ -427,7 +447,7 @@
       "start": "2026-09-08",
       "end": "2026-10-02",
       "src": "fdoe-schedule",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "Algebra 1 and Geometry EOC, fall window",
         "es": "EOC de Álgebra 1 y Geometría, período de otoño"
@@ -447,7 +467,7 @@
       "start": "2026-11-30",
       "end": "2026-12-18",
       "src": "fdoe-schedule",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "Algebra 1 and Geometry EOC, winter window",
         "es": "EOC de Álgebra 1 y Geometría, período de invierno"
@@ -468,7 +488,7 @@
       "start": "2026-11-30",
       "end": "2026-12-18",
       "src": "fdoe-schedule",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "FACT College Algebra, winter window",
         "es": "FACT College Algebra, período de invierno"
@@ -488,7 +508,7 @@
       "start": "2027-05-03",
       "end": "2027-05-28",
       "src": "fdoe-schedule",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "verify": true,
       "label": {
         "en": "Algebra 1 and Geometry EOC, spring window",
@@ -533,7 +553,7 @@
       "type": "test",
       "start": "2026-10-03",
       "src": "sat",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "SAT",
         "es": "SAT"
@@ -545,7 +565,7 @@
       "type": "test",
       "start": "2026-11-07",
       "src": "sat",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "SAT",
         "es": "SAT"
@@ -558,7 +578,7 @@
       "type": "reg",
       "start": "2026-11-20",
       "src": "sat",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "Register for the Dec 5 SAT",
         "es": "Inscríbete para el SAT del 5 de diciembre"
@@ -571,7 +591,7 @@
       "type": "late",
       "start": "2026-11-24",
       "src": "sat",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "Last day to register late for the Dec 5 SAT",
         "es": "Último día de inscripción tardía para el SAT del 5 de diciembre"
@@ -583,7 +603,7 @@
       "type": "test",
       "start": "2026-12-05",
       "src": "sat",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "SAT",
         "es": "SAT"
@@ -596,7 +616,7 @@
       "type": "reg",
       "start": "2027-02-19",
       "src": "sat",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "Register for the Mar 6 SAT",
         "es": "Inscríbete para el SAT del 6 de marzo"
@@ -609,7 +629,7 @@
       "type": "late",
       "start": "2027-02-23",
       "src": "sat",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "Last day to register late for the Mar 6 SAT",
         "es": "Último día de inscripción tardía para el SAT del 6 de marzo"
@@ -621,7 +641,7 @@
       "type": "test",
       "start": "2027-03-06",
       "src": "sat",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "SAT",
         "es": "SAT"
@@ -634,7 +654,7 @@
       "start": "2027-03-01",
       "end": "2027-04-30",
       "src": "sat",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "SAT School Day (11th grade, if your district chose the SAT)",
         "es": "SAT School Day (11.º grado, si tu distrito eligió el SAT)"
@@ -651,7 +671,7 @@
       "type": "reg",
       "start": "2027-04-16",
       "src": "sat",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "Register for the May 1 SAT",
         "es": "Inscríbete para el SAT del 1 de mayo"
@@ -664,7 +684,7 @@
       "type": "late",
       "start": "2027-04-20",
       "src": "sat",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "Last day to register late for the May 1 SAT",
         "es": "Último día de inscripción tardía para el SAT del 1 de mayo"
@@ -676,7 +696,7 @@
       "type": "test",
       "start": "2027-05-01",
       "src": "sat",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "SAT",
         "es": "SAT"
@@ -689,7 +709,7 @@
       "type": "reg",
       "start": "2027-05-21",
       "src": "sat",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "Register for the Jun 5 SAT",
         "es": "Inscríbete para el SAT del 5 de junio"
@@ -702,7 +722,7 @@
       "type": "late",
       "start": "2027-05-25",
       "src": "sat",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "Last day to register late for the Jun 5 SAT",
         "es": "Último día de inscripción tardía para el SAT del 5 de junio"
@@ -714,7 +734,7 @@
       "type": "test",
       "start": "2027-06-05",
       "src": "sat",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "SAT",
         "es": "SAT"
@@ -727,7 +747,7 @@
       "type": "late",
       "start": "2026-11-29",
       "src": "act",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "Last day to register late for the Dec 12 ACT",
         "es": "Último día de inscripción tardía para el ACT del 12 de diciembre"
@@ -739,7 +759,7 @@
       "type": "test",
       "start": "2026-12-12",
       "src": "act",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "ACT",
         "es": "ACT"
@@ -752,7 +772,7 @@
       "type": "reg",
       "start": "2027-01-22",
       "src": "act",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "Register for the Feb 27 ACT",
         "es": "Inscríbete para el ACT del 27 de febrero"
@@ -765,7 +785,7 @@
       "type": "late",
       "start": "2027-02-09",
       "src": "act",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "Last day to register late for the Feb 27 ACT",
         "es": "Último día de inscripción tardía para el ACT del 27 de febrero"
@@ -777,7 +797,7 @@
       "type": "test",
       "start": "2027-02-27",
       "src": "act",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "ACT",
         "es": "ACT"
@@ -790,7 +810,7 @@
       "start": "2027-02-01",
       "end": "2027-04-30",
       "src": "fdoe-schedule",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "ACT or CLT School Day (11th grade, if your district chose it)",
         "es": "ACT o CLT School Day (11.º grado, si tu distrito lo eligió)"
@@ -807,7 +827,7 @@
       "type": "reg",
       "start": "2027-03-05",
       "src": "act",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "Register for the Apr 10 ACT",
         "es": "Inscríbete para el ACT del 10 de abril"
@@ -820,7 +840,7 @@
       "type": "late",
       "start": "2027-03-23",
       "src": "act",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "Last day to register late for the Apr 10 ACT",
         "es": "Último día de inscripción tardía para el ACT del 10 de abril"
@@ -832,7 +852,7 @@
       "type": "test",
       "start": "2027-04-10",
       "src": "act",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "ACT",
         "es": "ACT"
@@ -845,7 +865,7 @@
       "type": "reg",
       "start": "2027-05-07",
       "src": "act",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "Register for the Jun 12 ACT",
         "es": "Inscríbete para el ACT del 12 de junio"
@@ -858,7 +878,7 @@
       "type": "late",
       "start": "2027-05-25",
       "src": "act",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "Last day to register late for the Jun 12 ACT",
         "es": "Último día de inscripción tardía para el ACT del 12 de junio"
@@ -870,7 +890,7 @@
       "type": "test",
       "start": "2027-06-12",
       "src": "act",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "ACT",
         "es": "ACT"
@@ -883,7 +903,7 @@
       "type": "reg",
       "start": "2027-06-04",
       "src": "act",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "Register for the Jul 10 ACT",
         "es": "Inscríbete para el ACT del 10 de julio"
@@ -896,7 +916,7 @@
       "type": "late",
       "start": "2027-06-22",
       "src": "act",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "Last day to register late for the Jul 10 ACT",
         "es": "Último día de inscripción tardía para el ACT del 10 de julio"
@@ -908,7 +928,7 @@
       "type": "test",
       "start": "2027-07-10",
       "src": "act",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "ACT",
         "es": "ACT"
@@ -920,7 +940,7 @@
       "type": "test",
       "start": "2027-05-03",
       "src": "ap",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "AP Physics C: Mechanics, 8 a.m.",
         "es": "AP Physics C: Mechanics, 8 a.m."
@@ -932,7 +952,7 @@
       "type": "test",
       "start": "2027-05-05",
       "src": "ap",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "AP Physics 1 and Physics C: E&M, 12 p.m.",
         "es": "AP Physics 1 y Physics C: E&M, 12 p.m."
@@ -948,7 +968,7 @@
       "type": "test",
       "start": "2027-05-06",
       "src": "ap",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "AP Physics 2, 8 a.m.",
         "es": "AP Physics 2, 8 a.m."
@@ -960,7 +980,7 @@
       "type": "test",
       "start": "2027-05-10",
       "src": "ap",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "AP Calculus AB and BC, 8 a.m.",
         "es": "AP Calculus AB y BC, 8 a.m."
@@ -972,7 +992,7 @@
       "type": "test",
       "start": "2027-05-11",
       "src": "ap",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "AP Precalculus, 8 a.m.",
         "es": "AP Precalculus, 8 a.m."
@@ -988,7 +1008,7 @@
       "start": "2027-05-17",
       "end": "2027-05-21",
       "src": "ap-late",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "AP late testing",
         "es": "Fechas tardías de los exámenes AP"
@@ -1005,7 +1025,7 @@
       "start": "2026-12-03",
       "end": "2026-12-09",
       "src": "um",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "University of Miami finals",
         "es": "Finales de la University of Miami"
@@ -1018,7 +1038,7 @@
       "start": "2026-12-07",
       "end": "2026-12-12",
       "src": "fiu",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "FIU finals week",
         "es": "Semana de finales de FIU"
@@ -1031,7 +1051,7 @@
       "start": "2026-12-09",
       "end": "2026-12-15",
       "src": "bc",
-      "checked": "2026-11-17",
+      "checked": "2026-12-01",
       "label": {
         "en": "Broward College finals (Session I)",
         "es": "Finales de Broward College (Sesión I)"
@@ -1044,7 +1064,7 @@
       "start": "2026-12-10",
       "end": "2026-12-16",
       "src": "fau",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "FAU finals",
         "es": "Finales de FAU"
@@ -1054,18 +1074,18 @@
       "id": "mdc-fall",
       "exam": "finals",
       "type": "finals",
-      "start": "2026-12-11",
+      "start": "2026-12-09",
       "src": "mdc",
-      "checked": "2026-11-19",
-      "verify": true,
+      "checked": "2026-12-01",
       "label": {
-        "en": "Miami Dade College: last day of classes and finals",
-        "es": "Miami Dade College: último día de clases y finales"
+        "en": "Miami Dade College finals",
+        "es": "Finales de Miami Dade College"
       },
       "note": {
-        "en": "Check your section's exam time on MDC's final exam schedule.",
-        "es": "Revisa la hora de tu sección en el calendario de finales de MDC."
-      }
+        "en": "Mon/Wed classes on Dec 9, Tue/Thu on Dec 10, Mon/Wed/Fri on Dec 11. Weekend classes test at their last meeting. Check your section's time on MDC's final exam schedule.",
+        "es": "Las clases de lunes y miércoles el 9 de diciembre, las de martes y jueves el 10 y las de lunes, miércoles y viernes el 11. Las de fin de semana, en su última clase. Revisa la hora de tu sección en el calendario de finales de MDC."
+      },
+      "end": "2026-12-11"
     },
     {
       "id": "fiu-spring",
@@ -1074,7 +1094,7 @@
       "start": "2027-04-26",
       "end": "2027-05-01",
       "src": "fiu",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "FIU finals week",
         "es": "Semana de finales de FIU"
@@ -1087,7 +1107,7 @@
       "start": "2027-04-28",
       "end": "2027-05-05",
       "src": "um-spring",
-      "checked": "2026-11-17",
+      "checked": "2026-12-01",
       "label": {
         "en": "University of Miami finals",
         "es": "Finales de la University of Miami"
@@ -1100,7 +1120,7 @@
       "start": "2027-04-28",
       "end": "2027-05-04",
       "src": "bc",
-      "checked": "2026-11-17",
+      "checked": "2026-12-01",
       "label": {
         "en": "Broward College finals (Session I)",
         "es": "Finales de Broward College (Sesión I)"
@@ -1126,7 +1146,7 @@
       "start": "2027-01-15",
       "end": "2027-01-30",
       "src": "aamc-cal",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "MCAT test dates, January",
         "es": "Fechas del MCAT en enero"
@@ -1146,7 +1166,7 @@
       "type": "test",
       "start": "2027-02-12",
       "src": "aamc-cal",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "MCAT test date, February",
         "es": "Fecha del MCAT en febrero"
@@ -1163,7 +1183,7 @@
       "start": "2027-03-06",
       "end": "2027-03-19",
       "src": "aamc-cal",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "MCAT test dates, March",
         "es": "Fechas del MCAT en marzo"
@@ -1184,7 +1204,7 @@
       "start": "2027-04-09",
       "end": "2027-04-17",
       "src": "aamc-cal",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "MCAT test dates, April",
         "es": "Fechas del MCAT en abril"
@@ -1205,7 +1225,7 @@
       "start": "2027-05-01",
       "end": "2027-05-29",
       "src": "aamc-cal",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "MCAT test dates, May",
         "es": "Fechas del MCAT en mayo"
@@ -1226,7 +1246,7 @@
       "start": "2027-06-11",
       "end": "2027-06-26",
       "src": "aamc-cal",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "MCAT test dates, June",
         "es": "Fechas del MCAT en junio"
@@ -1247,7 +1267,7 @@
       "start": "2027-07-09",
       "end": "2027-07-30",
       "src": "aamc-cal",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "label": {
         "en": "MCAT test dates, July",
         "es": "Fechas del MCAT en julio"
@@ -1268,7 +1288,7 @@
       "start": "2027-08-14",
       "end": "2027-08-28",
       "src": "aamc-cal",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "extendsYear": true,
       "label": {
         "en": "MCAT test dates, August",
@@ -1290,7 +1310,7 @@
       "start": "2027-09-02",
       "end": "2027-09-11",
       "src": "aamc-cal",
-      "checked": "2026-11-19",
+      "checked": "2026-12-01",
       "extendsYear": true,
       "label": {
         "en": "MCAT test dates, September",
@@ -1418,6 +1438,12 @@
       "grades9to12": 38,
       "grade8AndLower": 87,
       "all": 61,
+      "src": "fdoe-results"
+    },
+    "geoPassRate2026": {
+      "all": 55,
+      "grades9to12": 51,
+      "grade8AndLower": 95,
       "src": "fdoe-results"
     }
   },
@@ -1718,7 +1744,7 @@
       "by": "FDOE · Florida Statewide Assessments Portal",
       "url": "https://flfast.org/families.html",
       "official": true,
-      "checked": "2026-11-19"
+      "checked": "2026-12-01"
     },
     "eocpage": {
       "label": {
@@ -1728,7 +1754,7 @@
       "by": "FDOE",
       "url": "https://www.fldoe.org/accountability/assessments/k-12-student-assessment/end-of-course-eoc-assessments/index.stml",
       "official": true,
-      "checked": "2026-11-19"
+      "checked": "2026-12-01"
     },
     "grad": {
       "label": {
@@ -1738,7 +1764,7 @@
       "by": "FDOE",
       "url": "https://cdn.fldoe.org/file/7764/GradRequireFSA.pdf",
       "official": true,
-      "checked": "2026-11-19"
+      "checked": "2026-12-01"
     },
     "fact": {
       "label": {
@@ -1748,7 +1774,7 @@
       "by": "FDOE",
       "url": "https://www.fldoe.org/accountability/assessments/k-12-student-assessment/fact.stml",
       "official": true,
-      "checked": "2026-11-19"
+      "checked": "2026-12-01"
     },
     "bluebook": {
       "label": {
@@ -1758,7 +1784,7 @@
       "by": "College Board",
       "url": "https://bluebook.collegeboard.org/students/practice",
       "official": true,
-      "checked": "2026-11-19"
+      "checked": "2026-12-01"
     },
     "khan": {
       "label": {
@@ -1768,7 +1794,7 @@
       "by": "College Board + Khan Academy",
       "url": "https://satsuite.collegeboard.org/practice/khan-academy",
       "official": true,
-      "checked": "2026-11-19"
+      "checked": "2026-12-01"
     },
     "bf": {
       "label": {
@@ -1778,7 +1804,7 @@
       "by": "Florida Office of Student Financial Assistance",
       "url": "https://www.floridastudentfinancialaidsg.org/",
       "official": true,
-      "checked": "2026-11-19"
+      "checked": "2026-12-01"
     },
     "actprep": {
       "label": {
@@ -1788,7 +1814,7 @@
       "by": "ACT",
       "url": "https://www.act.org/freetestprep",
       "official": true,
-      "checked": "2026-11-19"
+      "checked": "2026-12-01"
     },
     "apcalc": {
       "label": {
@@ -1798,7 +1824,7 @@
       "by": "College Board · AP Central",
       "url": "https://apcentral.collegeboard.org/courses/ap-calculus-ab/exam/past-exam-questions",
       "official": true,
-      "checked": "2026-11-19"
+      "checked": "2026-12-01"
     },
     "apall": {
       "label": {
@@ -1808,7 +1834,7 @@
       "by": "College Board · AP Central",
       "url": "https://apcentral.collegeboard.org/courses/past-exam-questions",
       "official": true,
-      "checked": "2026-11-19"
+      "checked": "2026-12-01"
     },
     "paul": {
       "label": {
@@ -1818,7 +1844,7 @@
       "by": "Lamar University (free, in English)",
       "url": "https://tutorial.math.lamar.edu/",
       "official": false,
-      "checked": "2026-11-19"
+      "checked": "2026-12-01"
     },
     "mit": {
       "label": {
@@ -1828,7 +1854,7 @@
       "by": "MIT OpenCourseWare (free, in English)",
       "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010",
       "official": false,
-      "checked": "2026-11-19"
+      "checked": "2026-12-01"
     },
     "aamcfree": {
       "label": {
@@ -1838,7 +1864,7 @@
       "by": "AAMC · MCAT Official Prep",
       "url": "https://students-residents.aamc.org/prepare-mcat-exam/free-planning-and-study-resources",
       "official": true,
-      "checked": "2026-11-19"
+      "checked": "2026-12-01"
     },
     "aamccp": {
       "label": {
@@ -1848,8 +1874,125 @@
       "by": "AAMC",
       "url": "https://students-residents.aamc.org/whats-mcat-exam/chemical-and-physical-foundations-biological-systems-section-overview",
       "official": true,
-      "checked": "2026-11-19"
+      "checked": "2026-12-01"
     }
+  },
+  "targets": {
+    "src": "bf",
+    "note": {
+      "en": "Bright Futures also needs a minimum weighted GPA, service hours and the required high school courses. Tests taken through August 31 after graduation count, and the best section scores from different dates of the same test are combined (an ACT average ending in .5 rounds up). SAT and ACT scores can't be mixed.",
+      "es": "Bright Futures también pide un promedio ponderado mínimo, horas de servicio y los cursos de high school requeridos. Cuentan los exámenes tomados hasta el 31 de agosto después de graduarse, y se combinan las mejores secciones de distintas fechas del mismo examen (en el ACT, un promedio que termina en ,5 se redondea hacia arriba). No se pueden mezclar notas del SAT y del ACT."
+    },
+    "scales": [
+      {
+        "id": "sat",
+        "en": "SAT total score",
+        "es": "Nota total del SAT",
+        "min": 400,
+        "max": 1600,
+        "step": 200,
+        "goals": [
+          {
+            "id": "fms",
+            "score": 1190,
+            "class": 2027,
+            "en": "Bright Futures Medallion Scholars (75% of tuition), class of 2027",
+            "es": "Bright Futures Medallion Scholars (75% de la matrícula), clase de 2027"
+          },
+          {
+            "id": "fas",
+            "score": 1330,
+            "class": 2027,
+            "en": "Bright Futures Academic Scholars (100% of tuition), class of 2027",
+            "es": "Bright Futures Academic Scholars (100% de la matrícula), clase de 2027"
+          },
+          {
+            "id": "fms-next",
+            "score": 1200,
+            "class": 2028,
+            "en": "Bright Futures Medallion Scholars (75% of tuition), class of 2028",
+            "es": "Bright Futures Medallion Scholars (75% de la matrícula), clase de 2028"
+          },
+          {
+            "id": "fas-next",
+            "score": 1350,
+            "class": 2028,
+            "en": "Bright Futures Academic Scholars (100% of tuition), class of 2028",
+            "es": "Bright Futures Academic Scholars (100% de la matrícula), clase de 2028"
+          }
+        ]
+      },
+      {
+        "id": "satmath",
+        "en": "SAT Math section",
+        "es": "Sección de Math del SAT",
+        "min": 200,
+        "max": 800,
+        "step": 100,
+        "goals": [
+          {
+            "id": "alg1",
+            "req": "sat",
+            "en": "Algebra 1 graduation requirement",
+            "es": "Requisito de graduación de Álgebra 1"
+          }
+        ]
+      },
+      {
+        "id": "act",
+        "en": "ACT composite",
+        "es": "Nota compuesta del ACT",
+        "min": 1,
+        "max": 36,
+        "step": 5,
+        "goals": [
+          {
+            "id": "fms",
+            "score": 24,
+            "class": 2027,
+            "en": "Bright Futures Medallion Scholars (75% of tuition), class of 2027",
+            "es": "Bright Futures Medallion Scholars (75% de la matrícula), clase de 2027"
+          },
+          {
+            "id": "fas",
+            "score": 29,
+            "class": 2027,
+            "en": "Bright Futures Academic Scholars (100% of tuition), class of 2027",
+            "es": "Bright Futures Academic Scholars (100% de la matrícula), clase de 2027"
+          },
+          {
+            "id": "fms-next",
+            "score": 25,
+            "class": 2028,
+            "en": "Bright Futures Medallion Scholars (75% of tuition), class of 2028",
+            "es": "Bright Futures Medallion Scholars (75% de la matrícula), clase de 2028"
+          },
+          {
+            "id": "fas-next",
+            "score": 29,
+            "class": 2028,
+            "en": "Bright Futures Academic Scholars (100% of tuition), class of 2028",
+            "es": "Bright Futures Academic Scholars (100% de la matrícula), clase de 2028"
+          }
+        ]
+      },
+      {
+        "id": "actmath",
+        "en": "ACT Math",
+        "es": "ACT Math",
+        "min": 1,
+        "max": 36,
+        "step": 5,
+        "goals": [
+          {
+            "id": "alg1",
+            "req": "act",
+            "en": "Algebra 1 graduation requirement",
+            "es": "Requisito de graduación de Álgebra 1"
+          }
+        ]
+      }
+    ]
   },
   "$schemaNote": "One file per school year. Edit dates here only; pages are generated from it. Run: node scripts/check-exams.js data/exams/2026-27.json --links",
   "changelog": [
@@ -1872,6 +2015,16 @@
       "revision": 4,
       "date": "2026-11-19",
       "summary": "Date note now names the AAMC (MCAT) among the bodies that can change dates. No dates changed."
+    },
+    {
+      "revision": 5,
+      "date": "2026-12-01",
+      "summary": "Monthly check. Miami Dade College fall finals now Dec 9–11 by class days (MDC Fall 2026 final exam schedule, term 2267) instead of a single Dec 11 to confirm. All other dates in the next 90 days and all links rechecked; no other changes."
+    },
+    {
+      "revision": 6,
+      "date": "2026-12-02",
+      "summary": "Data for the Geometry EOC, SAT Math and ACT Math guides (pages not live yet): score targets (Bright Futures classes of 2027 and 2028, Algebra 1 alternative scores), 2026 Geometry EOC results, and College Board/ACT format sources. Includes revision 5 (MDC finals). No other dates changed."
     }
   ],
   "notice": {
