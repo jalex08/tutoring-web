@@ -1531,7 +1531,7 @@ document.addEventListener("click", e => {
       var xx = X(v); g.appendChild(el("line", { x1: xx, y1: y + h, x2: xx, y2: y + h + 7, stroke: "#55605E" }));
       // no tick label under the cut's box (target scales: a wider gap, their ticks are sparse and the numbers long)
       var ends = T.wide && [T.min, T.max].some(function (e) { return e % step && v !== e && Math.abs(v - e) < (T.max - T.min) * 0.06; }); // the end labels (1, 36) win
-      if (!ends && Math.abs(v - T.cut) > (T.max - T.min) * (T.wide ? (compact ? 0.135 : 0.07) : 0.04)) g.appendChild(el("text", { x: xx, y: y + h + 22, "text-anchor": "middle", "font-size": fs, fill: "#55605E" }, v));
+      if (!ends && Math.abs(v - T.cut) > (T.max - T.min) * (T.wide ? (compact ? 0.135 : 0.07) : 0.04)) g.appendChild(el("text", { x: xx, y: y + h + 22, "text-anchor": v === T.min ? "start" : v === T.max ? "end" : "middle", "font-size": fs, fill: "#55605E" }, v)); // end labels stay inside
     }
     [T.min, T.max].forEach(function (v) { if (v % step) g.appendChild(el("text", { x: X(v), y: y + h + 22, "text-anchor": v === T.min ? "start" : "end", "font-size": fs, fill: "#55605E" }, v)); });
     var cx = X(T.cut);

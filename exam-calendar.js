@@ -549,7 +549,7 @@ function heroRuler(c, G) {
     const xx = X(v);
     g += el("line", { x1: xx, y1: y + h, x2: xx, y2: y + h + 7, stroke: "#55605E" });
     const ends = T.wide && [T.min, T.max].some((e) => e % step && v !== e && Math.abs(v - e) < (T.max - T.min) * 0.06); // the end labels (1, 36) win
-    if (!ends && Math.abs(v - T.cut) > (T.max - T.min) * (T.wide ? 0.07 : 0.04)) g += el("text", { x: xx, y: y + h + 22, "text-anchor": "middle", "font-size": fs, fill: "#55605E" }, v);
+    if (!ends && Math.abs(v - T.cut) > (T.max - T.min) * (T.wide ? 0.07 : 0.04)) g += el("text", { x: xx, y: y + h + 22, "text-anchor": v === T.min ? "start" : v === T.max ? "end" : "middle", "font-size": fs, fill: "#55605E" }, v); // end labels stay inside
   }
   for (const v of [T.min, T.max]) if (v % step) g += el("text", { x: X(v), y: y + h + 22, "text-anchor": v === T.min ? "start" : "end", "font-size": fs, fill: "#55605E" }, v);
   const cx = X(T.cut);
