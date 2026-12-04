@@ -192,8 +192,8 @@ module.exports = {
   ppSummary: `
       <h2 id="summary-title">En resumen</h2>
       <ul>
-        <li>Solo recojo lo que tú me envías y estadísticas básicas de las visitas al sitio.</li>
-        <li>Lo uso para responderte y organizar tus sesiones. Nunca lo vendo ni lo uso para publicidad.</li>
+        <li>Solo recojo lo que tú me envías y estadísticas básicas de las visitas al sitio. Nunca lo vendo ni lo uso para anuncios dirigidos.</li>
+        <li>Lo uso para responderte y organizar tus sesiones.</li>
         <li>Puedes pedirme en cualquier momento ver, corregir o borrar tu información: <a href="mailto:jose@josediaztutoring.com">jose@josediaztutoring.com</a>.</li>
       </ul>
     `,
@@ -233,6 +233,7 @@ module.exports = {
         <tbody>
           <tr><td>Google Cloud (App Engine)</td><td>Aloja el sitio</td><td>Datos técnicos de cada visita</td></tr>
           <tr><td>Google Analytics (mediante Google Tag Manager)</td><td>Cuenta las visitas</td><td>Un identificador de cookie, las páginas y los clics en botones, y una ubicación aproximada. Nunca tu nombre, correo ni teléfono.</td></tr>
+          <tr><td>Google Ads</td><td>Mide qué anuncios terminan en llamadas agendadas</td><td>Un identificador del clic en el anuncio y si esa visita agendó una llamada (sin nombre, correo, teléfono ni respuestas de la reserva)</td></tr>
           <tr><td>Google Fonts</td><td>Carga las fuentes del sitio</td><td>Tu dirección IP y tu tipo de navegador</td></tr>
           <tr><td>Cal.com</td><td>Agenda, si reservas tu llamada de introducción en línea</td><td>Tu nombre, tu correo y tus respuestas a las preguntas de la reserva</td></tr>
           <tr><td>SMTP2GO</td><td>Entrega mis correos</td><td>Tu nombre, tu correo y el mensaje</td></tr>
@@ -248,7 +249,8 @@ module.exports = {
       <ul>
         <li>Crea dos cookies de este sitio. Duran hasta 2 años e identifican tu navegador, no a ti.</li>
         <li>Google usa tu dirección IP para estimar tu ubicación aproximada (la ciudad). Google Analytics no registra ni guarda direcciones IP.</li>
-        <li>Google Signals y todas las funciones de publicidad están desactivadas. Nunca envío tu nombre, correo ni teléfono a Analytics.</li>
+        <li>Google Signals, el remarketing y la personalización de anuncios están desactivados. Nunca envío tu nombre, correo ni teléfono a Analytics.</li>
+        <li>Me anuncio en la Búsqueda de Google. Si llegas al sitio haciendo clic en uno de mis anuncios, el enlace lleva un identificador del clic, y Google Analytics le dice a Google Ads si esa visita agendó una llamada, para saber qué anuncios funcionan. Google Ads no recibe tu nombre, tu correo, tu teléfono ni tus respuestas de la reserva, y no te muestro anuncios en otros sitios por haber visitado este.</li>
         <li>Aparte de la preferencia de idioma (abajo), el sitio no usa otras cookies, píxeles de publicidad ni rastreadores de redes sociales.</li>
       </ul>
       <p><strong>Preferencia de idioma:</strong> si usas el selector English/Español, el sitio guarda una pequeña cookie (lang) durante un año para abrirse en tu idioma la próxima vez. Solo contiene "en" o "es" y no se usa para analítica ni publicidad.</p>
@@ -367,6 +369,10 @@ module.exports = {
         <li>Puedes pedir el reembolso de las sesiones que no hayas usado en cualquier momento antes de que venza el plan. Las sesiones que ya usaste se cobran a la tarifa normal de sesión suelta vigente cuando compraste el plan, y te devuelvo el resto.</li>
         <li>Las sesiones que no uses antes de que venza el plan no se reembolsan.</li>
       </ul>
+    `,
+  tosOffers: `
+      <h2>Ofertas para estudiantes nuevos</h2>
+      <p>A veces ofrezco un descuento a los estudiantes nuevos. Cada oferta muestra sus condiciones y su fecha límite en la página donde aparece. Solo aplica a las reservas hechas hasta esa fecha y a las sesiones que indica, y no se combina con otras ofertas. Después de esas sesiones, se aplican los precios normales. Las ofertas no cambian la garantía de la primera sesión.</p>
     `,
   tosGroup: `
       <h2>Repasos grupales para exámenes</h2>
@@ -677,4 +683,86 @@ module.exports = {
   cxQ8: "¿La primera sesión tiene riesgo?",
   cxA8: "La llamada de introducción de 20 minutos es gratis. Y si tu primera sesión no vale la pena, no la pagas (estudiantes nuevos, uno por familia; avísame en las 24 horas siguientes).",
   cxCtaH: "¿Quieres ayuda con tu curso de cálculo?",
+
+  // Google Ads landing page (/es/tutor/; pages/tutor.html + pages/tutor-parts.html). The hero copy, the "why"
+  // heading, the WhatsApp text and all offer text come from the ads config (data/ads/ads-config.json), not from here.
+  tuAnHour: "la hora",
+  tuWho: "Ingeniero con más de 15 años de experiencia · Tutor desde 2016",
+  tuReviews: "Mira mis reseñas en Google",
+  tuCta: "Agenda tu llamada gratis de 20 minutos",
+  tuNote: 'Gratis y sin compromiso. ¿Prefieres escribir? <a class="wa-link" href="{{ad:wa}}" target="_blank" rel="noopener" data-loc="ad_hero">Escríbeme por WhatsApp</a>.',
+  tuChipOnline: "En línea entre semana por la noche",
+  tuChipInPerson: "En persona los fines de semana",
+  tuChipLang: "En español o inglés",
+  tuChipParents: "Te informo en español o inglés",
+  tuSchoolsCollege: "Para estudiantes de FIU, FAU, MDC, Broward College, UM y NSU.",
+  tuSchoolsHs: "Para estudiantes de Miami-Dade y Broward, y en línea en todo EE. UU.",
+  tuStatCalculus: "de los estudiantes de Cálculo I en FIU termina con C o menos.",
+  tuStatPhysics: "de los estudiantes de Física I (PHY 2048) en FIU termina con C o menos.",
+  tuSource: "Fuente ¹",
+  tuStatEng: "años diseñando los circuitos y el firmware que enseñan estos cursos.",
+  tuStatHs: "años como ingeniero, usando las matemáticas que tu hijo aprende ahora.",
+  tuBenCourseT: "Según tu curso",
+  tuBenCourse: "Tu syllabus, los exámenes de tu profesor, tus fechas. Nada de clases genéricas.",
+  tuBenWhyT: "Entiendes por qué funciona",
+  tuBenWhyCalculus: "Uso el cálculo como ingeniero, así que cada paso tiene una razón. Eso es lo que aguanta el día del examen.",
+  tuBenWhyPhysics: "Uso la física como ingeniero, así que cada paso tiene una razón. Eso es lo que aguanta el día del examen.",
+  tuBenWhyEngineering: "Lo aprendes como se usa en el trabajo: componentes reales, depuración real, decisiones reales.",
+  tuBenTimeT: "Horarios pensados para estudiantes",
+  tuBenTime: "En línea entre semana por la noche. En persona los fines de semana en Broward y Miami-Dade.",
+  tuBenHsPlanT: "Un plan para tu hijo",
+  tuBenHsPlan: "Según su clase, los exámenes de su maestro y las fechas que importan: exámenes de unidad, EOC, AP.",
+  tuBenHsWhyT: "Lo entiende, no lo memoriza",
+  tuBenHsWhy: "Aprende por qué funciona cada paso, y eso aguanta el día del examen.",
+  tuBenHsNoteT: "Siempre sabes cómo va",
+  tuBenHsNote: "Después de cada sesión te mando un resumen corto, en español o en inglés.",
+  tuWorkH: "Así enseño",
+  tuLeadLadder: "Primero, qué se mantiene fijo. Un dibujo. Después, el cálculo es corto.",
+  tuQLadder: "Una escalera de 10 pies está apoyada en una pared. La base se aleja a 2 pies/s. ¿A qué velocidad baja la parte de arriba cuando la base está a 6 pies?",
+  tuNLadder: "← el largo de la escalera no cambia",
+  tuFtS: "pies/s",
+  tuLeadProjectile: "Separa el movimiento en dos. Las direcciones solo comparten el tiempo.",
+  tuQProjectile: "Una pelota sale rodando de un acantilado de 20 m a 12 m/s. ¿A qué distancia de la base cae? (g = 9.8 m/s²)",
+  tuNProjectile: "← el tiempo sale solo de la vertical",
+  tuNProjectileHs: "← la misma idea del examen AP Physics 1",
+  tuLeadRc: "Una constante de tiempo te lleva al 63 %. Con eso claro, los transitorios dejan de ser memoria.",
+  tuQRc: "10 kΩ y 100 µF se cargan con 5 V. ¿Qué voltaje tiene el capacitor después de 1 s?",
+  tuNRc: "← una constante de tiempo: siempre 63 %",
+  tuRatesH: "Precios claros",
+  tuRowSingle: "Uno a uno",
+  tuRowSingleSub: "En línea o en persona",
+  tuRowSemester: "Plan de semestre",
+  tuRowSemesterSub: "sesiones, pago por adelantado",
+  tuRowMonthly: "Plan mensual",
+  tuRowMonthlySub: "sesiones, mismos días y horas cada semana",
+  tuRowGroup: "Repaso de examen en grupo",
+  tuRowGroupSub: "De 3 a 5 compañeros, 2 horas",
+  tuRowGroupSubHs: "De 3 a 5 compañeros: EOC, AP, finales",
+  tuGuar: "<mark>Si tu primera sesión no vale la pena, no la pagas.</mark><small>Estudiantes nuevos, uno por familia. Avísame en las 24 horas siguientes. La llamada inicial siempre es gratis.</small>",
+  tuMeH: "Sobre mí",
+  tuBio: "Soy Jose Diaz. Llevo más de 15 años trabajando como ingeniero en electrónica y firmware para equipos médicos y aeroespaciales. Estudié en la CUJAE, donde fui alumno ayudante de matemáticas y física, y doy tutorías en EE. UU. desde 2016.",
+  tuM1: "Mi meta no es enseñarte.",
+  tuM2: "Es que aprendas.",
+  tuQ1: "¿Me haces la tarea o los quizzes en línea?",
+  tuA1: "No. Te enseño a resolverlos por tu cuenta. Nunca hago trabajos que se califican.",
+  tuQ2: "¿Y la inteligencia artificial?",
+  tuA2: "La IA te explica cualquier tema a las 2 de la mañana. Pero no puede hacer el examen por ti. Te enseño a usarla para revisar tu trabajo.",
+  tuQ3: "¿Qué pasa en la llamada?",
+  tuA3: "Son 20 minutos, gratis. Vemos tu curso y dónde estás perdiendo puntos, y tú decides si soy el tutor adecuado.",
+  tuQ1Hs: "¿Le haces la tarea?",
+  tuA1Hs: "No. Le enseño a resolverla por su cuenta. Nunca hago trabajos que se califican.",
+  tuA2Hs: "La IA le explica cualquier tema a las 2 de la mañana. Pero no puede hacer el examen por él. Le enseño a usarla para revisar su trabajo.",
+  tuA3Hs: "Son 20 minutos, gratis, contigo y con tu hijo. Vemos la clase, las notas recientes y el próximo examen, y tú decides si soy el tutor adecuado.",
+  tuBookH: "Agenda tu llamada gratis de 20 minutos",
+  tuStep1: "Elige un horario",
+  tuStep2: "Dime tu curso",
+  tuStep2Hs: "Dime la clase",
+  tuStep3: "Armamos un plan",
+  tuFallback: '¿No cargó el calendario? <a href="https://cal.com/josediaztutoring/20min-es" target="_blank" rel="noopener">Ábrelo en Cal.com</a>.',
+  tuAlt: "¿Prefieres escribir primero?",
+  tuIndep: "Servicio independiente de tutorías. Sin afiliación con las instituciones mencionadas en este sitio.",
+  tuPrivacy: "Privacidad",
+  tuTerms: "Términos",
+  tuBar: "Agenda tu llamada gratis",
+  tuWaLabel: "Escribir por WhatsApp",
 };

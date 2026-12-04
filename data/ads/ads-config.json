@@ -1,0 +1,440 @@
+{
+  "version": 1,
+  "revision": 3,
+  "updated": "2026-12-04",
+  "changelog": [
+    {
+      "revision": 1,
+      "date": "2026-12-03",
+      "change": "First version: /tutor/ ad landing page, 4 topics, new-student offer (15% off the first 4 sessions, monthly plan included)."
+    },
+    {
+      "revision": 2,
+      "date": "2026-12-03",
+      "change": "Deadline January 31, 2027. Offer now also covers the first 4 sessions of the college and engineering semester plans."
+    },
+    {
+      "revision": 3,
+      "date": "2026-12-04",
+      "change": "Plain default headlines for calculus and physics (codes move to the eyebrow); headline variants per topic, chosen with ?v=; variants can override the eyebrow and the stat; non-breaking spaces inside course codes."
+    }
+  ],
+  "page": {
+    "routes": {
+      "en": "/tutor/",
+      "es": "/es/tutor/"
+    },
+    "query_param": "topic",
+    "default_topic": "calculus",
+    "noindex": true,
+    "in_sitemap": false,
+    "whatsapp_number": "17868329107",
+    "google_reviews_url": "https://www.google.com/maps?cid=598359523323591617",
+    "variant_param": "v"
+  },
+  "promo": {
+    "id": "new-student-15-spring-2027",
+    "active": true,
+    "percent_off": 15,
+    "sessions": 4,
+    "eligibility": "new_students",
+    "applies_to": [
+      "single_1on1",
+      "hs_monthly_plan",
+      "college_semester_plan",
+      "engineering_semester_plan"
+    ],
+    "excludes": [
+      "group_review",
+      "pairs"
+    ],
+    "starts_at": null,
+    "ends_at": "2027-01-31T23:59:59-05:00",
+    "timezone": "America/New_York",
+    "rounding": "floor_to_whole_dollar",
+    "auto_hide_after_end": true,
+    "expected_prices": {
+      "_note": "Regular prices come from the site-pricing secret. The server computes promo prices from them and refuses to show the offer if a result differs from these expected values.",
+      "hs_single": {
+        "regular": 65,
+        "promo": 55,
+        "math": "floor(65 × 0.85) = floor(55.25)"
+      },
+      "college_single": {
+        "regular": 90,
+        "promo": 76,
+        "math": "floor(90 × 0.85) = floor(76.50)"
+      },
+      "engineering_single": {
+        "regular": 110,
+        "promo": 93,
+        "math": "floor(110 × 0.85) = floor(93.50)"
+      },
+      "hs_monthly_first_month": {
+        "regular": 429,
+        "promo": 396,
+        "math": "floor(429 − 4 × (429 ÷ 8) × 0.15) = floor(396.83)"
+      },
+      "college_semester": {
+        "regular": 899,
+        "promo": 854,
+        "math": "floor(899 − 4 × (899 ÷ 12) × 0.15) = floor(854.05)"
+      },
+      "engineering_semester": {
+        "regular": 1099,
+        "promo": 1044,
+        "math": "floor(1099 − 4 × (1099 ÷ 12) × 0.15) = floor(1044.05)"
+      }
+    },
+    "copy": {
+      "en": {
+        "badge": "New-student offer · {pct}% off the first {n} sessions",
+        "chip_suffix": "new students",
+        "per_hour_note": "per hour · first {n} sessions",
+        "first_month": "first month",
+        "then_month": "then ${regular}/month",
+        "short": "New students: {pct}% off the first {n} sessions. Book by {date_short}.",
+        "terms_college": "For new students who book by {date}. Covers your first {n} sessions, one-on-one or on a semester plan; after that, regular prices. Doesn’t apply to group reviews.",
+        "terms_hs": "For new students who book by {date}. Covers the first {n} sessions, single or on the monthly plan; after that, regular prices. Doesn’t apply to group reviews.",
+        "semester_note": "about ${per_hour}/hour this semester"
+      },
+      "es": {
+        "badge": "Oferta para estudiantes nuevos · {pct} % de descuento en las primeras {n} sesiones",
+        "chip_suffix": "estudiantes nuevos",
+        "per_hour_note": "por hora · primeras {n} sesiones",
+        "first_month": "primer mes",
+        "then_month": "luego ${regular}/mes",
+        "short": "Estudiantes nuevos: {pct} % de descuento en las primeras {n} sesiones. Reserva hasta el {date_short}.",
+        "terms_college": "Para estudiantes nuevos que reserven hasta el {date}. Cubre tus primeras {n} sesiones, sueltas o con el plan de semestre; después, precios normales. No aplica a los repasos en grupo.",
+        "terms_hs": "Para estudiantes nuevos que reserven hasta el {date}. Cubre las primeras {n} sesiones, sueltas o con el plan mensual; después, precios normales. No aplica a los repasos en grupo.",
+        "semester_note": "unos ${per_hour}/hora este semestre"
+      }
+    }
+  },
+  "topics": {
+    "calculus": {
+      "level": "college",
+      "pricing_key": "college",
+      "ad_group": "College calculus",
+      "worked_problem": "ladder",
+      "en": {
+        "eyebrow": "Calculus I & II · MAC\u00a02311 · MAC\u00a02312",
+        "h1": "Calculus tutor for college students",
+        "sub": "One-on-one help built around your syllabus and your exam dates, from an engineer who uses calculus every day.",
+        "why_heading": "Why students keep calling me",
+        "whatsapp": "Hi Jose! I found you on Google. I need help with calculus: [course] at [school]."
+      },
+      "es": {
+        "eyebrow": "Cálculo I y II · MAC\u00a02311 · MAC\u00a02312",
+        "h1": "Tutor de cálculo para estudiantes universitarios",
+        "sub": "Clases uno a uno según tu syllabus y tus fechas de examen, con un ingeniero que usa el cálculo todos los días.",
+        "why_heading": "Por qué los estudiantes me siguen llamando",
+        "whatsapp": "¡Hola, Jose! Te encontré en Google. Necesito ayuda con cálculo: [curso] en [universidad]."
+      },
+      "stat": {
+        "value": 40,
+        "course": "MAC 2311",
+        "school": "FIU",
+        "source": "FIU public grade data for MAC 2311, 2022–2025, via Stats For Good. Withdrawals not counted."
+      },
+      "variants": {
+        "calc1": {
+          "en": {
+            "h1": "Calculus I tutor",
+            "eyebrow": "Calculus I · MAC\u00a02311"
+          },
+          "es": {
+            "h1": "Tutor de Cálculo I",
+            "eyebrow": "Cálculo I · MAC\u00a02311"
+          }
+        },
+        "calc2": {
+          "en": {
+            "h1": "Calculus II tutor",
+            "eyebrow": "Calculus II · MAC\u00a02312"
+          },
+          "es": {
+            "h1": "Tutor de Cálculo II",
+            "eyebrow": "Cálculo II · MAC\u00a02312"
+          },
+          "stat": {
+            "value": 38,
+            "text": {
+              "en": "of FIU Calculus II students finish with a C or lower.",
+              "es": "de los estudiantes de Cálculo II en FIU termina con C o menos."
+            },
+            "source": {
+              "en": "FIU public grade data for MAC\u00a02312, 2022–2025, via Stats For Good. Withdrawals not counted.",
+              "es": "Datos públicos de notas de FIU para MAC\u00a02312, 2022–2025, vía Stats For Good. No incluye retiros."
+            }
+          }
+        },
+        "precalc": {
+          "en": {
+            "h1": "Precalculus tutor for college students",
+            "eyebrow": "Precalculus · MAC\u00a01140 · MAC\u00a01114 · MAC\u00a01147"
+          },
+          "es": {
+            "h1": "Tutor de precálculo para universitarios",
+            "eyebrow": "Precálculo · MAC\u00a01140 · MAC\u00a01114 · MAC\u00a01147"
+          },
+          "stat": {
+            "value": "15+",
+            "text": {
+              "en": "years as an engineer, using the math you’re learning now.",
+              "es": "años como ingeniero, usando las matemáticas que estás aprendiendo ahora."
+            },
+            "source": null
+          }
+        },
+        "codes": {
+          "en": {
+            "h1": "Calculus tutor for MAC\u00a02311 and MAC\u00a02312"
+          },
+          "es": {
+            "h1": "Tutor de cálculo para MAC\u00a02311 y MAC\u00a02312"
+          }
+        }
+      }
+    },
+    "physics": {
+      "level": "college",
+      "pricing_key": "college",
+      "ad_group": "College physics",
+      "worked_problem": "projectile",
+      "en": {
+        "eyebrow": "Physics I & II · calculus- or algebra-based",
+        "h1": "Physics tutor for college students",
+        "sub": "One-on-one help built around your syllabus and your exam dates, from an engineer who uses physics every day.",
+        "why_heading": "Why students keep calling me",
+        "whatsapp": "Hi Jose! I found you on Google. I need help with physics: [course] at [school]."
+      },
+      "es": {
+        "eyebrow": "Física I y II · con cálculo o con álgebra",
+        "h1": "Tutor de física para estudiantes universitarios",
+        "sub": "Clases uno a uno según tu syllabus y tus fechas de examen, con un ingeniero que usa la física todos los días.",
+        "why_heading": "Por qué los estudiantes me siguen llamando",
+        "whatsapp": "¡Hola, Jose! Te encontré en Google. Necesito ayuda con física: [curso] en [universidad]."
+      },
+      "stat": {
+        "value": 43,
+        "course": "PHY 2048",
+        "school": "FIU",
+        "source": "FIU public grade data for PHY 2048, via Stats For Good. Withdrawals not counted."
+      },
+      "variants": {
+        "phys1": {
+          "en": {
+            "h1": "Physics I tutor",
+            "eyebrow": "Physics I · PHY\u00a02048 · PHY\u00a02053"
+          },
+          "es": {
+            "h1": "Tutor de Física I",
+            "eyebrow": "Física I · PHY\u00a02048 · PHY\u00a02053"
+          }
+        },
+        "phys2": {
+          "en": {
+            "h1": "Physics II tutor",
+            "eyebrow": "Physics II · PHY\u00a02049 · PHY\u00a02054"
+          },
+          "es": {
+            "h1": "Tutor de Física II",
+            "eyebrow": "Física II · PHY\u00a02049 · PHY\u00a02054"
+          },
+          "stat": {
+            "value": "15+",
+            "text": {
+              "en": "years as an engineer, using physics every day.",
+              "es": "años como ingeniero, usando la física todos los días."
+            },
+            "source": null
+          }
+        },
+        "codes": {
+          "en": {
+            "h1": "Physics tutor for PHY\u00a02048 and PHY\u00a02053",
+            "eyebrow": "Physics I · PHY\u00a02048 · PHY\u00a02053"
+          },
+          "es": {
+            "h1": "Tutor de física para PHY\u00a02048 y PHY\u00a02053",
+            "eyebrow": "Física I · PHY\u00a02048 · PHY\u00a02053"
+          }
+        }
+      }
+    },
+    "engineering": {
+      "level": "college",
+      "pricing_key": "engineering",
+      "ad_group": "Engineering courses",
+      "worked_problem": "rc",
+      "en": {
+        "eyebrow": "Engineering courses",
+        "h1": "Circuits, Digital Logic and C tutor",
+        "sub": "One-on-one help from an engineer with 15+ years designing electronics and firmware, built around your syllabus and your exam dates.",
+        "why_heading": "Why students keep calling me",
+        "whatsapp": "Hi Jose! I found you on Google. I need help with [course] at [school]."
+      },
+      "es": {
+        "eyebrow": "Cursos de ingeniería",
+        "h1": "Tutor de Circuitos, Lógica Digital y C",
+        "sub": "Clases uno a uno con un ingeniero con más de 15 años diseñando electrónica y firmware, según tu syllabus y tus fechas de examen.",
+        "why_heading": "Por qué los estudiantes me siguen llamando",
+        "whatsapp": "¡Hola, Jose! Te encontré en Google. Necesito ayuda con [curso] en [universidad]."
+      },
+      "stat": null,
+      "variants": {
+        "circuits": {
+          "en": {
+            "h1": "Circuits I & II tutor",
+            "eyebrow": "Circuits · EEL\u00a03110 (FIU) · EEL\u00a03111 (FAU)"
+          },
+          "es": {
+            "h1": "Tutor de Circuitos I y II",
+            "eyebrow": "Circuitos · EEL\u00a03110 (FIU) · EEL\u00a03111 (FAU)"
+          }
+        },
+        "digital": {
+          "en": {
+            "h1": "Digital Logic tutor"
+          },
+          "es": {
+            "h1": "Tutor de Lógica Digital"
+          }
+        },
+        "c": {
+          "en": {
+            "h1": "C and C++ programming tutor"
+          },
+          "es": {
+            "h1": "Tutor de programación en C y C++"
+          }
+        },
+        "embedded": {
+          "en": {
+            "h1": "Microcontrollers and embedded systems tutor"
+          },
+          "es": {
+            "h1": "Tutor de microcontroladores y sistemas embebidos"
+          }
+        }
+      }
+    },
+    "highschool": {
+      "level": "hs",
+      "pricing_key": "hs",
+      "ad_group": "High school (parents)",
+      "worked_problem": "projectile",
+      "parent_updates": true,
+      "en": {
+        "eyebrow": "Algebra 2 · Precalculus · AP Calculus · AP Physics",
+        "h1": "Math and physics tutor for high school students",
+        "sub": "One-on-one help for your student from an engineer who uses this math every day. Online on weekday evenings, with parent updates in English or Spanish.",
+        "why_heading": "Why parents keep calling me",
+        "whatsapp": "Hi Jose! I found you on Google. My [son/daughter] needs help with [class] in [grade]."
+      },
+      "es": {
+        "eyebrow": "Álgebra 2 · Precálculo · AP Calculus · AP Physics",
+        "h1": "Tutor de matemáticas y física para high school",
+        "sub": "Clases uno a uno para tu hijo o hija, con un ingeniero que usa estas matemáticas todos los días. En línea entre semana por la noche, y te mantengo al tanto en español.",
+        "why_heading": "Por qué los padres me siguen llamando",
+        "whatsapp": "¡Hola, Jose! Te encontré en Google. Mi hijo/hija necesita ayuda con [clase] en [grado]."
+      },
+      "stat": null,
+      "variants": {
+        "apcalc": {
+          "en": {
+            "h1": "AP Calculus tutor",
+            "eyebrow": "AP Calculus AB & BC"
+          },
+          "es": {
+            "h1": "Tutor de AP Calculus",
+            "eyebrow": "AP Calculus AB y BC"
+          }
+        },
+        "apphys": {
+          "en": {
+            "h1": "AP Physics tutor",
+            "eyebrow": "AP Physics 1, 2 & C"
+          },
+          "es": {
+            "h1": "Tutor de AP Physics",
+            "eyebrow": "AP Physics 1, 2 y C"
+          }
+        },
+        "precalc": {
+          "en": {
+            "h1": "Precalculus tutor for high school",
+            "eyebrow": "Precalculus · Honors · AP Precalculus"
+          },
+          "es": {
+            "h1": "Tutor de precálculo para high school",
+            "eyebrow": "Precálculo · Honors · AP Precalculus"
+          }
+        },
+        "alg2": {
+          "en": {
+            "h1": "Algebra 2 tutor",
+            "eyebrow": "Algebra 2 · Honors"
+          },
+          "es": {
+            "h1": "Tutor de Álgebra 2",
+            "eyebrow": "Álgebra 2 · Honors"
+          }
+        }
+      }
+    }
+  },
+  "tracking": {
+    "conversion_event": "book_intro",
+    "secondary_events": [
+      "generate_lead",
+      "contact_click"
+    ],
+    "campaigns": {
+      "college": {
+        "name": "Search · College · Spring 2027",
+        "ad_groups": [
+          "calculus",
+          "physics",
+          "engineering"
+        ],
+        "daily_budget_usd": {
+          "2027-01-04": 4,
+          "2027-02-01": "review"
+        }
+      },
+      "highschool": {
+        "name": "Search · High school · Spring 2027",
+        "ad_groups": [
+          "highschool"
+        ],
+        "daily_budget_usd": {
+          "2027-01-04": 4,
+          "2027-02-01": "review"
+        }
+      }
+    },
+    "final_url_suffix": "utm_source=google&utm_medium=cpc&utm_id={campaignid}&utm_content={adgroupid}&utm_term={keyword}",
+    "kill_rule": "Pause a campaign after $200 spent with no booked intro.",
+    "launch_variants": {
+      "calculus": [
+        "(default)",
+        "calc1",
+        "calc2"
+      ],
+      "physics": [
+        "(default)",
+        "phys1"
+      ],
+      "engineering": [
+        "(default)",
+        "circuits"
+      ],
+      "highschool": [
+        "(default)",
+        "apcalc"
+      ]
+    }
+  }
+}

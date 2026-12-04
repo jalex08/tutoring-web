@@ -662,7 +662,7 @@ function sample(over = {}) {
     const x = await (await get("/sitemap.xml")).text();
     for (const p of ["/resources/", "/es/recursos/", "/resources/unit-circle/", "/es/recursos/circulo-unitario/", "/resources/newer/", "/privacy/", "/college/physics/", "/es/universidad/fisica/", "/college/calculus/", "/es/universidad/calculo/"]) assert.ok(x.includes(`<loc>https://josediaztutoring.com${p}</loc>`), p);
     for (const p of ["gone-tool", "draft-tool", "private-tool", "old-unit-circle"]) assert.ok(!x.includes(p), p);
-    assert.equal((x.match(/<loc>/g) || []).length, 20 + 2 + 4); // built pages + library + 2 tools × 2 languages
+    assert.equal((x.match(/<loc>/g) || []).length, 26 + 2 + 4); // built pages (26 since exam data revision 7) + library + 2 tools × 2 languages
     assert.doesNotMatch(x, /xhtml|hreflang/);
   }));
   await check("publishing is picked up after the 15-second cache, without a restart", quiet(async () => {

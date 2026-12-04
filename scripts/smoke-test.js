@@ -898,7 +898,7 @@ srv.listen(0, async () => {
           assert.ok(visible(ledger).includes(lang === "es" ? "Diciembre de 2026" : "December 2026"));
           const panel = h.slice(h.indexOf('id="audPanel"'), h.indexOf('id="graph"'));
           assert.equal((panel.match(/<li class="aud-item">/g) || []).length, bundled.exams.length);
-          assert.equal((panel.match(/>(Read the guide|Ver la guía)</g) || []).length, 1, "guide link only for pageLive exams");
+          assert.equal((panel.match(/>(Read the guide|Ver la guía)</g) || []).length, bundled.exams.filter((e) => e.pageLive).length, "guide link only for pageLive exams");
           assert.ok(panel.includes(lang === "es" ? 'href="/es/examenes/eoc-algebra-1/"' : 'href="/exams/algebra-1-eoc/"'));
           assert.ok(!/coming soon|pronto/i.test(visible(panel)));
           assert.match(h, /<svg id="yearsvg"[^>]*><title id="yeartitle">2026–27<\/title><\/svg>/);
@@ -907,7 +907,7 @@ srv.listen(0, async () => {
           assert.ok(t.includes(lang === "es" ? "Próxima oportunidad: invierno, del 30 de noviembre al 18 de diciembre." : "Next chance: winter window, Nov 30 – Dec 18."), "next window");
           assert.ok(t.includes(lang === "es" ? "Próximo período: Invierno, 30 nov – 18 dic" : "Next window: Winter, Nov 30 – Dec 18"), "status line");
           assert.equal((h.match(/<li( class="(past|now)")?><div class="w-name">/g) || []).length, 4, "four windows");
-          assert.equal((h.match(/<div class="brk">/g) || []).length, bundled.exams[0].breaks.length, "field notes");
+          assert.equal((h.match(/<div class="brk">/g) || []).length, JSON.parse(fsx.readFileSync("data/exams/guides/alg1.json", "utf8")).breaks.items.length, "field notes"); // the guide text moved to data/exams/guides/
           assert.equal((h.match(/<i class="on"><\/i>/g) || []).length, 38, "waffle");
           assert.ok(h.includes('href="https://flfast.org/families.html"'), "resource link");
           assert.match(h, /<ul id="srcList"><li><a href="https:/);
@@ -1111,9 +1111,222 @@ srv.listen(0, async () => {
       }
     }
   });
-  await check("sitemap lists all 20 pages, sitemap namespace only (hreflang lives in each page's <head>)", async () => {
+  console.log("ads landing page (/tutor/, /es/tutor/)");
+  {
+    const adsLib = require("../ads.js");
+    const adsFile = require("node:fs").readFileSync(require("node:path").join(__dirname, "../data/ads/ads-config.json"), "utf8");
+    const cfg = adsLib.parse(adsFile);
+    // the bundled config, on a clock pinned inside the offer (tests don't depend on today's date)
+    app._setAdsSource(async () => "");
+    app._setAdsNow(() => Date.parse("2026-12-10T12:00:00-05:00"));
+    const TU = { en: "/tutor/", es: "/es/tutor/" };
+    const tu = {};
+    for (const [lang, p] of Object.entries(TU)) {
+      await check(`${p}: 200, lang, noindex (meta + header), private no-cache, one H1, canonical, OG, no hreflang/JSON-LD`, async () => {
+        const r = await get(p);
+        assert.equal(r.status, 200);
+        assert.equal(r.headers.get("x-robots-tag"), "noindex");
+        assert.equal(r.headers.get("cache-control"), "private, no-cache");
+        const h = (tu[lang] = await r.text());
+        assert.match(h, new RegExp(`<html lang="${lang}"`));
+        assert.match(h, /<meta name="robots" content="noindex[^"]*">/);
+        assert.equal((h.match(/<h1\b/g) || []).length, 1);
+        assert.ok(h.includes(`<link rel="canonical" href="https://josediaztutoring.com${p}">`), "canonical without the query");
+        assert.match(h, /<meta property="og:image" content="https:\/\/josediaztutoring\.com\/og-image\.png">/);
+        assert.doesNotMatch(h, /hreflang="(en|es|x-default)" href=|application\/ld\+json|FAQPage/);
+        const h1 = cfg.topics.calculus[lang].h1;
+        assert.ok(h.includes(`<title>${h1} | Jose Diaz Tutoring</title>`), "title = h1 + suffix");
+        assert.doesNotMatch(h.replace(/<!--[\s\S]*?-->/g, ""), /\{\{ad:|<!--ad:|__PHOTO_/);
+        assert.doesNotMatch(h.replace(/<!--[\s\S]*?-->/g, "").replace(/<(script|style)[\s\S]*?<\/\1>/g, ""), /-->/, "no comment text leaks onto the page");
+      });
+    }
+    await check("/tutor/: sections hero, why, example, rates, about, book in that order, same ids in both languages", () => {
+      for (const h of Object.values(tu)) assert.deepEqual([...h.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]), ["hero", "why", "example", "rates", "about", "book"]);
+    });
+    await check("/tutor/: every topic renders in both languages; unknown topic -> calculus", async () => {
+      for (const [lang, p] of Object.entries(TU)) {
+        for (const t of adsLib.TOPICS) assert.ok((await (await get(`${p}?topic=${t}`)).text()).includes(cfg.topics[t][lang].h1.replace(/&/g, "&amp;")), `${p}?topic=${t}`);
+        const noQ = (h) => h.replace(/href="\/(es\/)?tutor\/[^"]*"/g, "");
+        assert.equal(noQ(await (await get(`${p}?topic=bogus`)).text()), noQ(tu[lang]));
+        assert.equal(noQ(await (await get(`${p}?topic=CALCULUS`)).text()), noQ(tu[lang]));
+      }
+    });
+    await check("/tutor/: offer on -> promo prices with 'Regular price ... now' / 'Precio normal ... ahora'", async () => {
+      const want = { calculus: ["$90", "$76", "$899", "$854", "$71"], physics: ["$90", "$76", "$899", "$854", "$71"], engineering: ["$110", "$93", "$1,099", "$1,044", "$87"], highschool: ["$65", "$55", "$429", "$396"] };
+      for (const [lang, p] of Object.entries(TU))
+        for (const [t, prices] of Object.entries(want)) {
+          const h = await (await get(`${p}?topic=${t}`)).text(), v = visible(h);
+          for (const x of prices) assert.ok(v.includes(x), `${p}?topic=${t}: ${x}`);
+          assert.ok(h.includes(`<s class="was"><span class="sr-only">${lang === "en" ? "Regular price" : "Precio normal"} </span>${prices[0]}</s> <span class="sr-only">${lang === "en" ? "now" : "ahora"} </span>${prices[1]}`), `${p}?topic=${t}: single price markup`);
+          assert.equal((h.match(/<mark\b/g) || []).length, 2, "two highlighters: the worked answer and the guarantee");
+        }
+    });
+    await check("/tutor/: after ends_at (2027-02-01 00:00:01 ET) the offer is gone, regular prices only", async () => {
+      app._setAdsNow(() => Date.parse("2027-02-01T00:00:01-05:00"));
+      try {
+        for (const [lang, p] of Object.entries(TU)) {
+          const h = await (await get(`${p}?topic=engineering`)).text(), v = visible(h);
+          assert.doesNotMatch(h, /class="was"|\$93|\$1,044|\$87\b/);
+          assert.doesNotMatch(v, lang === "en" ? /15%|first 4 sessions|new student offer/i : /15 ?%|primeras 4 sesiones/i);
+          assert.ok(v.includes("$110") && v.includes("$1,099"));
+        }
+      } finally { app._setAdsNow(() => Date.parse("2026-12-10T12:00:00-05:00")); }
+    });
+    await check("/tutor/: expected_prices mismatch -> no offer, one error line", async () => {
+      const bad = JSON.parse(adsFile);
+      bad.revision = 999;
+      bad.promo.expected_prices.college_single.promo = 77;
+      app._setAdsSource(async () => JSON.stringify(bad));
+      const logged = [], orig = console.error;
+      console.error = (...a) => logged.push(a.join(" "));
+      try {
+        for (let i = 0; i < 3; i++) for (const p of Object.values(TU)) assert.doesNotMatch(await (await get(`${p}?topic=calculus`)).text(), /class="was"/);
+      } finally { console.error = orig; app._setAdsSource(async () => ""); }
+      assert.equal(logged.length, 1, logged.join("\n"));
+      assert.match(logged[0], /college_single/);
+    });
+    for (const [from, to] of [["/tutor", "/tutor/"], ["/tutor/index.html", "/tutor/"], ["/tutor.html", "/tutor/"], ["/es/tutor", "/es/tutor/"], ["/es/tutor/index.html", "/es/tutor/"], ["/TUTOR/", "/tutor/"], ["/Tutor", "/tutor/"], ["/ES/Tutor/", "/es/tutor/"],
+      ["/tutor?topic=physics&gclid=X1&utm_source=google", "/tutor/?topic=physics&gclid=X1&utm_source=google"], ["/Es/Tutor?topic=highschool&gclid=X1", "/es/tutor/?topic=highschool&gclid=X1"]]) {
+      await check(`${from} -> 301 ${to} (one hop, query kept)`, async () => {
+        const r = await get(from);
+        assert.equal(r.status, 301);
+        assert.equal(r.headers.get("location"), to);
+        assert.equal((await get(to)).status, 200);
+      });
+    }
+    await check("/tutor/: EN/ES switch keeps topic, utm_* and gclid; no cookie redirect", async () => {
+      const q = "topic=physics&utm_source=google&utm_campaign=c1&gclid=TEST123";
+      const en = await (await get(`/tutor/?${q}`)).text();
+      assert.ok(en.includes(`href="/es/tutor/?${q.replace(/&/g, "&amp;")}"`), "ES link");
+      assert.ok(en.includes(`href="/tutor/?${q.replace(/&/g, "&amp;")}"`), "EN link");
+      const r = await get(`/tutor/?${q}`, { headers: { Cookie: "lang=es" } });
+      assert.equal(r.status, 200, "lang=es cookie doesn't redirect the ad page");
+    });
+    await check("/tutor/: WhatsApp links tagged ad_hero, ad_book_card, ad_sticky_bar; Cal.com embed as on /book/", () => {
+      for (const h of Object.values(tu)) {
+        for (const loc of ["ad_hero", "ad_book_card", "ad_sticky_bar"]) assert.match(h, new RegExp(`<a class="[^"]*wa-link[^"]*" href="https://wa\\.me/[^"]+"[^>]*data-loc="${loc}"`), loc);
+        assert.ok(h.includes('id="cal-inline"') && h.includes("generate_lead") && h.includes("bookingSuccessfulV2"));
+      }
+      assert.match(tu.en, /josediaztutoring\/20min"/);
+      assert.match(tu.es, /josediaztutoring\/20min-es"/);
+    });
+    // headline variants (?v=)
+    const hero = (h) => ({
+      h1: decode((h.match(/<h1 id="h1">([^<]*)<\/h1>/) || [])[1] || ""),
+      title: decode((h.match(/<title>([^<]*)<\/title>/) || [])[1] || ""),
+      eyebrow: decode((h.match(/<p class="eyebrow">([^<]*)<\/p>/) || [])[1] || ""),
+      stat: decode((h.match(/<div class="stat"><span class="n">([^<]*)<\/span>/) || [])[1] || ""),
+      marker: /<div class="stat">[^\n]*<small\b/.test(h),
+      src: decode(((h.match(/<p class="src" id="stat-src">([\s\S]*?)<\/p>/) || [])[1] || "").replace(/<[^>]*>/g, "")).trim(), // keeps the no-break spaces
+    });
+    const NB = " ";
+    await check("/tutor/: default headlines (no v): calculus and physics plain H1, codes in the eyebrow, topic stats", async () => {
+      const want = [
+        ["/tutor/?topic=calculus", "Calculus tutor for college students", `Calculus I & II · MAC${NB}2311 · MAC${NB}2312`, "40%"],
+        ["/es/tutor/?topic=calculus", "Tutor de cálculo para estudiantes universitarios", `Cálculo I y II · MAC${NB}2311 · MAC${NB}2312`, "40 %"],
+        ["/tutor/?topic=physics", "Physics tutor for college students", "Physics I & II · calculus- or algebra-based", "43%"],
+        ["/es/tutor/?topic=physics", "Tutor de física para estudiantes universitarios", "Física I y II · con cálculo o con álgebra", "43 %"],
+      ];
+      for (const [u, h1, eyebrow, stat] of want) {
+        const x = hero(await (await get(u)).text());
+        assert.deepEqual([x.h1, x.title, x.eyebrow, x.stat, x.marker], [h1, `${h1} | Jose Diaz Tutoring`, eyebrow, stat, true], u);
+      }
+    });
+    await check("/tutor/: every variant in the config, EN and ES: H1, title, eyebrow, stat", async () => {
+      let n = 0;
+      for (const t of adsLib.TOPICS) for (const [id, v] of Object.entries(cfg.topics[t].variants || {})) for (const [lang, p] of Object.entries(TU)) {
+        const def = hero(await (await get(`${p}?topic=${t}`)).text());
+        const x = hero(await (await get(`${p}?topic=${t}&v=${id}`)).text());
+        const where = `${p}?topic=${t}&v=${id}`;
+        assert.equal(x.h1, v[lang].h1, where);
+        assert.equal(x.title, `${v[lang].h1} | Jose Diaz Tutoring`, where);
+        assert.equal(x.eyebrow, v[lang].eyebrow || cfg.topics[t][lang].eyebrow, where);
+        if (v.stat) {
+          const val = typeof v.stat.value === "number" ? `${v.stat.value}${lang === "es" ? " %" : "%"}` : v.stat.value;
+          assert.equal(x.stat, val, where);
+          assert.equal(x.marker, !!v.stat.source, `${where}: footnote marker`);
+          assert.equal(x.src, v.stat.source ? `¹ ${v.stat.source[lang]}` : "", `${where}: footer source`);
+        } else assert.deepEqual([x.stat, x.marker, x.src], [def.stat, def.marker, def.src], `${where}: the topic's stat`);
+        n++;
+      }
+      assert.equal(n, 30);
+    });
+    await check("/tutor/: v=bogus -> default; v=CALC2 -> calc2; a variant of another topic -> that topic's default", async () => {
+      const g = async (u) => hero(await (await get(u)).text());
+      assert.deepEqual(await g("/tutor/?topic=calculus&v=bogus"), await g("/tutor/?topic=calculus"));
+      assert.deepEqual(await g("/tutor/?topic=calculus&v=CALC2"), await g("/tutor/?topic=calculus&v=calc2"));
+      assert.deepEqual(await g("/es/tutor/?topic=engineering&v=calc2"), await g("/es/tutor/?topic=engineering"));
+      assert.deepEqual(await g("/tutor/?v=calc2"), await g("/tutor/?topic=calculus&v=calc2"), "no topic = calculus, variant still applies");
+    });
+    await check("/tutor/: the EN/ES switch keeps topic, v, gclid and utm_*", async () => {
+      const q = "topic=calculus&v=calc2&gclid=X&utm_source=google";
+      const en = await (await get(`/tutor/?${q}`)).text(), es = await (await get(`/es/tutor/?${q}`)).text();
+      assert.ok(en.includes(`href="/es/tutor/?${q.replace(/&/g, "&amp;")}"`));
+      assert.ok(es.includes(`href="/tutor/?${q.replace(/&/g, "&amp;")}"`));
+      assert.equal(hero(es).h1, "Tutor de Cálculo II");
+    });
+    await check("/tutor/: variant text is escaped; a repeated key in the config is rejected", async () => {
+      const bad = JSON.parse(adsFile);
+      bad.revision = 998;
+      bad.topics.calculus.variants.calc2.en.h1 = 'Calc <img src=x onerror="alert(1)"> & II';
+      bad.topics.calculus.variants.calc2.stat.text.en = "<b>bold</b>";
+      app._setAdsSource(async () => JSON.stringify(bad));
+      try {
+        const h = await (await get("/tutor/?topic=calculus&v=calc2")).text();
+        assert.ok(h.includes("<h1 id=\"h1\">Calc &lt;img src=x onerror=&quot;alert(1)&quot;&gt; &amp; II</h1>"));
+        assert.ok(h.includes("<title>Calc &lt;img src=x onerror=&quot;alert(1)&quot;&gt; &amp; II | Jose Diaz Tutoring</title>"));
+        assert.ok(h.includes("&lt;b&gt;bold&lt;/b&gt;") && !h.includes("<b>bold</b>"));
+      } finally { app._setAdsSource(async () => ""); }
+      assert.throws(() => adsLib.parse(adsFile.replace('"calc1": {', '"calc2": {"en":{"h1":"x"},"es":{"h1":"y"}},\n        "calc1": {')), /duplicate key: topics\.calculus\.variants: "calc2" twice/);
+    });
+    await check("ads.js: variant rules (id, h1, eyebrow in both languages, stat, unknown keys)", () => {
+      const bad = (f) => { const x = JSON.parse(adsFile); f(x.topics.calculus.variants); return adsLib.problems(x).join("\n"); };
+      assert.equal(adsLib.problems(JSON.parse(adsFile)).length, 0);
+      assert.match(bad((v) => (v.Calc_2 = v.calc2)), /variant id "Calc_2"/);
+      assert.match(bad((v) => delete v.calc1.es.h1), /calc1\.es\.h1 is missing/);
+      assert.match(bad((v) => (v.calc1.en.h1 = "x".repeat(71))), /71 characters/);
+      assert.match(bad((v) => delete v.calc1.es.eyebrow), /eyebrow must be in both/);
+      assert.match(bad((v) => (v.calc2.stat.value = 101)), /stat\.value must be/);
+      assert.match(bad((v) => delete v.calc2.stat.text.es), /stat\.text\.es/);
+      assert.match(bad((v) => delete v.calc2.stat.source.es), /stat\.source\.es/);
+      assert.match(bad((v) => (v.calc1.en.h1s = "x")), /unknown key "h1s"/);
+      assert.match(bad((v) => (v.calc1.stats = {})), /unknown key "stats"/);
+    });
+    await check("/tutor/: bios (no CUJAE in English, once in Spanish); no testimonials while the list is empty", () => {
+      assert.doesNotMatch(tu.en, /CUJAE/);
+      assert.equal((tu.es.match(/CUJAE/g) || []).length, 1);
+      if (!(cfg.testimonials || []).length) for (const h of Object.values(tu)) assert.doesNotMatch(h, /class="quotes?"|<blockquote/);
+    });
+    await check("/tutor/ is not in the sitemaps, llms.txt or published-pages, not blocked in robots.txt, not linked from other pages", async () => {
+      for (const p of ["/sitemap.xml", "/llms.txt", "/robots.txt"]) assert.doesNotMatch(await (await get(p)).text(), /\/tutor\b/, p);
+      assert.doesNotMatch(require("node:fs").readFileSync(require("node:path").join(__dirname, "../www/sitemap.xml"), "utf8"), /\/tutor\//);
+      assert.doesNotMatch(require("node:fs").readFileSync(require("node:path").join(__dirname, "../seo/published-pages.json"), "utf8"), /\/tutor\//);
+      for (const [p, h] of Object.entries(all)) assert.doesNotMatch(h, /href="\/(es\/)?tutor\//, p);
+    });
+    app._setAdsNow(null);
+  }
+
+  await check("consent defaults come before GTM loads (home, /tutor/, a legal page, booking)", async () => {
+    for (const p of ["/", "/es/", "/tutor/", "/privacy/", "/es/terminos/", "/book/"]) {
+      const h = await (await get(p)).text();
+      const a = h.indexOf("gtag('consent','default',{ad_personalization:'denied'})"), b = h.indexOf("gtag('consent','default',{ad_storage:'denied'"), g = h.indexOf("googletagmanager.com/gtm.js");
+      assert.ok(a > 0 && b > a && g > b, `${p}: ${a} ${b} ${g}`);
+      assert.match(h.slice(b, b + 300), /region:\[/);
+    }
+  });
+  await check("privacy + terms: Google Ads disclosures and the new-student offers section, both languages", async () => {
+    const pe = visible(await (await get("/privacy/")).text()), ps = visible(await (await get("/es/privacidad/")).text());
+    assert.ok(pe.includes("Google Ads Measures which of my ads lead to booked calls"));
+    assert.ok(pe.includes("I advertise on Google Search."));
+    assert.doesNotMatch(pe, /never use it for ads/);
+    assert.ok(ps.includes("Google Ads"));
+    assert.ok(visible(await (await get("/terms/")).text()).includes("Offers for new students"));
+    assert.ok(visible(await (await get("/es/terminos/")).text()).includes("Ofertas para estudiantes nuevos"));
+  });
+
+  await check("sitemap lists all 26 pages, sitemap namespace only (hreflang lives in each page's <head>)", async () => {
     const xml = await (await get("/sitemap.xml")).text();
-    assert.equal((xml.match(/<loc>/g) || []).length, 20);
+    assert.equal((xml.match(/<loc>/g) || []).length, 26); // 20 + the Geometry, SAT and ACT guides (exam data revision 7)
     assert.doesNotMatch(xml, /xhtml|hreflang|changefreq|priority/);
     assert.deepEqual([...new Set(xml.match(/<\/?[a-z]+/g).map((t) => t.replace(/[<\/]/g, "")))].sort(), ["lastmod", "loc", "url", "urlset"]);
     assert.ok(xml.includes("<loc>https://josediaztutoring.com/es/terminos/</loc>"));

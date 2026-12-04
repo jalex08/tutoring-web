@@ -24,6 +24,11 @@
 </script>
 <script>window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
+/* consent defaults, before GTM loads: ad personalization off everywhere; in the EEA, the UK and Switzerland
+   everything off (no consent banner, so nothing is ever granted there) */
+gtag('consent','default',{ad_personalization:'denied'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',
+  region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -370,7 +375,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <ol><li><a href="/" data-i18n="crumbHome">Home</a></li><li aria-current="page" data-i18n="tosH1">Terms of Service</li></ol>
     </nav>
     <h1 data-i18n="tosH1">Terms of Service</h1>
-    <p class="updated"><span data-i18n="lastUpdated">Last updated:</span> <time datetime="2026-11-19">November 19, 2026</time></p>
+    <p class="updated"><span data-i18n="lastUpdated">Last updated:</span> <time datetime="2026-12-03">December 3, 2026</time></p>
   </div>
 </div>
 
@@ -383,6 +388,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li><a href="#rates-and-payment">Rates and payment</a></li>
       <li><a href="#cancellations-and-rescheduling">Cancellations and rescheduling</a></li>
       <li><a href="#plans-and-refunds">Plans and refunds</a></li>
+      <li><a href="#offers-for-new-students">Offers for new students</a></li>
       <li><a href="#group-exam-reviews">Group exam reviews</a></li>
       <li><a href="#academic-integrity">Academic integrity</a></li>
       <li><a href="#no-guaranteed-grades">No guaranteed grades</a></li>
@@ -447,6 +453,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li>You can ask for a refund of unused sessions at any time before the plan expires. Sessions you've already used are charged at the regular single-session rate in effect when you bought the plan, and I refund the rest.</li>
         <li>Sessions not used before the plan expires can't be refunded.</li>
       </ul>
+    </section>
+
+    <section class="sec" data-i18n="tosOffers">
+      <h2 id="offers-for-new-students" data-twin-id="ofertas-para-estudiantes-nuevos">Offers for new students</h2>
+      <p>Sometimes I offer new students a discount. Each offer shows its terms and end date on the page where it appears. It applies only to bookings made by that date and to the sessions it names, and it can't be combined with other offers. After those sessions, regular prices apply. Offers don't change the first-session guarantee.</p>
     </section>
 
     <section class="sec" data-i18n="tosGroup">
@@ -665,7 +676,7 @@ document.addEventListener("click", e => {
   // isn't this page's. Rendered here (never in the HTML), never redirects, never takes focus.
   // Accept -> switchLanguage; close (or Esc) -> lang = this page's language. Either way it's gone for good.
   try {
-    if (hasLangCookie()) return;
+    if (hasLangCookie() || document.documentElement.hasAttribute("data-no-lang-bar")) return; // the ad landing page opts out
     var want = null, langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
     for (var i = 0; i < langs.length && !want; i++) {
       var l = String(langs[i]).toLowerCase().split("-")[0];

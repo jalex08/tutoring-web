@@ -24,6 +24,11 @@
 </script>
 <script>window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
+/* consent defaults, before GTM loads: ad personalization off everywhere; in the EEA, the UK and Switzerland
+   everything off (no consent banner, so nothing is ever granted there) */
+gtag('consent','default',{ad_personalization:'denied'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',
+  region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -370,7 +375,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <ol><li><a href="/" data-i18n="crumbHome">Home</a></li><li aria-current="page" data-i18n="ppH1">Privacy Policy</li></ol>
     </nav>
     <h1 data-i18n="ppH1">Privacy Policy</h1>
-    <p class="updated"><span data-i18n="lastUpdated">Last updated:</span> <time datetime="2026-11-26">November 26, 2026</time></p>
+    <p class="updated"><span data-i18n="lastUpdated">Last updated:</span> <time datetime="2026-12-03">December 3, 2026</time></p>
   </div>
 </div>
 
@@ -398,8 +403,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="summary" aria-labelledby="summary-title" data-i18n="ppSummary">
       <h2 id="summary-title">The short version</h2>
       <ul>
-        <li>I collect only what you send me, plus basic statistics about visits to the site.</li>
-        <li>I use it to answer you and run your sessions. I never sell it or use it for ads.</li>
+        <li>I collect only what you send me, plus basic statistics about visits to the site. I never sell it, and I don't use it for targeted ads.</li>
+        <li>I use it to answer you and run your sessions.</li>
         <li>You can ask me to see, correct or delete your information at any time: <a href="mailto:jose@josediaztutoring.com">jose@josediaztutoring.com</a>.</li>
       </ul>
     </section>
@@ -443,6 +448,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <tbody>
           <tr><td>Google Cloud (App Engine)</td><td>Hosts the site</td><td>Technical data about each visit</td></tr>
           <tr><td>Google Analytics (through Google Tag Manager)</td><td>Counts visits</td><td>A cookie ID, pages and button clicks, and an approximate location. Never your name, email or phone.</td></tr>
+          <tr><td>Google Ads</td><td>Measures which of my ads lead to booked calls</td><td>An ad click ID and whether that visit booked an intro call (no name, email, phone or booking answers)</td></tr>
           <tr><td>Google Fonts</td><td>Loads the site's fonts</td><td>Your IP address and browser type</td></tr>
           <tr><td>Cal.com</td><td>Scheduling, if you book your intro call online</td><td>Your name, email address and your answers to the booking questions</td></tr>
           <tr><td>SMTP2GO</td><td>Delivers my emails</td><td>Your name, email address and the message</td></tr>
@@ -459,7 +465,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <ul>
         <li>It sets two cookies on this site. They last up to 2 years and identify your browser, not you.</li>
         <li>Google uses your IP address to estimate your approximate location (city level). Google Analytics doesn't log or store IP addresses.</li>
-        <li>Google signals and all advertising features are turned off. I never send your name, email or phone number to Analytics.</li>
+        <li>Google signals, remarketing and ad personalization are turned off. I never send your name, email or phone number to Analytics.</li>
+        <li>I advertise on Google Search. If you reach the site by clicking one of my ads, the link carries an ad click ID, and Google Analytics tells Google Ads whether that visit booked an intro call, so I can see which ads work. Google Ads doesn't receive your name, email, phone or booking answers, and I don't show you ads on other sites because you visited this one.</li>
         <li>Apart from the language preference below, the site uses no other cookies, ad pixels or social-media trackers.</li>
       </ul>
       <p><strong>Language preference:</strong> if you use the English/Español switch, the site saves a small cookie (lang) for one year so it opens in your language next time. It only contains "en" or "es" and isn't used for analytics or advertising.</p>
@@ -676,7 +683,7 @@ document.addEventListener("click", e => {
   // isn't this page's. Rendered here (never in the HTML), never redirects, never takes focus.
   // Accept -> switchLanguage; close (or Esc) -> lang = this page's language. Either way it's gone for good.
   try {
-    if (hasLangCookie()) return;
+    if (hasLangCookie() || document.documentElement.hasAttribute("data-no-lang-bar")) return; // the ad landing page opts out
     var want = null, langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
     for (var i = 0; i < langs.length && !want; i++) {
       var l = String(langs[i]).toLowerCase().split("-")[0];

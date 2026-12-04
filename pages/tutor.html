@@ -1,0 +1,96 @@
+<!--
+  Google Ads landing page (/tutor/, /es/tutor/): English source. Spanish text is in i18n/es.js (keys tu*).
+  `npm run build` turns this into the templates www/tutor.html and www/es/tutor.html, with the site's GTM,
+  brand CSS, analytics and EN/ES switch, pages/tutor.{css,js} and the Cal.com embed (pages/book.js).
+  server.js fills them at request time (ads.js fill()):
+    {{ad:x}}      text from the ads config (data/ads/ads-config.json / the site-ads secret) and the prices
+                  (site-pricing): hero copy, "why" heading, WhatsApp link, offer, price rows
+    <!--ad:NAME- ->  a part (written here without the dashes)  from pages/tutor-parts.html, chosen by the topic (?topic=), its level or its worked problem
+  No price is typed here. Section ids are the same in both languages, so the EN/ES switch keeps your place.
+-->
+<header class="ad-head">
+  <div class="ad-head-in">
+    <span class="mark">Jose Diaz</span>
+    <nav class="lang" aria-label="Language" data-i18n-attr="aria-label:langLabel"><a href="{{ad:hrefEn}}" hreflang="en" lang="en" data-lang="en" aria-current="page">EN</a><a href="{{ad:hrefEs}}" hreflang="es" lang="es" data-lang="es">ES</a></nav>
+  </div>
+</header>
+
+<main id="main" class="ad-layout">
+  <div class="ad-content">
+    <section id="hero" class="ad-hero" aria-labelledby="h1">
+      <p class="eyebrow">{{ad:eyebrow}}</p>
+      <h1 id="h1">{{ad:h1}}</h1>
+      <p class="sub">{{ad:sub}}</p>
+      <ul class="tags">
+        <li class="tag-price">{{ad:chipPrice}} <span data-i18n="tuAnHour">an hour</span>{{ad:chipSuffix}}</li>
+<!--ad:chips-->
+      </ul>
+      <div class="who">
+        <img src="__PHOTO_SMALL__" width="52" height="52" alt="">
+        <p><b>Jose Diaz</b><br><span data-i18n="tuWho">Engineer for 15+ years · Tutoring since 2016</span><br><a href="{{ad:reviews}}" target="_blank" rel="noopener"><span data-i18n="tuReviews">See my Google reviews</span> <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <div class="cta" id="hero-cta">
+        <a class="btn btn-primary" href="#book" data-i18n="tuCta">Book a free 20-minute intro</a>
+        <p class="note" data-i18n="tuNote">Free, no commitment. Prefer to text? <a class="wa-link" href="{{ad:wa}}" target="_blank" rel="noopener" data-loc="ad_hero">WhatsApp me</a>.</p>
+      </div>
+<!--ad:schools-->
+    </section>
+
+    <section id="why" class="blk ad-sheet" aria-labelledby="h-why">
+<!--ad:stat-->
+      <h2 id="h-why">{{ad:whyH}}</h2>
+<!--ad:bens-->
+    </section>
+
+    <section id="example" class="blk ad-sheet" aria-labelledby="h-example">
+      <h2 id="h-example" data-i18n="tuWorkH">See how I teach</h2>
+<!--ad:example-->
+      <div class="inline-cta"><a class="btn btn-primary" href="#book" data-i18n="tuCta">Book a free 20-minute intro</a></div>
+    </section>
+
+    <section id="rates" class="blk ad-sheet" aria-labelledby="h-rates">
+      <h2 id="h-rates" data-i18n="tuRatesH">Simple pricing</h2>
+      {{ad:offerBox}}
+<!--ad:rows-->
+      <div class="guar">
+        <svg class="check" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.2 12.4l3.2 3.2 6.4-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p data-i18n="tuGuar"><mark>If your first session isn’t worth it, you don’t pay.</mark><small>New students, one per family. Tell me within 24 hours. The intro call is always free.</small></p>
+      </div>
+    </section>
+
+    <section id="about" class="blk ad-sheet" aria-labelledby="h-about">
+      <h2 id="h-about" data-i18n="tuMeH">About me</h2>
+      <div class="me">
+        <img src="__PHOTO_ABOUT__" width="88" height="110" alt="Jose Diaz" data-i18n-attr="alt:photoAlt">
+        <p data-i18n="tuBio">I’m Jose Diaz. For 15+ years I’ve worked as an engineer, designing electronics and firmware for medical devices and aerospace. I’ve tutored math, physics and engineering in the U.S. since 2016, in English and Spanish.</p>
+      </div>
+      <p class="motto"><span class="l1" data-i18n="tuM1">I don’t just teach.</span> <span class="l2" data-i18n="tuM2">I make sure you learn.</span></p>
+<!--tu:testimonials-->
+<!--ad:faq-->
+    </section>
+  </div>
+
+  <section id="book" class="book ad-sheet" aria-labelledby="h-book">
+    <div class="top">
+      <h2 id="h-book" data-i18n="tuBookH">Book your free 20-minute intro</h2>
+<!--ad:steps-->
+      {{ad:offerShort}}
+    </div>
+    <div class="cal-box">
+      <div id="cal-inline" class="cal-inline"></div>
+      <p class="cal-fallback" id="cal-fallback" data-i18n="tuFallback">The calendar didn't load? <a href="https://cal.com/josediaztutoring/20min" target="_blank" rel="noopener">Open it on Cal.com</a>.</p>
+    </div>
+    <p class="alt"><span data-i18n="tuAlt">Prefer to text first?</span> <a class="wa-link" href="{{ad:wa}}" target="_blank" rel="noopener" data-loc="ad_book_card">WhatsApp {{ad:waPhone}}</a></p>
+  </section>
+</main>
+
+<footer class="ad-foot">
+  <p class="src" id="stat-src">{{ad:src}}</p>
+  <p>© <span id="yr">2026</span> Jose Diaz Tutoring · <span data-i18n="tuIndep">Independent tutoring service. Not affiliated with any school named on this site.</span></p>
+  <p class="links"><a href="/privacy/" data-i18n="tuPrivacy">Privacy</a><a href="/terms/" data-i18n="tuTerms">Terms</a></p>
+</footer>
+
+<div class="bar" id="bar">
+  <a class="btn btn-primary" href="#book" data-i18n="tuBar">Book a free intro</a>
+  <a class="wa wa-link" href="{{ad:wa}}" target="_blank" rel="noopener" data-loc="ad_sticky_bar" aria-label="Message on WhatsApp" data-i18n-attr="aria-label:tuWaLabel"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+</div>

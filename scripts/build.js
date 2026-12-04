@@ -1016,6 +1016,151 @@ ${replaceOne(fs.readFileSync(path.join(ROOT, "pages/book.js"), "utf8").trim(), /
   for (const lang of ["en", "es"]) outputs.push([outFile(BOOK[lang]), built[lang].html]);
 }
 
+// --- Google Ads landing page (/tutor/, /es/tutor/) ----------------------------------------------------------------
+// Templates the server fills at request time (ads.js fill()): www/tutor.html, www/es/tutor.html and the per-topic parts
+// www/tutor-parts.json. noindex: not in the sitemap, llms.txt, IndexNow or seo/published-pages.json, and no page
+// links to it. The build fills every topic × language, with the offer on and off, from the bundled config
+// (data/ads/ads-config.json, checked by scripts/check-ads.js first) to prove the server can.
+const TUTOR = { src: "pages/tutor.html", parts: "pages/tutor-parts.html", css: "pages/tutor.css", js: "pages/tutor.js", config: "data/ads/ads-config.json", en: "/tutor/", es: "/es/tutor/" };
+const ads = require(path.join(ROOT, "ads.js"));
+{
+  const r = require("node:child_process").spawnSync(process.execPath, [path.join(ROOT, "scripts/check-ads.js"), path.join(ROOT, TUTOR.config)], { encoding: "utf8" });
+  if (r.status !== 0) { process.stderr.write(r.stdout + r.stderr); fail(`${TUTOR.config} has errors (see above)`); }
+  process.stderr.write(r.stderr); // warnings
+}
+// the headshot: small versions of the home page's portrait (52 px and 88 × 110 px on the page, at 2×), inline
+const TUTOR_PHOTOS = { __PHOTO_SMALL__: "pages/tutor-photo-104.jpg", __PHOTO_ABOUT__: "pages/tutor-photo-176x220.jpg" };
+const TUTOR_ICONS = {
+  course: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg>',
+  why: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>',
+  time: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+};
+const tutorIcons = (s) => s.replace(/<!--icon:(\w+)-->/g, (m, k) => TUTOR_ICONS[k] || fail(`${TUTOR.parts}: unknown icon ${m}`));
+/** The per-topic parts in one language: { name: html }. */
+function tutorParts(lang) {
+  const src = fs.readFileSync(path.join(ROOT, TUTOR.parts), "utf8").replace(/^<!--[\s\S]*?-->\s*/, "");
+  const out = {};
+  for (const m of src.matchAll(/<!--part:([\w-]+)-->\n([\s\S]*?)<!--\/part:\1-->/g)) {
+    let h = tutorIcons(m[2].replace(/\n$/, ""));
+    if (lang === "es") h = localizeLinks(translate(h));
+    out[m[1]] = h;
+  }
+  if (!Object.keys(out).length) fail(`${TUTOR.parts}: no parts`);
+  return out;
+}
+const escT = (s) => esc(String(s)).replace(/>/g, "&gt;");
+/** Testimonials from CONFIG (real quotes only); none -> nothing rendered. */
+function tutorQuotes() {
+  const list = (CONFIG.testimonials || []).filter((t) => t && isSet(t.quote) && isSet(t.name));
+  if (!list.length) return "";
+  return `      <div class="quotes">\n${list.map((t) => `        <figure><blockquote${t.lang ? ` lang="${esc(t.lang)}"` : ""}><p>${escT(t.quote)}</p></blockquote><figcaption>${[t.name, t.detail, t.result].filter(isSet).map(escT).join(" · ")}</figcaption></figure>`).join("\n")}\n      </div>`;
+}
+/** The landing page template in one language. */
+function tutorPage(lang) {
+  const P = PARTS[lang];
+  let body = fs.readFileSync(path.join(ROOT, TUTOR.src), "utf8").replace(/^<!--[\s\S]*?-->\s*/, "");
+  if (lang === "es") {
+    body = localizeLinks(translate(body));
+    body = replaceOne(body, /(data-lang="en") aria-current="page"/, "$1", "EN link");
+    body = replaceOne(body, /(data-lang="es")>/, '$1 aria-current="page">', "ES link");
+  }
+  for (const [ph, f] of Object.entries(TUTOR_PHOTOS)) body = replaceOne(body, new RegExp(ph), () => `data:image/jpeg;base64,${fs.readFileSync(path.join(ROOT, f)).toString("base64")}`, `${ph} placeholder`);
+  body = replaceOne(body, /<!--tu:testimonials-->\n/, () => { const q = tutorQuotes(); return q ? q + "\n" : ""; }, "testimonials slot");
+  body = replaceOne(body, /(<span id="yr">)\d{4}(<\/span>)/, `$1${today.slice(0, 4)}$2`, "footer year");
+  body = body.trim();
+  const canonical = `${SITE}${TUTOR[lang]}`;
+  // the booking pages' embed code, with the event details (photo, title, description) hidden on the ad page only,
+  // so the month grid shows at the top of the booking card
+  const calJs = replaceOne(
+    replaceOne(fs.readFileSync(path.join(ROOT, "pages/book.js"), "utf8").trim(), /__COURSE_LABELS__/, () => JSON.stringify(COURSE_LABELS), "course labels placeholder in pages/book.js"),
+    /hideEventTypeDetails: false/, () => "hideEventTypeDetails: true", "hideEventTypeDetails option in pages/book.js");
+  return `<!DOCTYPE html>
+<!-- Generated by scripts/build.js from ${TUTOR.src}${lang === "es" ? " + i18n/es.js" : ""}, ${TUTOR.css}, ${TUTOR.js}, pages/book.js and the shared parts of www/index.html.
+     Edit those, then run \`npm run build\`. server.js fills the {{ad:…}} tokens and the ad: part markers at request time (ads.js). -->
+<html lang="${lang}" data-no-lang-bar>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+${P.gtmHead}
+<title>{{ad:title}}</title>
+<meta name="description" content="{{ad:desc}}">
+<link rel="canonical" href="${canonical}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jose Diaz Tutoring">
+<meta property="og:title" content="{{ad:title}}">
+<meta property="og:description" content="{{ad:desc}}">
+<meta property="og:locale" content="${lang}_US">
+<meta property="og:url" content="${canonical}">
+<meta property="og:image" content="${SITE}/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE}/og-image.png">
+<meta name="theme-color" content="#1C4C9E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://app.cal.com">
+<link href="${P.fonts}" rel="stylesheet">
+<style>
+  ${P.css}
+${fs.readFileSync(path.join(ROOT, TUTOR.css), "utf8").trim()}
+</style>
+<noscript><style>.cal-box .cal-fallback{display:block}.cal-inline{min-height:0 !important}</style></noscript>
+</head>
+<body>
+${P.gtmBody}
+${P.skip}
+
+${body}
+
+<script>
+const LANG = "${lang}";
+${P.analytics}
+</script>
+<script>
+${P.langSwitch}
+</script>
+<script>
+${calJs}
+</script>
+<script>
+${fs.readFileSync(path.join(ROOT, TUTOR.js), "utf8").trim()}
+</script>
+</body>
+</html>
+`;
+}
+{
+  const tpl = { en: tutorPage("en"), es: tutorPage("es") };
+  const parts = { en: tutorParts("en"), es: tutorParts("es") };
+  const a = Object.keys(parts.en).sort().join(), b = Object.keys(parts.es).sort().join();
+  if (a !== b) fail(`${TUTOR.parts}: English and Spanish parts differ`);
+  // no price is typed into the sources: every $ amount comes from the server
+  for (const f of [TUTOR.src, TUTOR.parts]) if (/\$\s?\d/.test(visibleText(fs.readFileSync(path.join(ROOT, f), "utf8")))) fail(`${f}: no prices in the source (they come from site-pricing)`);
+  for (const [k, v] of Object.entries(ES)) if (k.startsWith("tu") && /\$\s?\d/.test(text(String(v)))) fail(`i18n/es.js ${k}: no prices in the text`);
+  // the server can fill every topic × language, with the offer on and off; nothing is left unfilled
+  const cfg = ads.parse(fs.readFileSync(path.join(ROOT, TUTOR.config), "utf8"));
+  const ids = {};
+  for (const lang of ["en", "es"]) for (const topic of ads.TOPICS) for (const offer of [true, false]) {
+    const where = `${TUTOR.src} (${lang}, ${topic}, offer ${offer ? "on" : "off"})`;
+    let page;
+    try { page = ads.links(ads.fill(tpl[lang], parts[lang], cfg, pricing.FALLBACK, { lang, topic, offer }), lang, ""); } catch (e) { fail(`${where}: ${e.message}`); }
+    const left = page.match(/.{0,40}(\{\{ad:\w+\}\}|<!--(ad|tu|icon):[\w-]+-->|__PHOTO_\w+__).{0,20}/);
+    if (left) fail(`${where}: unfilled: ${left[0]}`);
+    const main = page.slice(page.indexOf("<body>"));
+    if ((main.match(/<h1\b/g) || []).length !== 1) fail(`${where}: exactly one <h1>`);
+    if ((main.match(/<mark\b/g) || []).length !== 2) fail(`${where}: exactly two highlighters (the worked answer, the guarantee)`);
+    if (offer !== /<s class="was">/.test(main)) fail(`${where}: crossed-out prices ${offer ? "missing" : "shown without the offer"}`);
+    ids[lang] = [...main.matchAll(/<section[^>]*\sid="([^"]+)"/g)].map((m) => m[1]).join();
+  }
+  if (ids.en !== "hero,why,example,rates,about,book" || ids.es !== ids.en) fail(`${TUTOR.src}: section ids must be hero,why,example,rates,about,book in both languages (${ids.en} / ${ids.es})`);
+  outputs.push([outFile(TUTOR.en), tpl.en], [outFile(TUTOR.es), tpl.es],
+    [path.join(ROOT, "www/tutor-parts.json"), JSON.stringify({ _: `Generated by scripts/build.js from ${TUTOR.parts} + i18n/es.js. Edit those, then run \`npm run build\`.`, ...parts }, null, 1) + "\n"]);
+}
+
 // --- college pages (/college/, /college/physics/, /college/calculus/ and their Spanish twins) ---------------------
 // English text for what the build renders from the course data (cards, track steps, browse list, finder messages);
 // the Spanish is i18n/es.js `cpUi`, with the same keys. {x} = filled in here or by pages/college-finder.js; {ex} in

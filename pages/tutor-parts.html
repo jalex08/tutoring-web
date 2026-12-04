@@ -1,0 +1,158 @@
+<!--
+  Parts of the Google Ads landing page (pages/tutor.html) that depend on the topic. English source; Spanish in
+  i18n/es.js (keys tu*). The build translates each part and writes them all to www/tutor-parts.json; server.js
+  (ads.js fill()) puts the right ones into the template's ad:NAME comment slots by the config's topic:
+    chips-, schools-, rows-, faq-, steps-<level>      level = topics.<t>.level (college | hs)
+    stat-data-<topic>                                  when topics.<t>.stat is set ({{ad:statValue}} = its value)
+    stat-eng | stat-hs                                 when it's null (by level)
+    bens-<topic>
+    example-<problem>                                  topics.<t>.worked_problem; projectile on a high school topic
+                                                       uses example-projectile-hs (the AP Physics 1 note)
+  Worked problems, math checked: ladder dy/dt = −1.5 ft/s (x = 6, y = 8, 24 + 16 dy/dt = 0);
+  projectile t = √(40/9.8) ≈ 2.02 s, x = 12 × 2.02 ≈ 24.2 m; RC τ = 10 kΩ × 100 µF = 1 s, 5(1 − e^−1) ≈ 3.16 V.
+-->
+<!--part:chips-college-->
+        <li data-i18n="tuChipOnline">Online weekday evenings</li>
+        <li data-i18n="tuChipInPerson">In person on weekends</li>
+        <li data-i18n="tuChipLang">English or Spanish</li>
+<!--/part:chips-college-->
+<!--part:chips-hs-->
+        <li data-i18n="tuChipOnline">Online weekday evenings</li>
+        <li data-i18n="tuChipInPerson">In person on weekends</li>
+        <li data-i18n="tuChipParents">Parent updates in English or Spanish</li>
+<!--/part:chips-hs-->
+<!--part:schools-college-->
+      <p class="schools" data-i18n="tuSchoolsCollege">For students at FIU, FAU, MDC, Broward College, UM and NSU.</p>
+<!--/part:schools-college-->
+<!--part:schools-hs-->
+      <p class="schools" data-i18n="tuSchoolsHs">For students in Miami-Dade and Broward, and online anywhere in the U.S.</p>
+<!--/part:schools-hs-->
+
+<!--part:stat-data-calculus-->
+      <div class="stat"><span class="n">{{ad:statValue}}</span><p><span data-i18n="tuStatCalculus">of FIU Calculus I students finish with a C or lower.</span><small data-i18n="tuSource">Source ¹</small></p></div>
+<!--/part:stat-data-calculus-->
+<!--part:stat-data-physics-->
+      <div class="stat"><span class="n">{{ad:statValue}}</span><p><span data-i18n="tuStatPhysics">of FIU Physics I (PHY 2048) students finish with a C or lower.</span><small data-i18n="tuSource">Source ¹</small></p></div>
+<!--/part:stat-data-physics-->
+<!--part:stat-eng-->
+      <div class="stat"><span class="n">15+</span><p data-i18n="tuStatEng">years designing the circuits and firmware these courses teach.</p></div>
+<!--/part:stat-eng-->
+<!--part:stat-hs-->
+      <div class="stat"><span class="n">15+</span><p data-i18n="tuStatHs">years as an engineer, using the math your student is learning now.</p></div>
+<!--/part:stat-hs-->
+
+<!--part:bens-calculus-->
+      <ul class="bens">
+        <li><span class="ic"><!--icon:course--></span><p><b data-i18n="tuBenCourseT">Built around your course</b><span data-i18n="tuBenCourse">Your syllabus, your professor’s exams, your dates. No generic lessons.</span></p></li>
+        <li><span class="ic"><!--icon:why--></span><p><b data-i18n="tuBenWhyT">You’ll see why it works</b><span data-i18n="tuBenWhyCalculus">I use calculus as an engineer, so every step has a reason. That’s what holds up on exam day.</span></p></li>
+        <li><span class="ic"><!--icon:time--></span><p><b data-i18n="tuBenTimeT">Times that work for students</b><span data-i18n="tuBenTime">Online on weekday evenings. In person on weekends in Broward and Miami-Dade.</span></p></li>
+      </ul>
+<!--/part:bens-calculus-->
+<!--part:bens-physics-->
+      <ul class="bens">
+        <li><span class="ic"><!--icon:course--></span><p><b data-i18n="tuBenCourseT">Built around your course</b><span data-i18n="tuBenCourse">Your syllabus, your professor’s exams, your dates. No generic lessons.</span></p></li>
+        <li><span class="ic"><!--icon:why--></span><p><b data-i18n="tuBenWhyT">You’ll see why it works</b><span data-i18n="tuBenWhyPhysics">I use physics as an engineer, so every step has a reason. That’s what holds up on exam day.</span></p></li>
+        <li><span class="ic"><!--icon:time--></span><p><b data-i18n="tuBenTimeT">Times that work for students</b><span data-i18n="tuBenTime">Online on weekday evenings. In person on weekends in Broward and Miami-Dade.</span></p></li>
+      </ul>
+<!--/part:bens-physics-->
+<!--part:bens-engineering-->
+      <ul class="bens">
+        <li><span class="ic"><!--icon:course--></span><p><b data-i18n="tuBenCourseT">Built around your course</b><span data-i18n="tuBenCourse">Your syllabus, your professor’s exams, your dates. No generic lessons.</span></p></li>
+        <li><span class="ic"><!--icon:why--></span><p><b data-i18n="tuBenWhyT">You’ll see why it works</b><span data-i18n="tuBenWhyEngineering">You learn it the way it’s used at work: real parts, real debugging, real trade-offs.</span></p></li>
+        <li><span class="ic"><!--icon:time--></span><p><b data-i18n="tuBenTimeT">Times that work for students</b><span data-i18n="tuBenTime">Online on weekday evenings. In person on weekends in Broward and Miami-Dade.</span></p></li>
+      </ul>
+<!--/part:bens-engineering-->
+<!--part:bens-highschool-->
+      <ul class="bens">
+        <li><span class="ic"><!--icon:course--></span><p><b data-i18n="tuBenHsPlanT">A plan for your student</b><span data-i18n="tuBenHsPlan">Built around their class, their teacher’s tests and the dates that matter: unit tests, EOC, AP exams.</span></p></li>
+        <li><span class="ic"><!--icon:why--></span><p><b data-i18n="tuBenHsWhyT">They understand it, not memorize it</b><span data-i18n="tuBenHsWhy">Students learn why each step works, so it holds up on test day.</span></p></li>
+        <li><span class="ic"><!--icon:time--></span><p><b data-i18n="tuBenHsNoteT">You always know how it’s going</b><span data-i18n="tuBenHsNote">A short note after each session, in English or Spanish.</span></p></li>
+      </ul>
+<!--/part:bens-highschool-->
+
+<!--part:example-ladder-->
+      <p class="lead" data-i18n="tuLeadLadder">Find what stays fixed. Sketch it. Then the calculus is short.</p>
+      <div class="ws">
+        <p class="q" data-i18n="tuQLadder">A 10 ft ladder leans on a wall. The base slides out at 2 ft/s. How fast does the top drop when the base is 6 ft out?</p>
+        <ol>
+          <li><span class="sn" aria-hidden="true">1</span>x<sup>2</sup> + y<sup>2</sup> = 100<span class="note" data-i18n="tuNLadder">← the ladder’s length never changes</span></li>
+          <li><span class="sn" aria-hidden="true">2</span>2x <span class="m">dx/dt</span> + 2y <span class="m">dy/dt</span> = 0</li>
+          <li><span class="sn" aria-hidden="true">3</span>x = 6 → y = 8</li>
+          <li><span class="sn" aria-hidden="true">4</span>24 + 16 <span class="m">dy/dt</span> = 0</li>
+          <li><mark class="ans"><span class="m">dy/dt</span> = −1.5 <span data-i18n="tuFtS">ft/s</span></mark></li>
+        </ol>
+      </div>
+<!--/part:example-ladder-->
+<!--part:example-projectile-->
+      <p class="lead" data-i18n="tuLeadProjectile">Split the motion in two. The directions share only the time.</p>
+      <div class="ws">
+        <p class="q" data-i18n="tuQProjectile">A ball rolls off a 20 m cliff at 12 m/s. How far from the base does it land? (g = 9.8 m/s²)</p>
+        <ol>
+          <li><span class="sn" aria-hidden="true">1</span>20 = ½(9.8)t<sup>2</sup><span class="note" data-i18n="tuNProjectile">← fall time comes from the vertical only</span></li>
+          <li><span class="sn" aria-hidden="true">2</span>t ≈ 2.02 s</li>
+          <li><span class="sn" aria-hidden="true">3</span>x = 12 × 2.02</li>
+          <li><mark class="ans">x ≈ 24.2 m</mark></li>
+        </ol>
+      </div>
+<!--/part:example-projectile-->
+<!--part:example-projectile-hs-->
+      <p class="lead" data-i18n="tuLeadProjectile">Split the motion in two. The directions share only the time.</p>
+      <div class="ws">
+        <p class="q" data-i18n="tuQProjectile">A ball rolls off a 20 m cliff at 12 m/s. How far from the base does it land? (g = 9.8 m/s²)</p>
+        <ol>
+          <li><span class="sn" aria-hidden="true">1</span>20 = ½(9.8)t<sup>2</sup><span class="note" data-i18n="tuNProjectileHs">← same idea on the AP Physics 1 exam</span></li>
+          <li><span class="sn" aria-hidden="true">2</span>t ≈ 2.02 s</li>
+          <li><span class="sn" aria-hidden="true">3</span>x = 12 × 2.02</li>
+          <li><mark class="ans">x ≈ 24.2 m</mark></li>
+        </ol>
+      </div>
+<!--/part:example-projectile-hs-->
+<!--part:example-rc-->
+      <p class="lead" data-i18n="tuLeadRc">One time constant gets you 63% of the way. Then transients stop being memorization.</p>
+      <div class="ws">
+        <p class="q" data-i18n="tuQRc">10 kΩ and 100 µF charge from 5 V. What’s the capacitor voltage after 1 s?</p>
+        <ol>
+          <li><span class="sn" aria-hidden="true">1</span><span class="m">τ</span> = RC = 1 s</li>
+          <li><span class="sn" aria-hidden="true">2</span>v<sub>C</sub> = 5(1 − e<sup>−t/<span class="m">τ</span></sup>)</li>
+          <li><span class="sn" aria-hidden="true">3</span>t = <span class="m">τ</span>: v<sub>C</sub> = 5(1 − e<sup>−1</sup>)<span class="note" data-i18n="tuNRc">← one time constant: always 63%</span></li>
+          <li><mark class="ans">v<sub>C</sub> ≈ 3.16 V</mark></li>
+        </ol>
+      </div>
+<!--/part:example-rc-->
+
+<!--part:rows-college-->
+      <ul class="plist">
+        <li><div class="w"><b data-i18n="tuRowSingle">One-on-one</b><span data-i18n="tuRowSingleSub">Online or in person</span></div><div class="p">{{ad:single}}<small>{{ad:singleNote}}</small></div></li>
+        <li><div class="w"><b data-i18n="tuRowSemester">Semester plan</b><span>{{ad:planSessions}} <span data-i18n="tuRowSemesterSub">sessions, paid upfront</span></span></div><div class="p">{{ad:plan}}<small>{{ad:planNote}}</small></div></li>
+        <li><div class="w"><b data-i18n="tuRowGroup">Group exam review</b><span data-i18n="tuRowGroupSub">3–5 classmates, 2 hours</span></div><div class="p">{{ad:group}}<small>{{ad:groupNote}}</small></div></li>
+      </ul>
+<!--/part:rows-college-->
+<!--part:rows-hs-->
+      <ul class="plist">
+        <li><div class="w"><b data-i18n="tuRowSingle">One-on-one</b><span data-i18n="tuRowSingleSub">Online or in person</span></div><div class="p">{{ad:single}}<small>{{ad:singleNote}}</small></div></li>
+        <li><div class="w"><b data-i18n="tuRowMonthly">Monthly plan</b><span>{{ad:planSessions}} <span data-i18n="tuRowMonthlySub">sessions, same days and times each week</span></span></div><div class="p">{{ad:plan}}<small>{{ad:planNote}}</small></div></li>
+        <li><div class="w"><b data-i18n="tuRowGroup">Group exam review</b><span data-i18n="tuRowGroupSubHs">3–5 classmates: EOC, AP, finals</span></div><div class="p">{{ad:group}}<small>{{ad:groupNote}}</small></div></li>
+      </ul>
+<!--/part:rows-hs-->
+
+<!--part:faq-college-->
+      <div class="faq">
+        <details><summary><span data-i18n="tuQ1">Will you do my homework or online quizzes?</span><i aria-hidden="true">+</i></summary><p data-i18n="tuA1">No. I teach you to solve them on your own. I never do graded work.</p></details>
+        <details><summary><span data-i18n="tuQ2">What about AI?</span><i aria-hidden="true">+</i></summary><p data-i18n="tuA2">AI can explain any topic at 2 a.m. It can’t take your exam for you. I’ll show you how to use it to check your work.</p></details>
+        <details><summary><span data-i18n="tuQ3">What happens on the intro call?</span><i aria-hidden="true">+</i></summary><p data-i18n="tuA3">Twenty minutes, free. We look at your course and where you’re losing points, and you decide if I’m the right fit.</p></details>
+      </div>
+<!--/part:faq-college-->
+<!--part:faq-hs-->
+      <div class="faq">
+        <details><summary><span data-i18n="tuQ1Hs">Do you do their homework?</span><i aria-hidden="true">+</i></summary><p data-i18n="tuA1Hs">No. I teach them to solve it on their own. I never do graded work.</p></details>
+        <details><summary><span data-i18n="tuQ2">What about AI?</span><i aria-hidden="true">+</i></summary><p data-i18n="tuA2Hs">AI can explain any topic at 2 a.m. It can’t take the test for them. I teach students to use it to check their work.</p></details>
+        <details><summary><span data-i18n="tuQ3">What happens on the intro call?</span><i aria-hidden="true">+</i></summary><p data-i18n="tuA3Hs">Twenty minutes, free, with you and your student. We look at the class, recent grades and the next test, and you decide if I’m the right fit.</p></details>
+      </div>
+<!--/part:faq-hs-->
+
+<!--part:steps-college-->
+      <ol class="steps"><li><b aria-hidden="true">1.</b><span data-i18n="tuStep1">Pick a time</span></li><li><b aria-hidden="true">2.</b><span data-i18n="tuStep2">Tell me your course</span></li><li><b aria-hidden="true">3.</b><span data-i18n="tuStep3">We make a plan</span></li></ol>
+<!--/part:steps-college-->
+<!--part:steps-hs-->
+      <ol class="steps"><li><b aria-hidden="true">1.</b><span data-i18n="tuStep1">Pick a time</span></li><li><b aria-hidden="true">2.</b><span data-i18n="tuStep2Hs">Tell me the class</span></li><li><b aria-hidden="true">3.</b><span data-i18n="tuStep3">We make a plan</span></li></ol>
+<!--/part:steps-hs-->

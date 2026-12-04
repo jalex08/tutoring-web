@@ -5,7 +5,11 @@
 !/pricing.js
 !/exam-calendar.js
 !/resources.js
+!/ads.js
 !/lib/
 !/package.json
 !/package-lock.json
 !/www/
+!/data/
+/data/*
+!/data/ads/
