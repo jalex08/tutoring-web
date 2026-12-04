@@ -1210,6 +1210,88 @@ srv.listen(0, async () => {
       assert.match(tu.en, /josediaztutoring\/20min"/);
       assert.match(tu.es, /josediaztutoring\/20min-es"/);
     });
+    // headline variants (?v=)
+    const hero = (h) => ({
+      h1: decode((h.match(/<h1 id="h1">([^<]*)<\/h1>/) || [])[1] || ""),
+      title: decode((h.match(/<title>([^<]*)<\/title>/) || [])[1] || ""),
+      eyebrow: decode((h.match(/<p class="eyebrow">([^<]*)<\/p>/) || [])[1] || ""),
+      stat: decode((h.match(/<div class="stat"><span class="n">([^<]*)<\/span>/) || [])[1] || ""),
+      marker: /<div class="stat">[^\n]*<small\b/.test(h),
+      src: decode(((h.match(/<p class="src" id="stat-src">([\s\S]*?)<\/p>/) || [])[1] || "").replace(/<[^>]*>/g, "")).trim(), // keeps the no-break spaces
+    });
+    const NB = " ";
+    await check("/tutor/: default headlines (no v): calculus and physics plain H1, codes in the eyebrow, topic stats", async () => {
+      const want = [
+        ["/tutor/?topic=calculus", "Calculus tutor for college students", `Calculus I & II · MAC${NB}2311 · MAC${NB}2312`, "40%"],
+        ["/es/tutor/?topic=calculus", "Tutor de cálculo para estudiantes universitarios", `Cálculo I y II · MAC${NB}2311 · MAC${NB}2312`, "40 %"],
+        ["/tutor/?topic=physics", "Physics tutor for college students", "Physics I & II · calculus- or algebra-based", "43%"],
+        ["/es/tutor/?topic=physics", "Tutor de física para estudiantes universitarios", "Física I y II · con cálculo o con álgebra", "43 %"],
+      ];
+      for (const [u, h1, eyebrow, stat] of want) {
+        const x = hero(await (await get(u)).text());
+        assert.deepEqual([x.h1, x.title, x.eyebrow, x.stat, x.marker], [h1, `${h1} | Jose Diaz Tutoring`, eyebrow, stat, true], u);
+      }
+    });
+    await check("/tutor/: every variant in the config, EN and ES: H1, title, eyebrow, stat", async () => {
+      let n = 0;
+      for (const t of adsLib.TOPICS) for (const [id, v] of Object.entries(cfg.topics[t].variants || {})) for (const [lang, p] of Object.entries(TU)) {
+        const def = hero(await (await get(`${p}?topic=${t}`)).text());
+        const x = hero(await (await get(`${p}?topic=${t}&v=${id}`)).text());
+        const where = `${p}?topic=${t}&v=${id}`;
+        assert.equal(x.h1, v[lang].h1, where);
+        assert.equal(x.title, `${v[lang].h1} | Jose Diaz Tutoring`, where);
+        assert.equal(x.eyebrow, v[lang].eyebrow || cfg.topics[t][lang].eyebrow, where);
+        if (v.stat) {
+          const val = typeof v.stat.value === "number" ? `${v.stat.value}${lang === "es" ? " %" : "%"}` : v.stat.value;
+          assert.equal(x.stat, val, where);
+          assert.equal(x.marker, !!v.stat.source, `${where}: footnote marker`);
+          assert.equal(x.src, v.stat.source ? `¹ ${v.stat.source[lang]}` : "", `${where}: footer source`);
+        } else assert.deepEqual([x.stat, x.marker, x.src], [def.stat, def.marker, def.src], `${where}: the topic's stat`);
+        n++;
+      }
+      assert.equal(n, 30);
+    });
+    await check("/tutor/: v=bogus -> default; v=CALC2 -> calc2; a variant of another topic -> that topic's default", async () => {
+      const g = async (u) => hero(await (await get(u)).text());
+      assert.deepEqual(await g("/tutor/?topic=calculus&v=bogus"), await g("/tutor/?topic=calculus"));
+      assert.deepEqual(await g("/tutor/?topic=calculus&v=CALC2"), await g("/tutor/?topic=calculus&v=calc2"));
+      assert.deepEqual(await g("/es/tutor/?topic=engineering&v=calc2"), await g("/es/tutor/?topic=engineering"));
+      assert.deepEqual(await g("/tutor/?v=calc2"), await g("/tutor/?topic=calculus&v=calc2"), "no topic = calculus, variant still applies");
+    });
+    await check("/tutor/: the EN/ES switch keeps topic, v, gclid and utm_*", async () => {
+      const q = "topic=calculus&v=calc2&gclid=X&utm_source=google";
+      const en = await (await get(`/tutor/?${q}`)).text(), es = await (await get(`/es/tutor/?${q}`)).text();
+      assert.ok(en.includes(`href="/es/tutor/?${q.replace(/&/g, "&amp;")}"`));
+      assert.ok(es.includes(`href="/tutor/?${q.replace(/&/g, "&amp;")}"`));
+      assert.equal(hero(es).h1, "Tutor de Cálculo II");
+    });
+    await check("/tutor/: variant text is escaped; a repeated key in the config is rejected", async () => {
+      const bad = JSON.parse(adsFile);
+      bad.revision = 998;
+      bad.topics.calculus.variants.calc2.en.h1 = 'Calc <img src=x onerror="alert(1)"> & II';
+      bad.topics.calculus.variants.calc2.stat.text.en = "<b>bold</b>";
+      app._setAdsSource(async () => JSON.stringify(bad));
+      try {
+        const h = await (await get("/tutor/?topic=calculus&v=calc2")).text();
+        assert.ok(h.includes("<h1 id=\"h1\">Calc &lt;img src=x onerror=&quot;alert(1)&quot;&gt; &amp; II</h1>"));
+        assert.ok(h.includes("<title>Calc &lt;img src=x onerror=&quot;alert(1)&quot;&gt; &amp; II | Jose Diaz Tutoring</title>"));
+        assert.ok(h.includes("&lt;b&gt;bold&lt;/b&gt;") && !h.includes("<b>bold</b>"));
+      } finally { app._setAdsSource(async () => ""); }
+      assert.throws(() => adsLib.parse(adsFile.replace('"calc1": {', '"calc2": {"en":{"h1":"x"},"es":{"h1":"y"}},\n        "calc1": {')), /duplicate key: topics\.calculus\.variants: "calc2" twice/);
+    });
+    await check("ads.js: variant rules (id, h1, eyebrow in both languages, stat, unknown keys)", () => {
+      const bad = (f) => { const x = JSON.parse(adsFile); f(x.topics.calculus.variants); return adsLib.problems(x).join("\n"); };
+      assert.equal(adsLib.problems(JSON.parse(adsFile)).length, 0);
+      assert.match(bad((v) => (v.Calc_2 = v.calc2)), /variant id "Calc_2"/);
+      assert.match(bad((v) => delete v.calc1.es.h1), /calc1\.es\.h1 is missing/);
+      assert.match(bad((v) => (v.calc1.en.h1 = "x".repeat(71))), /71 characters/);
+      assert.match(bad((v) => delete v.calc1.es.eyebrow), /eyebrow must be in both/);
+      assert.match(bad((v) => (v.calc2.stat.value = 101)), /stat\.value must be/);
+      assert.match(bad((v) => delete v.calc2.stat.text.es), /stat\.text\.es/);
+      assert.match(bad((v) => delete v.calc2.stat.source.es), /stat\.source\.es/);
+      assert.match(bad((v) => (v.calc1.en.h1s = "x")), /unknown key "h1s"/);
+      assert.match(bad((v) => (v.calc1.stats = {})), /unknown key "stats"/);
+    });
     await check("/tutor/: bios (no CUJAE in English, once in Spanish); no testimonials while the list is empty", () => {
       assert.doesNotMatch(tu.en, /CUJAE/);
       assert.equal((tu.es.match(/CUJAE/g) || []).length, 1);

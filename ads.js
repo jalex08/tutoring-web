@@ -46,6 +46,9 @@ const SOURCE_RE = /^(\S+) public grade data for ([^,]+?)(?:, (\d{4}–\d{4}))?, 
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const isStr = (v) => typeof v === "string" && v.trim() !== "";
 const isInt = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
+// headline variants (?v=): topics[t].variants[id] = { en: { h1, eyebrow? }, es: { h1, eyebrow? }, stat? }
+const VARIANT_ID_RE = /^[a-z0-9-]{1,20}$/;
+const H1_MAX = 70;
 const OFFSET_RE = /^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:\d\d)$/;
 
 // --- validation -------------------------------------------------------------------------------
@@ -64,6 +67,7 @@ function problems(c) {
     if (pg.routes !== undefined && (!isObj(pg.routes) || pg.routes.en !== "/tutor/" || pg.routes.es !== "/es/tutor/")) out.push('page.routes must be {"en": "/tutor/", "es": "/es/tutor/"} (the routes are in server.js)');
     if (pg.noindex !== undefined && pg.noindex !== true) out.push("page.noindex must be true (the page is noindex by design)");
     if (pg.in_sitemap !== undefined && pg.in_sitemap !== false) out.push("page.in_sitemap must be false");
+    if (pg.variant_param !== undefined && pg.variant_param !== "v") out.push(`page.variant_param must be "v" (the parameter is read in server.js), got ${JSON.stringify(pg.variant_param)}`);
   }
 
   const pr = c.promo;
@@ -135,8 +139,80 @@ function problems(c) {
         if (!STAT_TOPICS.includes(t)) out.push(`topics.${t}.stat must be null: the page has a stat line only for ${STAT_TOPICS.join(" and ")}`);
         else if (!isObj(s) || !isInt(s.value, 1, 100) || !isStr(s.source) || !isStr(s.course) || !isStr(s.school)) out.push(`topics.${t}.stat needs value (1–100), course, school and source`);
       }
+      if (x.variants !== undefined) out.push(...variantProblems(`topics.${t}.variants`, x.variants));
     }
   }
+  return out;
+}
+
+/** Problems with one topic's variants object (keyed by variant id). */
+function variantProblems(at, vs) {
+  const out = [];
+  if (!isObj(vs)) return [`${at} must be an object keyed by variant id`];
+  const unknown = (where, o, allowed) => { for (const k of Object.keys(o)) if (!allowed.includes(k)) out.push(`${where}: unknown key "${k}" (allowed: ${allowed.join(", ")})`); };
+  for (const [id, v] of Object.entries(vs)) {
+    const w = `${at}.${id}`;
+    if (!VARIANT_ID_RE.test(id)) out.push(`${at}: variant id ${JSON.stringify(id)} must be 1–20 characters a–z, 0–9 or "-"`);
+    if (!isObj(v)) { out.push(`${w} must be an object`); continue; }
+    unknown(w, v, ["en", "es", "stat"]);
+    for (const l of LANGS) {
+      if (!isObj(v[l])) { out.push(`${w}.${l} is missing`); continue; }
+      unknown(`${w}.${l}`, v[l], ["h1", "eyebrow"]);
+      if (!isStr(v[l].h1)) out.push(`${w}.${l}.h1 is missing or empty`);
+      else if ([...v[l].h1].length > H1_MAX) out.push(`${w}.${l}.h1 is ${[...v[l].h1].length} characters (at most ${H1_MAX})`);
+      if (v[l].eyebrow !== undefined && !isStr(v[l].eyebrow)) out.push(`${w}.${l}.eyebrow must be non-empty text`);
+    }
+    if (isObj(v.en) && isObj(v.es) && ("eyebrow" in v.en) !== ("eyebrow" in v.es)) out.push(`${w}: eyebrow must be in both en and es, or in neither`);
+    if (v.stat !== undefined) {
+      const st = v.stat;
+      if (!isObj(st)) { out.push(`${w}.stat must be an object`); continue; }
+      unknown(`${w}.stat`, st, ["value", "text", "source"]);
+      const okValue = (typeof st.value === "number" && Number.isFinite(st.value) && st.value >= 1 && st.value <= 100) || isStr(st.value);
+      if (!okValue) out.push(`${w}.stat.value must be a number 1–100 or non-empty text, got ${JSON.stringify(st.value)}`);
+      if (!isObj(st.text)) out.push(`${w}.stat.text must have en and es`);
+      else {
+        unknown(`${w}.stat.text`, st.text, LANGS);
+        for (const l of LANGS) if (!isStr(st.text[l])) out.push(`${w}.stat.text.${l} is missing or empty`);
+      }
+      if (st.source !== null) {
+        if (!isObj(st.source)) out.push(`${w}.stat.source must be null or have en and es`);
+        else {
+          unknown(`${w}.stat.source`, st.source, LANGS);
+          for (const l of LANGS) if (!isStr(st.source[l])) out.push(`${w}.stat.source.${l} is missing or empty`);
+        }
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Keys that appear twice in the same JSON object (JSON.parse keeps the last one without a word; a repeated variant
+ * id would silently drop a variant). Returns ["topics.calculus.variants: \"calc2\" twice", ...]; [] if none or not JSON.
+ */
+function duplicateKeys(raw) {
+  const out = [], stack = []; // each: { keys: Set, path, isObj, pendingKey }
+  let i = 0, path = [];
+  const str = () => { let j = i + 1, v = ""; while (j < raw.length && raw[j] !== '"') { if (raw[j] === "\\") { v += raw[j] + raw[j + 1]; j += 2; } else v += raw[j++]; } i = j + 1; try { return JSON.parse(`"${v}"`); } catch { return v; } };
+  try {
+    while (i < raw.length) {
+      const ch = raw[i];
+      if (ch === "{" || ch === "[") {
+        const top = stack[stack.length - 1];
+        const name = top ? (top.isObj ? top.lastKey : String(top.index)) : "";
+        stack.push({ isObj: ch === "{", keys: new Set(), index: 0, lastKey: null, expectKey: ch === "{", path: top ? [...top.path, name] : [] });
+        i++;
+      } else if (ch === "}" || ch === "]") { stack.pop(); i++; }
+      else if (ch === '"') {
+        const top = stack[stack.length - 1], v = str();
+        if (top && top.isObj && top.expectKey) {
+          if (top.keys.has(v)) out.push(`${top.path.join(".") || "(top level)"}: ${JSON.stringify(v)} twice`);
+          top.keys.add(v); top.lastKey = v; top.expectKey = false;
+        }
+      } else if (ch === ",") { const top = stack[stack.length - 1]; if (top) { if (top.isObj) top.expectKey = true; else top.index++; } i++; }
+      else i++;
+    }
+  } catch { return out; }
   return out;
 }
 
@@ -148,6 +224,10 @@ function warnings(c) {
     if (s && !SOURCE_RE.test(s.source)) out.push(`topics.${t}.stat.source doesn't follow "<school> public grade data for <course>[, <years>], via Stats For Good. Withdrawals not counted.": the Spanish page shows it in English`);
     if (s && !s.source.includes(s.course)) out.push(`topics.${t}.stat.source doesn't name the course ${s.course}`);
   }
+  const lv = c.tracking && c.tracking.launch_variants; // informational (not used by the page): flag ids that don't exist
+  if (isObj(lv)) for (const [t, ids] of Object.entries(lv)) for (const id of Array.isArray(ids) ? ids : []) {
+    if (id !== "(default)" && !(c.topics[t] && c.topics[t].variants && c.topics[t].variants[id])) out.push(`tracking.launch_variants.${t} lists "${id}", which isn't a variant of topics.${t}`);
+  }
   return out;
 }
 
@@ -155,7 +235,7 @@ function warnings(c) {
 function parse(raw) {
   let c;
   try { c = JSON.parse(raw); } catch (e) { throw new Error(`not valid JSON: ${e.message}`); }
-  const errs = problems(c);
+  const errs = [...duplicateKeys(raw).map((d) => `duplicate key: ${d}`), ...problems(c)];
   if (errs.length) throw new Error(errs.join("; "));
   return deepFreeze(c);
 }
@@ -242,6 +322,13 @@ function topicOf(c, q) {
   return c && TOPICS.includes(c.page.default_topic) ? c.page.default_topic : "calculus";
 }
 
+/** The headline variant a request asks for (?v=, lowercased) if the topic has it, else null (the topic's default). */
+function variantOf(c, topic, q) {
+  const id = String(q || "").toLowerCase();
+  const vs = c && c.topics[topic] && c.topics[topic].variants;
+  return vs && VARIANT_ID_RE.test(id) && Object.prototype.hasOwnProperty.call(vs, id) ? id : null;
+}
+
 /** Spanish footer source line, from the English one's parts; null if the English one has another wording. */
 function sourceEs(s) {
   const m = s.source.match(SOURCE_RE);
@@ -253,8 +340,11 @@ function sourceEs(s) {
  * The page for one topic and language: the built template (www/tutor.html or www/es/tutor.html) with every
  * {{ad:…}} token and <!--ad:…--> part filled. parts = www/tutor-parts.json[lang]. offer = offerState(...).on.
  */
-function fill(tpl, parts, c, p, { lang, topic, offer }) {
-  const T = c.topics[topic], X = T[lang], level = T.level, k = PRICING_KEYS[T.pricing_key];
+function fill(tpl, parts, c, p, { lang, topic, offer, variant = null }) {
+  const T = c.topics[topic], level = T.level, k = PRICING_KEYS[T.pricing_key];
+  const V = variant && T.variants && Object.prototype.hasOwnProperty.call(T.variants, variant) ? T.variants[variant] : null;
+  // a variant replaces the H1 (and so the <title>), the eyebrow if it has one, and the stat if it has one; the rest is the topic's
+  const X = V ? { ...T[lang], h1: V[lang].h1, eyebrow: V[lang].eyebrow || T[lang].eyebrow } : T[lang];
   const d = pricingLib.derive(p), plan = d.plans[k.plan], rate = d.rates[k.rate];
   const got = computed(c, p);
   const item = (kind) => Object.keys(EXPECTED).find((i) => EXPECTED[i].key === T.pricing_key && EXPECTED[i].kind === kind);
@@ -268,11 +358,20 @@ function fill(tpl, parts, c, p, { lang, topic, offer }) {
   else planNote = copy(c, lang, "semester_note", { per_hour: Math.round(pp / plan.sessions) });
 
   const stat = T.stat;
-  const statPart = stat && parts[`stat-data-${topic}`] ? parts[`stat-data-${topic}`].replace("{{ad:statValue}}", L[lang].pct(stat.value)) : part(level === "hs" ? "stat-hs" : "stat-eng");
-  let src = "";
-  if (stat && parts[`stat-data-${topic}`]) {
-    const es = lang === "es" ? sourceEs(stat) : null;
-    src = lang === "es" && !es ? `¹ <span lang="en">${esc(stat.source)}</span>` : `¹ ${esc(es || stat.source)}`;
+  let statPart, src = "";
+  if (V && V.stat) {
+    // the variant's own stat: a number as a percentage in the page's style, text as written; a source adds the
+    // "Source ¹" marker (same words as the topic stat's, from the parts) and the footer line
+    const vs = V.stat, value = typeof vs.value === "number" ? L[lang].pct(vs.value) : esc(vs.value);
+    const marker = vs.source ? (part("stat-data-calculus").match(/<small\b[^>]*>[\s\S]*?<\/small>/) || [""])[0] : "";
+    statPart = `      <div class="stat"><span class="n">${value}</span><p><span>${esc(vs.text[lang])}</span>${marker}</p></div>`;
+    if (vs.source) src = `¹ ${esc(vs.source[lang])}`;
+  } else {
+    statPart = stat && parts[`stat-data-${topic}`] ? parts[`stat-data-${topic}`].replace("{{ad:statValue}}", L[lang].pct(stat.value)) : part(level === "hs" ? "stat-hs" : "stat-eng");
+    if (stat && parts[`stat-data-${topic}`]) {
+      const es = lang === "es" ? sourceEs(stat) : null;
+      src = lang === "es" && !es ? `¹ <span lang="en">${esc(stat.source)}</span>` : `¹ ${esc(es || stat.source)}`;
+    }
   }
   const problem = T.worked_problem === "projectile" && level === "hs" ? "projectile-hs" : T.worked_problem;
 
@@ -318,7 +417,7 @@ function summary(c, p, now = Date.now()) {
   return lines.join("\n");
 }
 
-module.exports = { TOPICS, PROBLEMS, TOKENS, EXPECTED, problems, warnings, parse, computed, priceProblems, offerState, fill, links, topicOf, summary, endDate, sourceEs, promoSingle, promoPlan };
+module.exports = { TOPICS, PROBLEMS, TOKENS, EXPECTED, problems, warnings, parse, duplicateKeys, variantOf, computed, priceProblems, offerState, fill, links, topicOf, summary, endDate, sourceEs, promoSingle, promoPlan };
 
 if (require.main === module) {
   const [file, pfile] = process.argv.slice(2);

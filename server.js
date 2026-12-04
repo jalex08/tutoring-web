@@ -31,7 +31,8 @@
  * secret publishes it with no deploy.
  *
  * Google Ads landing page: /tutor/ and /es/tutor/ (?topic=calculus|physics|engineering|highschool; anything else ->
- * calculus) are built templates (www/tutor.html, www/es/tutor.html + www/tutor-parts.json) filled here at request time
+ * calculus; &v=<id> picks one of the topic's headline variants from the config, anything else -> the topic's default
+ * headline) are built templates (www/tutor.html, www/es/tutor.html + www/tutor-parts.json) filled here at request time
  * from the JSON secret `site-ads` (cached ADS_TTL = 10 minutes, same rules as the prices; see ads.js) and the prices.
  * Missing or invalid -> the bundled data/ads/ads-config.json, with a warning. The new-student offer shows only while
  * it's active, before its ends_at and while every promo price computed from site-pricing equals the config's
@@ -561,19 +562,20 @@ async function tutorPage(req, res, pathname, query, search) {
   try { c = await currentAds(); } catch (err) { console.error(`Ads: ${err.message}; using the bundled config.`); c = bundledAds(); }
   try { p = await currentPricing(); } catch { p = pricingLib.FALLBACK; }
   const topic = adsLib.topicOf(c, query.get("topic"));
+  const variant = adsLib.variantOf(c, topic, query.get("v")); // headline variant, or null = the topic's default
   const offer = tutorOffer(c, p);
   if (!tutorRendered.has(c)) tutorRendered.set(c, new WeakMap());
   const byPrice = tutorRendered.get(c);
   if (!byPrice.has(p)) byPrice.set(p, new Map());
-  const cache = byPrice.get(p), key = `${pathname}|${topic}|${offer}`;
+  const cache = byPrice.get(p), key = `${pathname}|${topic}|${variant || ""}|${offer}`;
   if (!cache.has(key)) {
     let body;
     try {
-      body = adsLib.fill(pageFiles.get(pathname), tutorParts[pg.lang], c, p, { lang: pg.lang, topic, offer });
+      body = adsLib.fill(pageFiles.get(pathname), tutorParts[pg.lang], c, p, { lang: pg.lang, topic, offer, variant });
     } catch (err) {
       // a config the template can't take (shouldn't pass ads.js parse): the bundled config, no offer
       console.error(`Ads: couldn't fill ${pathname} (${err.message}); using the bundled config without the offer.`);
-      body = adsLib.fill(pageFiles.get(pathname), tutorParts[pg.lang], bundledAds(), p, { lang: pg.lang, topic, offer: false });
+      body = adsLib.fill(pageFiles.get(pathname), tutorParts[pg.lang], bundledAds(), p, { lang: pg.lang, topic, offer: false, variant: adsLib.variantOf(bundledAds(), topic, query.get("v")) });
     }
     cache.set(key, body);
   }

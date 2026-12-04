@@ -6,7 +6,9 @@
  *
  * 1. The config's own rules (ads.js problems()): four topics with en + es text, pricing_key, a parseable
  *    ends_at with an explicit offset (after starts_at when set), percent_off 1–50, sessions ≥ 1, only known
- *    {tokens} in promo.copy and the same keys in both languages.
+ *    {tokens} in promo.copy and the same keys in both languages; headline variants (topics.<t>.variants, chosen
+ *    with ?v=): ids a–z/0–9/"-" (1–20), no id twice, en.h1 + es.h1 (≤ 70 characters), eyebrow in both languages or
+ *    neither, a stat with value (1–100 or text), text.en/es and source null or en/es, and no unknown key anywhere.
  * 2. The prices: every promo price is computed from the regular prices and compared with
  *    promo.expected_prices; any mismatch fails and names the item. The regular prices come from
  *      --live               the current `site-pricing` secret (gcloud, project jalex-hub; scripts/set-ads.sh uses this)
@@ -38,9 +40,9 @@ const fail = (msgs) => {
   process.exit(1);
 };
 
-let c;
-try { c = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) { fail([`can't read it as JSON: ${e.message}`]); }
-const errs = ads.problems(c);
+let c, raw;
+try { raw = fs.readFileSync(file, "utf8"); c = JSON.parse(raw); } catch (e) { fail([`can't read it as JSON: ${e.message}`]); }
+const errs = [...ads.duplicateKeys(raw).map((d) => `duplicate key: ${d}`), ...ads.problems(c)];
 if (errs.length) fail(errs);
 
 let p, from;
