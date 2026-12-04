@@ -30,6 +30,15 @@
  * pageLive in that data is noindex (meta + X-Robots-Tag) and left out of /sitemap.xml, so `pageLive: true` in the
  * secret publishes it with no deploy.
  *
+ * Google Ads landing page: /tutor/ and /es/tutor/ (?topic=calculus|physics|engineering|highschool; anything else ->
+ * calculus) are built templates (www/tutor.html, www/es/tutor.html + www/tutor-parts.json) filled here at request time
+ * from the JSON secret `site-ads` (cached ADS_TTL = 10 minutes, same rules as the prices; see ads.js) and the prices.
+ * Missing or invalid -> the bundled data/ads/ads-config.json, with a warning. The new-student offer shows only while
+ * it's active, before its ends_at and while every promo price computed from site-pricing equals the config's
+ * expected_prices; otherwise the page has regular prices and no offer (one error line logged per mismatch).
+ * noindex (meta + X-Robots-Tag), Cache-Control: private, no-cache (the offer switches off at a fixed time),
+ * not in /sitemap.xml, no lang-cookie redirect.
+ *
  * Everything about the mail server lives in Secret Manager (never in this
  * repo), so it can be changed without a redeploy: values are re-read every
  * SECRET_TTL (5 minutes). The mail server is one JSON secret, `smtp-config`:
@@ -60,6 +69,7 @@ const nodemailer = require("nodemailer");
 const pricingLib = require("./pricing.js");
 const examCal = require("./exam-calendar.js");
 const resources = require("./resources.js");
+const adsLib = require("./ads.js");
 
 const PORT = Number(process.env.PORT) || 8080;
 const PROJECT = process.env.GOOGLE_CLOUD_PROJECT || "";
@@ -483,6 +493,101 @@ async function pricedPage(req, res, pathname) {
   res.end(req.method === "HEAD" ? undefined : body);
 }
 
+// --- Google Ads landing page (JSON secret site-ads) ---------------------------------------------
+// Same pattern as the prices: cached for ADS_TTL; missing or invalid -> the bundled data/ads/ads-config.json, with a
+// warning; a failed refresh keeps the last good config. The clock is injectable (tests: the offer's deadline).
+const ADS_TTL = 10 * 60e3;
+const ADS_SECRET = "site-ads";
+const ADS_FILE = path.join(__dirname, "data/ads/ads-config.json");
+const TUTOR = { "/tutor/": { lang: "en", file: "www/tutor.html" }, "/es/tutor/": { lang: "es", file: "www/es/tutor.html" } };
+let adsSource = () => fetchSecret(ADS_SECRET, false); // "" = not set; tests swap this
+let adsCache = null; // { value, at }
+let adsLoad = null;
+let adsNow = () => Date.now();
+let adsBundled = null, tutorParts = null;
+const bundledAds = () => (adsBundled ??= adsLib.parse(fs.readFileSync(ADS_FILE, "utf8")));
+
+async function loadAds() {
+  let raw;
+  try {
+    raw = await adsSource();
+  } catch (err) {
+    console.warn(`Ads: couldn't read secret ${ADS_SECRET} (${err.message}); using ${adsCache ? "the last good config" : "the bundled config"}.`);
+    return adsCache ? adsCache.value : bundledAds();
+  }
+  if (!raw) {
+    if (!adsCache) console.warn(`Ads: secret ${ADS_SECRET} is not set; using the bundled config (${path.relative(__dirname, ADS_FILE)}).`);
+    return bundledAds();
+  }
+  try {
+    const value = adsLib.parse(raw);
+    if (!adsCache || adsCache.value.revision !== value.revision) console.log(`Ads: loaded ${ADS_SECRET} revision ${value.revision}.`);
+    return value;
+  } catch (err) {
+    console.warn(`Ads: secret ${ADS_SECRET} is invalid (${err.message}); using the bundled config.`);
+    return bundledAds();
+  }
+}
+
+async function currentAds() {
+  if (adsCache && Date.now() - adsCache.at < ADS_TTL) return adsCache.value;
+  adsLoad ??= loadAds()
+    .then((value) => (adsCache = { value, at: Date.now() }).value)
+    .finally(() => (adsLoad = null));
+  return adsLoad;
+}
+
+const tutorRendered = new WeakMap(); // ads config -> WeakMap(pricing -> Map("path|topic|offer" -> page))
+const priceErrorsLogged = new WeakMap(); // ads config -> WeakSet(pricing): one error line per config + prices
+/** Whether the offer shows now, logging a price mismatch once per config + prices. */
+function tutorOffer(c, p) {
+  const s = adsLib.offerState(c, p, adsNow());
+  if (s.reason === "prices") {
+    if (!priceErrorsLogged.has(c)) priceErrorsLogged.set(c, new WeakSet());
+    const seen = priceErrorsLogged.get(c);
+    if (!seen.has(p)) {
+      seen.add(p);
+      console.error(`Ads: offer hidden on /tutor/: promo prices don't match ${ADS_SECRET} revision ${c.revision} expected_prices: ${s.errors.join("; ")}`);
+    }
+  }
+  return s.on;
+}
+
+async function tutorPage(req, res, pathname, query, search) {
+  const pg = TUTOR[pathname];
+  if (!pageFiles.has(pathname)) pageFiles.set(pathname, fs.readFileSync(path.join(__dirname, pg.file), "utf8"));
+  tutorParts ??= JSON.parse(fs.readFileSync(path.join(__dirname, "www/tutor-parts.json"), "utf8"));
+  let c, p;
+  try { c = await currentAds(); } catch (err) { console.error(`Ads: ${err.message}; using the bundled config.`); c = bundledAds(); }
+  try { p = await currentPricing(); } catch { p = pricingLib.FALLBACK; }
+  const topic = adsLib.topicOf(c, query.get("topic"));
+  const offer = tutorOffer(c, p);
+  if (!tutorRendered.has(c)) tutorRendered.set(c, new WeakMap());
+  const byPrice = tutorRendered.get(c);
+  if (!byPrice.has(p)) byPrice.set(p, new Map());
+  const cache = byPrice.get(p), key = `${pathname}|${topic}|${offer}`;
+  if (!cache.has(key)) {
+    let body;
+    try {
+      body = adsLib.fill(pageFiles.get(pathname), tutorParts[pg.lang], c, p, { lang: pg.lang, topic, offer });
+    } catch (err) {
+      // a config the template can't take (shouldn't pass ads.js parse): the bundled config, no offer
+      console.error(`Ads: couldn't fill ${pathname} (${err.message}); using the bundled config without the offer.`);
+      body = adsLib.fill(pageFiles.get(pathname), tutorParts[pg.lang], bundledAds(), p, { lang: pg.lang, topic, offer: false });
+    }
+    cache.set(key, body);
+  }
+  const body = adsLib.links(cache.get(key), pg.lang, search);
+  res.writeHead(200, {
+    ...SECURITY_HEADERS,
+    "Content-Type": "text/html; charset=utf-8",
+    ...htmlHeaders(req, pathname),
+    "Cache-Control": "private, no-cache", // the offer switches off at a fixed time: never served from a cache unchecked
+    "X-Robots-Tag": "noindex",
+  });
+  res.end(req.method === "HEAD" ? undefined : body);
+}
+
 // --- exam calendar (JSON secret site-exams) ---------------------------------------------------
 // Same pattern as the prices: cached for EXAMS_TTL; missing or invalid -> the copy built into the
 // page templates (the bundled fallback file), with a warning; a failed refresh keeps the last good data.
@@ -609,6 +714,8 @@ for (const p of ["/book", "/es/reservar"]) REDIRECTS[p] = REDIRECTS[`${p}.html`]
 // college pages: /college, /college.html, /college/index.html -> /college/ (and the other three)
 const COLLEGE_PAGES = ["college", "college/physics", "college/calculus", "es/universidad", "es/universidad/fisica", "es/universidad/calculo"];
 for (const p of COLLEGE_PAGES.map((x) => `/${x}`)) REDIRECTS[p] = REDIRECTS[`${p}.html`] = REDIRECTS[`${p}/index.html`] = `${p}/`;
+// ad landing page: /tutor, /tutor.html, /tutor/index.html -> /tutor/ (and /es/tutor); query kept by the normalizer
+for (const p of ["/tutor", "/es/tutor"]) REDIRECTS[p] = REDIRECTS[`${p}.html`] = REDIRECTS[`${p}/index.html`] = `${p}/`;
 let page404 = null;
 
 // legal pages, the booking page and the college pages (built files, no filling). Served here, not as static files, so they can
@@ -678,7 +785,10 @@ function redirectFor(pathname, query) {
     const rest = q.toString();
     return "/es/" + (rest ? "?" + rest : "");
   }
-  return REDIRECTS[pathname];
+  const to = REDIRECTS[pathname];
+  // the ad landing page keeps its query (topic, gclid, utm_*) through the 301
+  if (to && TUTOR[to]) { const q = query.toString(); return to + (q ? "?" + q : ""); }
+  return to;
 }
 
 /**
@@ -728,6 +838,12 @@ function page(req, res, pathname, query, search = "") {
   }
   if (EXAM_PAGES[pathname] && read) {
     return examPage(req, res, pathname).catch((err) => {
+      console.error(err);
+      if (!res.headersSent) notFoundPage(req, res);
+    });
+  }
+  if (TUTOR[pathname] && read) {
+    return tutorPage(req, res, pathname, query, search).catch((err) => {
       console.error(err);
       if (!res.headersSent) notFoundPage(req, res);
     });
@@ -804,6 +920,7 @@ if (require.main === module) {
     console.log(`Listening on ${PORT}`);
     currentPricing().catch(() => {}); // warm the price cache before the first visitor
     currentExams().catch(() => {}); // and the exam data
+    currentAds().catch(() => {}); // and the ads config
     smtpConfig().then(
       (c) => console.log(`SMTP server: ${c.host}:${c.port} (${c.secure ? "TLS" : "STARTTLS"})`),
       (err) => console.error("SMTP settings are invalid:", err.message)
@@ -822,6 +939,11 @@ module.exports = {
   _setExamsSource: (fn) => { examsSource = fn; examsCache = null; },
   _clearExamsCache: () => { examsCache = null; },
   _setExamsToday: (fn) => { examsToday = fn || (() => examCal.todayInFlorida()); },
+  // dev server / tests: read the ads config from somewhere else; clear its cache; pin the clock (ms)
+  currentAds,
+  _setAdsSource: (fn) => { adsSource = fn; adsCache = null; },
+  _clearAdsCache: () => { adsCache = null; },
+  _setAdsNow: (fn) => { adsNow = fn || (() => Date.now()); },
   // dev server / tests: read resources from another store (lib/resources/store.js)
   resources,
 };

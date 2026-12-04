@@ -1,0 +1,159 @@
+/* Google Ads landing page (/tutor/, /es/tutor/). scripts/build.js inlines this after the shared site CSS (brand
+   colors, fonts, .btn, focus outline, .lang, .mark, .sr-only). Layout from design/ad-landing-mockup.html (v5):
+   ≥ 960px two columns (content | 400px booking card, sticky under the header); < 960px one column, the booking
+   card after the content, and a sticky bottom bar. One highlighter per screen: the worked answer and the
+   guarantee line only (never the offer). No red, no countdown, no animation beyond the smooth scroll. */
+:root{--soft:#D3DCD8;--row:#E4EAE7;--wa:#17744A;--body-2:#3E4847;
+  --shadow:0 1px 2px rgba(35,42,42,.04),0 6px 18px rgba(35,42,42,.06);
+  --math:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif}
+html{scroll-padding-top:72px}
+body{line-height:1.55;background-color:var(--pad);
+  background-image:linear-gradient(rgba(199,221,190,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(199,221,190,.6) 1px,transparent 1px);
+  background-size:22px 22px}
+h2{font-size:1.6rem;line-height:1.1}
+.btn{min-height:52px;padding:14px 22px;font-size:1.05rem;line-height:1.2;text-align:center}
+.ad-sheet{background:#fff;border:1px solid var(--soft);border-radius:6px;box-shadow:var(--shadow)}
+
+/* header: name + language only (one goal, no exits) */
+.ad-head{position:sticky;top:0;z-index:20;background:rgba(233,242,228,.96);border-bottom:1px solid var(--grid)}
+.ad-head-in{max-width:1180px;margin:0 auto;padding:0 20px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.ad-head .mark{margin:0}
+.ad-head .lang a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px}
+.skip{display:inline-flex;align-items:center;min-height:44px} /* tap targets >= 44px */
+
+/* layout: content left, booking card right (sticky on desktop) */
+.ad-layout{max-width:1180px;margin:0 auto;padding:0 20px 40px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px 48px;align-items:start}
+.ad-content{display:grid;gap:16px;min-width:0}
+.book{position:sticky;top:72px;margin-top:32px;max-height:calc(100vh - 88px);overflow-y:auto;overscroll-behavior:contain}
+@media (max-width:959px){
+  html{scroll-padding-top:64px}
+  .ad-layout{grid-template-columns:minmax(0,1fr);padding:0 14px 24px}
+  .book{position:static;margin-top:0;max-height:none;overflow:visible}
+}
+
+/* hero */
+.ad-hero{padding:36px 0 20px}
+.eyebrow{font:700 .9rem/1.3 var(--body);color:var(--ink);margin-bottom:10px}
+.ad-hero h1{font-size:clamp(2.1rem,4.6vw,3.1rem);font-weight:800;line-height:1.1;max-width:15ch}
+.ad-hero .sub{font-size:1.18rem;color:var(--body-2);margin-top:14px;max-width:34em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.tags li{background:#fff;border:1px solid var(--soft);border-radius:999px;padding:6px 13px;font-weight:700;font-size:.92rem}
+.tags .tag-price{border-color:var(--ink);color:var(--ink)}
+.who{display:flex;align-items:center;gap:12px;margin-top:20px}
+.who img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 1px var(--soft);flex:none}
+.who p{font-size:.95rem;line-height:1.35}
+.who b{font-family:var(--display);font-size:1.05rem}
+.who a{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0 -12px;font-weight:700;font-size:.92rem}
+.cta{margin-top:22px}
+.cta .note{font-size:.95rem;color:var(--muted);margin-top:10px}
+.cta .note a{font-weight:700;display:inline-block;padding:11px 0;margin:-11px 0}
+.schools{font-size:.88rem;color:var(--muted);margin-top:16px}
+@media (min-width:960px){.cta,.inline-cta{display:none}} /* desktop: the scheduler is already on screen */
+@media (max-width:639px){
+  .ad-hero{padding:22px 0 12px}
+  .ad-hero h1{font-size:2.05rem}
+  .ad-hero .sub{font-size:1.05rem;margin-top:10px}
+  .tags{margin-top:14px;gap:6px}
+  .tags li{font-size:.85rem;padding:5px 11px}
+  .who{margin-top:16px}
+  .cta .btn,.inline-cta .btn{width:100%}
+}
+
+/* blocks */
+.blk{padding:26px 24px}
+@media (max-width:639px){.blk{padding:22px 18px}}
+.stat{display:flex;gap:14px;align-items:center;padding-bottom:18px;margin-bottom:14px;border-bottom:1px solid var(--row)}
+.stat .n{font:800 2.6rem/1 var(--display);color:var(--ink);letter-spacing:-.02em;flex:none}
+.stat p{font-size:1rem}
+.stat small{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
+.bens{list-style:none;margin:0;padding:0}
+.bens li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--row)}
+.bens li:last-child{border-bottom:0;padding-bottom:0}
+.bens .ic{flex:none;width:36px;height:36px;border-radius:50%;background:var(--pad);border:1px solid var(--grid);display:grid;place-items:center;color:var(--ink)}
+.bens .ic svg{display:block}
+.bens b{display:block;font-size:1.05rem}
+.bens p span{color:var(--body-2);font-size:.98rem}
+.blk .lead{color:var(--body-2);margin-top:6px}
+
+/* worked problem: ruled paper, Kalam steps, ink-blue notes, the answer in the highlighter box */
+.ws{position:relative;margin-top:16px;padding:16px 16px 16px 50px;border:1px solid var(--row);border-radius:4px;
+  background-image:linear-gradient(rgba(199,221,190,.45) 1px,transparent 1px);background-size:100% 32px;background-position:0 15px}
+.ws::before{content:"";position:absolute;top:0;bottom:0;left:34px;width:1.5px;background:rgba(231,163,163,.5)}
+.ws .q{font-size:.98rem;background:#fff;margin-bottom:8px}
+.ws ol{list-style:none;margin:0;padding:0;font:400 1.15rem/32px var(--hand)}
+.ws li{position:relative}
+.ws .sn{position:absolute;left:-30px;color:var(--ink);font-weight:700}
+.ws .note{display:block;color:var(--ink);font-size:.98rem;line-height:24px;margin-bottom:4px}
+.ws .ans{display:inline-block;margin-top:6px;padding:0 10px;font-weight:700;font-size:1.25rem;background:var(--hi);color:var(--graphite);border:1.5px solid var(--graphite);border-radius:3px}
+.ws sub,.ws sup{font-size:.7em;line-height:0}
+.m{font-family:var(--math);font-style:italic}
+.inline-cta{margin-top:18px}
+
+/* rates */
+.plist{list-style:none;margin:14px 0 0;padding:0}
+.plist li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--row)}
+.plist .w b{display:block}
+.plist .w span{color:var(--muted);font-size:.92rem}
+.plist .p{font:700 1.35rem/1 var(--display);text-align:right;white-space:nowrap}
+.plist .p small{display:block;font:400 .82rem/1.4 var(--body);color:var(--muted);margin-top:2px}
+.guar{display:flex;gap:12px;align-items:flex-start;margin-top:16px}
+.guar .check{flex:none;color:var(--ink);margin-top:2px}
+.guar mark{background:var(--hi);color:var(--graphite);font-weight:700;padding:1px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.guar small{display:block;color:var(--muted);font-size:.88rem;margin-top:4px}
+/* offer: crossed-out regular price (muted), ink pill, no highlighter, no red */
+.was{color:var(--muted);font-weight:400;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(35,42,42,.7);margin-right:2px}
+.tags .was{font-size:.92em}
+.plist .p .was{font:400 1rem/1 var(--body)}
+.offer{margin-top:14px;padding:14px 16px;border:1.5px solid var(--ink);border-radius:6px;background:#F4F7FC}
+.opill{display:inline-block;background:var(--ink);color:#fff;font:700 .85rem/1.3 var(--body);border-radius:8px;padding:5px 12px}
+.offer p:not(.opill){margin-top:8px;font-size:.88rem;color:var(--muted)}
+.boffer{margin-top:12px;font-size:.88rem;font-weight:700;color:var(--ink);background:#F4F7FC;border:1px solid #C9D6EC;border-radius:6px;padding:8px 10px}
+
+/* about + faq */
+.me{display:flex;gap:16px;align-items:flex-start;margin-top:14px}
+.me img{width:88px;height:110px;object-fit:cover;object-position:50% 20%;border-radius:4px;flex:none;border:4px solid #fff;box-shadow:0 0 0 1px var(--soft)}
+.me p{font-size:.98rem}
+.motto{margin-top:14px}
+.motto span{display:block}
+.motto .l1{font:700 1rem/1.3 var(--display)}
+.motto .l2{font:700 1.4rem/1.3 var(--hand);color:var(--ink)}
+.quotes{margin-top:16px;display:grid;gap:12px}
+.quotes figure{margin:0;border-left:3px solid var(--grid);padding:2px 0 2px 14px}
+.quotes blockquote{margin:0;font-size:.98rem}
+.quotes figcaption{font-size:.88rem;color:var(--muted);margin-top:4px}
+.faq{margin-top:18px;border-top:1px solid var(--row)}
+.faq details{border-bottom:1px solid var(--row)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{font-style:normal;flex:none;width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+.faq details[open] summary i{background:var(--ink);color:#fff}
+.faq details p{padding:0 0 14px;color:var(--body-2);font-size:.98rem}
+
+/* booking card */
+.book .top{padding:20px 20px 14px;border-bottom:1px solid var(--row)}
+.book h2{font-size:1.35rem}
+.steps{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.88rem;color:var(--muted)}
+.steps b{color:var(--ink);font-family:var(--hand);font-size:1.05rem;margin-right:3px}
+/* min-height reserves the scheduler's space so the page doesn't jump while Cal.com loads (measured: the
+   embed's own height in this column) */
+.cal-box{position:relative}
+.cal-inline{width:100%;min-height:var(--cal-h,640px);overflow:auto}
+.cal-fallback{display:none;padding:18px 20px;font-size:1rem}
+.cal-box.is-failed .cal-fallback{display:block}
+.cal-box.is-failed .cal-inline{min-height:0}
+.book .alt{padding:12px 20px 18px;border-top:1px solid var(--row);font-size:.92rem;color:var(--muted)}
+.book .alt a{font-weight:700;display:inline-block;padding:12px 0;margin:-12px 0}
+@media (max-width:959px){.cal-inline{min-height:var(--cal-h-sm,700px)}}
+
+/* footer */
+.ad-foot{max-width:1180px;margin:0 auto;padding:0 20px 24px;font-size:.82rem;color:var(--muted)}
+.ad-foot p+p{margin-top:6px}
+.ad-foot .links a{display:inline-flex;align-items:center;min-height:44px;margin-right:16px}
+@media (max-width:959px){.ad-foot{padding:0 14px calc(96px + env(safe-area-inset-bottom))}}
+
+/* phones: sticky bottom bar (thumb zone), after the hero button scrolls away, hidden at the booking card */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--soft);box-shadow:0 -4px 16px rgba(35,42,42,.08)}
+.bar .btn{flex:1;min-height:50px;font-size:1rem;padding:12px 14px}
+.bar .wa{flex:none;width:50px;height:50px;border-radius:8px;background:var(--wa);color:#fff;display:grid;place-items:center}
+.bar .wa svg{display:block}
+@media (max-width:959px){.bar.show{display:flex}}

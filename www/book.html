@@ -24,6 +24,11 @@
 </script>
 <script>window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
+/* consent defaults, before GTM loads: ad personalization off everywhere; in the EEA, the UK and Switzerland
+   everything off (no consent banner, so nothing is ever granted there) */
+gtag('consent','default',{ad_personalization:'denied'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',
+  region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -482,7 +487,7 @@ document.addEventListener("click", e => {
   // isn't this page's. Rendered here (never in the HTML), never redirects, never takes focus.
   // Accept -> switchLanguage; close (or Esc) -> lang = this page's language. Either way it's gone for good.
   try {
-    if (hasLangCookie()) return;
+    if (hasLangCookie() || document.documentElement.hasAttribute("data-no-lang-bar")) return; // the ad landing page opts out
     var want = null, langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
     for (var i = 0; i < langs.length && !want; i++) {
       var l = String(langs[i]).toLowerCase().split("-")[0];

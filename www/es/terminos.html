@@ -24,6 +24,11 @@
 </script>
 <script>window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
+/* consent defaults, before GTM loads: ad personalization off everywhere; in the EEA, the UK and Switzerland
+   everything off (no consent banner, so nothing is ever granted there) */
+gtag('consent','default',{ad_personalization:'denied'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',
+  region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -370,7 +375,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <ol><li><a href="/es/" data-i18n="crumbHome">Inicio</a></li><li aria-current="page" data-i18n="tosH1">Términos del servicio</li></ol>
     </nav>
     <h1 data-i18n="tosH1">Términos del servicio</h1>
-    <p class="updated"><span data-i18n="lastUpdated">Última actualización:</span> <time datetime="2026-11-19">19 de noviembre de 2026</time></p>
+    <p class="updated"><span data-i18n="lastUpdated">Última actualización:</span> <time datetime="2026-12-03">3 de diciembre de 2026</time></p>
   </div>
 </div>
 
@@ -383,6 +388,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li><a href="#tarifas-y-pagos">Tarifas y pagos</a></li>
       <li><a href="#cancelaciones-y-cambios-de-horario">Cancelaciones y cambios de horario</a></li>
       <li><a href="#planes-y-reembolsos">Planes y reembolsos</a></li>
+      <li><a href="#ofertas-para-estudiantes-nuevos">Ofertas para estudiantes nuevos</a></li>
       <li><a href="#repasos-grupales-para-examenes">Repasos grupales para exámenes</a></li>
       <li><a href="#integridad-academica">Integridad académica</a></li>
       <li><a href="#no-garantizo-notas">No garantizo notas</a></li>
@@ -447,6 +453,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li>Puedes pedir el reembolso de las sesiones que no hayas usado en cualquier momento antes de que venza el plan. Las sesiones que ya usaste se cobran a la tarifa normal de sesión suelta vigente cuando compraste el plan, y te devuelvo el resto.</li>
         <li>Las sesiones que no uses antes de que venza el plan no se reembolsan.</li>
       </ul>
+    </section>
+
+    <section class="sec" data-i18n="tosOffers">
+      <h2 id="ofertas-para-estudiantes-nuevos" data-twin-id="offers-for-new-students">Ofertas para estudiantes nuevos</h2>
+      <p>A veces ofrezco un descuento a los estudiantes nuevos. Cada oferta muestra sus condiciones y su fecha límite en la página donde aparece. Solo aplica a las reservas hechas hasta esa fecha y a las sesiones que indica, y no se combina con otras ofertas. Después de esas sesiones, se aplican los precios normales. Las ofertas no cambian la garantía de la primera sesión.</p>
     </section>
 
     <section class="sec" data-i18n="tosGroup">
@@ -665,7 +676,7 @@ document.addEventListener("click", e => {
   // isn't this page's. Rendered here (never in the HTML), never redirects, never takes focus.
   // Accept -> switchLanguage; close (or Esc) -> lang = this page's language. Either way it's gone for good.
   try {
-    if (hasLangCookie()) return;
+    if (hasLangCookie() || document.documentElement.hasAttribute("data-no-lang-bar")) return; // the ad landing page opts out
     var want = null, langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
     for (var i = 0; i < langs.length && !want; i++) {
       var l = String(langs[i]).toLowerCase().split("-")[0];

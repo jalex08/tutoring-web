@@ -24,6 +24,11 @@
 </script>
 <script>window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
+/* consent defaults, before GTM loads: ad personalization off everywhere; in the EEA, the UK and Switzerland
+   everything off (no consent banner, so nothing is ever granted there) */
+gtag('consent','default',{ad_personalization:'denied'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',
+  region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -370,7 +375,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <ol><li><a href="/es/" data-i18n="crumbHome">Inicio</a></li><li aria-current="page" data-i18n="ppH1">Política de privacidad</li></ol>
     </nav>
     <h1 data-i18n="ppH1">Política de privacidad</h1>
-    <p class="updated"><span data-i18n="lastUpdated">Última actualización:</span> <time datetime="2026-11-26">26 de noviembre de 2026</time></p>
+    <p class="updated"><span data-i18n="lastUpdated">Última actualización:</span> <time datetime="2026-12-03">3 de diciembre de 2026</time></p>
   </div>
 </div>
 
@@ -398,8 +403,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="summary" aria-labelledby="summary-title" data-i18n="ppSummary">
       <h2 id="summary-title">En resumen</h2>
       <ul>
-        <li>Solo recojo lo que tú me envías y estadísticas básicas de las visitas al sitio.</li>
-        <li>Lo uso para responderte y organizar tus sesiones. Nunca lo vendo ni lo uso para publicidad.</li>
+        <li>Solo recojo lo que tú me envías y estadísticas básicas de las visitas al sitio. Nunca lo vendo ni lo uso para anuncios dirigidos.</li>
+        <li>Lo uso para responderte y organizar tus sesiones.</li>
         <li>Puedes pedirme en cualquier momento ver, corregir o borrar tu información: <a href="mailto:jose@josediaztutoring.com">jose@josediaztutoring.com</a>.</li>
       </ul>
     </section>
@@ -443,6 +448,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <tbody>
           <tr><td>Google Cloud (App Engine)</td><td>Aloja el sitio</td><td>Datos técnicos de cada visita</td></tr>
           <tr><td>Google Analytics (mediante Google Tag Manager)</td><td>Cuenta las visitas</td><td>Un identificador de cookie, las páginas y los clics en botones, y una ubicación aproximada. Nunca tu nombre, correo ni teléfono.</td></tr>
+          <tr><td>Google Ads</td><td>Mide qué anuncios terminan en llamadas agendadas</td><td>Un identificador del clic en el anuncio y si esa visita agendó una llamada (sin nombre, correo, teléfono ni respuestas de la reserva)</td></tr>
           <tr><td>Google Fonts</td><td>Carga las fuentes del sitio</td><td>Tu dirección IP y tu tipo de navegador</td></tr>
           <tr><td>Cal.com</td><td>Agenda, si reservas tu llamada de introducción en línea</td><td>Tu nombre, tu correo y tus respuestas a las preguntas de la reserva</td></tr>
           <tr><td>SMTP2GO</td><td>Entrega mis correos</td><td>Tu nombre, tu correo y el mensaje</td></tr>
@@ -459,7 +465,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <ul>
         <li>Crea dos cookies de este sitio. Duran hasta 2 años e identifican tu navegador, no a ti.</li>
         <li>Google usa tu dirección IP para estimar tu ubicación aproximada (la ciudad). Google Analytics no registra ni guarda direcciones IP.</li>
-        <li>Google Signals y todas las funciones de publicidad están desactivadas. Nunca envío tu nombre, correo ni teléfono a Analytics.</li>
+        <li>Google Signals, el remarketing y la personalización de anuncios están desactivados. Nunca envío tu nombre, correo ni teléfono a Analytics.</li>
+        <li>Me anuncio en la Búsqueda de Google. Si llegas al sitio haciendo clic en uno de mis anuncios, el enlace lleva un identificador del clic, y Google Analytics le dice a Google Ads si esa visita agendó una llamada, para saber qué anuncios funcionan. Google Ads no recibe tu nombre, tu correo, tu teléfono ni tus respuestas de la reserva, y no te muestro anuncios en otros sitios por haber visitado este.</li>
         <li>Aparte de la preferencia de idioma (abajo), el sitio no usa otras cookies, píxeles de publicidad ni rastreadores de redes sociales.</li>
       </ul>
       <p><strong>Preferencia de idioma:</strong> si usas el selector English/Español, el sitio guarda una pequeña cookie (lang) durante un año para abrirse en tu idioma la próxima vez. Solo contiene "en" o "es" y no se usa para analítica ni publicidad.</p>
@@ -676,7 +683,7 @@ document.addEventListener("click", e => {
   // isn't this page's. Rendered here (never in the HTML), never redirects, never takes focus.
   // Accept -> switchLanguage; close (or Esc) -> lang = this page's language. Either way it's gone for good.
   try {
-    if (hasLangCookie()) return;
+    if (hasLangCookie() || document.documentElement.hasAttribute("data-no-lang-bar")) return; // the ad landing page opts out
     var want = null, langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
     for (var i = 0; i < langs.length && !want; i++) {
       var l = String(langs[i]).toLowerCase().split("-")[0];
