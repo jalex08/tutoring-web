@@ -337,6 +337,9 @@ h2{font-size:1.6rem;line-height:1.1}
 /* blocks */
 .blk{padding:26px 24px}
 @media (max-width:639px){.blk{padding:22px 18px}}
+/* phones: one highlighter per screen. The worked answer (#example) and the guarantee (#rates) start at least 860px
+   apart (812px screen). The offer box sits between them while the offer runs; without it the sheets need more room. */
+@media (max-width:639px){#rates.ad-sheet{margin-top:186px}#rates.ad-sheet:not(:has(.offer)){margin-top:420px}}
 .stat{display:flex;gap:14px;align-items:center;padding-bottom:18px;margin-bottom:14px;border-bottom:1px solid var(--row)}
 .stat .n{font:800 2.6rem/1 var(--display);color:var(--ink);letter-spacing:-.02em;flex:none}
 .stat p{font-size:1rem}
@@ -716,7 +719,7 @@ document.addEventListener("click", e => {
     if (course && Object.prototype.hasOwnProperty.call(COURSES, course) && !/^\[.*\]$/.test(CAL_CLASS_FIELD)) config[CAL_CLASS_FIELD] = COURSES[course];
     var cal = Cal.ns[NS];
     cal("inline", { elementOrSelector: "#cal-inline", config: config, calLink: LINK });
-    cal("ui", { theme: "light", cssVarsPerTheme: { light: BRAND, dark: BRAND }, hideEventTypeDetails: false, layout: "month_view" });
+    cal("ui", { theme: "light", cssVarsPerTheme: { light: BRAND, dark: BRAND }, hideEventTypeDetails: true, layout: "month_view" });
     cal("on", { action: "linkReady", callback: function () { el.classList.add("is-ready"); } });
     cal("on", { action: "linkFailed", callback: failed });
     var counted = {};
